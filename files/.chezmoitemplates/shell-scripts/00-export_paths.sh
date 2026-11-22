@@ -47,4 +47,4 @@ fi
 
 # OpenCodex
 # shellcheck source=/dev/null
-. "${HOME}/.opencodex/codex-shell-env.sh"
+source "${HOME}/.opencodex/codex-shell-env.sh"

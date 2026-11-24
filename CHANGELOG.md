@@ -767,7 +767,7 @@ All notable changes to this project will be documented in this file. See [conven
 - **(script)** remove installation ccommands - ([e13d19d](https://github.com/MRDGH2821/dotfiles/commit/e13d19d482435f0e6280ca37f5283429498e392b)) - MRDGH2821
 - **(script)** hide dra installation methods - ([568a43b](https://github.com/MRDGH2821/dotfiles/commit/568a43b219199f56b99b904ef58a305b91d4bbdc)) - MRDGH2821
 - **(script)** make script executable - ([aeab364](https://github.com/MRDGH2821/dotfiles/commit/aeab364054ca1cba3e1596b6128b902b79e5cbbf)) - MRDGH2821
-- **(script)** update gh cli repo instllation - ([fcb78c9](https://github.com/MRDGH2821/dotfiles/commit/fcb78c9a8e808084491fee43d00baa1643c36393)) - MRDGH2821
+- **(script)** update gh cli repo installation - ([fcb78c9](https://github.com/MRDGH2821/dotfiles/commit/fcb78c9a8e808084491fee43d00baa1643c36393)) - MRDGH2821
 - **(script)** remove vscode extension installation section - ([aa2f626](https://github.com/MRDGH2821/dotfiles/commit/aa2f62654ae3f29a68c8c0db2600a74cc8a99dfd)) - MRDGH2821
 - **(script)** make scripts executable - ([f1c383c](https://github.com/MRDGH2821/dotfiles/commit/f1c383c126a8d33d576282a8b17c0d1ded66f62b)) - MRDGH2821
 - **(script)** add alias for zed - ([0aee661](https://github.com/MRDGH2821/dotfiles/commit/0aee661caa0d0dc6584098e7705747c55b85ba6f)) - MRDGH2821
@@ -1146,7 +1146,7 @@ All notable changes to this project will be documented in this file. See [conven
 - **(mise)** move winget packages into bootstrap - ([14191a6](https://github.com/MRDGH2821/dotfiles/commit/14191a64c106515e54e05ec33cf0d0f04db85f47)) - MRDGH2821
 - **(opencode)** rename file - ([0b81951](https://github.com/MRDGH2821/dotfiles/commit/0b819510cead515ab5633ebd3eebb1b40a14bd3d)) - MRDGH2821
 - **(package)** :recycle: split post scripts - ([34bf377](https://github.com/MRDGH2821/dotfiles/commit/34bf37754edf48fcce2fa725fdeb3ceaa5b969a9)) - MRDGH2821
-- **(package)** use go templates instead of bash scrit conditionals - ([5506be0](https://github.com/MRDGH2821/dotfiles/commit/5506be0006c2c55338426f4bd92c3ae9033f0238)) - MRDGH2821
+- **(package)** use go templates instead of bash script conditionals - ([5506be0](https://github.com/MRDGH2821/dotfiles/commit/5506be0006c2c55338426f4bd92c3ae9033f0238)) - MRDGH2821
 - **(package)** :recycle: move tablet only packages in dedicated section - ([d1cd6f2](https://github.com/MRDGH2821/dotfiles/commit/d1cd6f21177dcba0d9a6f2e5a53ecff7ffa1cdde)) - MRDGH2821
 - **(package)** :recycle: skip installation of preinstalled vs code extensions - ([3472fd6](https://github.com/MRDGH2821/dotfiles/commit/3472fd6c5dbd0d26949e44e72060a50bf707cc0f)) - MRDGH2821
 - **(package)** :truck: split packages based on platform - ([11742d6](https://github.com/MRDGH2821/dotfiles/commit/11742d66be136608e05d1e20a28b92a962b5692c)) - MRDGH2821

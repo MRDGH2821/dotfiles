@@ -288,14 +288,13 @@ fzf = "latest"
 gh = "latest"
 git-cliff = "latest"
 "github:Gentleman-Programming/engram" = "latest"
-"github:Kirskov/Shapin" = { rename_exe = "shapin", version = "latest" }
+"github:MRDGH2821/refpinner" = "latest"
 "github:Rishang/install-release" = "latest"
 "github:doron-cohen/antidot" = "latest"
 "github:infragate/capa" = "latest"
 "github:konkers/irminsul" = "latest"
 "github:lidge-jun/opencodex" = { minimum_release_age = "0", version = "latest" }
 "github:p-arndt/compose-check-updates" = "latest"
-"github:sshine/hashpinner" = "latest"
 "github:tawan475/teyvat.me-capture" = { minimum_release_age = "0", version = "latest" }
 glab = "latest"
 herdr = "latest"
@@ -311,6 +310,7 @@ npm = "latest"
 pitchfork = { version = "latest", workflow = "release.yml@refs/heads/main" }
 "pypi:mcp-nixos" = "latest"
 "pypi:uv-upx" = "latest"
+python = "latest"
 rclone = "latest"
 ripgrep = "latest"
 rtk = "latest"

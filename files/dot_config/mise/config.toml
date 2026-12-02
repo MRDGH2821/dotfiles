@@ -297,6 +297,7 @@ git-cliff = "latest"
 "github:p-arndt/compose-check-updates" = "latest"
 "github:tawan475/teyvat.me-capture" = { minimum_release_age = "0", version = "latest" }
 glab = "latest"
+grok = { minimum_release_age = "0", version = "latest" }
 herdr = "latest"
 hk = { version = "latest", workflow = "release.yml" }
 lazygit = "latest"
@@ -306,6 +307,7 @@ mr-boxington = { version = "latest", workflow = "release.yml@refs/heads/main" }
 node = "latest"
 npm = "latest"
 "npm:orcacompass" = "latest"
+opencode = { minimum_release_age = "0", version = "latest" }
 "packslip:sweepies/count-patchula" = "latest"
 pitchfork = { version = "latest", workflow = "release.yml@refs/heads/main" }
 "pypi:mcp-nixos" = "latest"
@@ -327,15 +329,6 @@ typstyle = "latest"
 uv = "latest"
 yq = "latest"
 zoxide = "latest"
-
-[tools.cursor-agent]
-bin_path = "dist-package"
-minimum_release_age = "0"
-strip_components = "0"
-url = 'https://downloads.cursor.com/lab/{{ version }}/{{ os(macos="darwin") }}/{{ arch(arm64="arm64", x64="x64") }}/agent-cli-package.tar.gz'
-version = "latest"
-version_list_url = "https://cursor.com/install"
-version_regex = 'downloads\.cursor\.com/lab/([0-9]{4}\.[0-9]{2}\.[0-9]{2}-[0-9a-f]+)/'
 
 [tools.oh-my-pi]
 minimum_release_age = "0"

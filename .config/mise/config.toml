@@ -30,6 +30,7 @@ HK_MISE = 1
 
 [hooks]
 # Automatically install/update git hooks when tools are installed.
+enter = ["capa start"]
 # Then reconcile agent capabilities — capa is installed as a mise tool, so it
 # is guaranteed present by the time postinstall runs.
 postinstall = ["hk install --mise", { task = "ai-setup" }]
@@ -73,21 +74,21 @@ bun = "1.4.5"
 cocogitto = "7.0.0"
 cspell = "10.5.2"
 editorconfig-checker = "4.0.2"
-gh = "2.105.0"
+gh = "2.106.0"
 git-cliff = "2.14.2"
 "github:MRDGH2821/Sort-Markdown-Tables" = "0.6.0"
 "github:infragate/capa" = "2.4.0"
-hk = { version = "2.13.0", workflow = "release.yml" }
+hk = { version = "2.14.0", workflow = "release.yml" }
 ls-lint = "2.3.2"
 pkl = "0.33.1"
 "pypi:lorenzwalthert/gitignore-tidy" = "latest"
 "pypi:toml-sort" = "0.26.0"
 python = "latest"
 ruff = "0.17.6"
-rumdl = "0.3.5"
+rumdl = "0.3.8"
 tombi = "1.11.3"
 typos = "1.52.2"
-uv = "0.13.9"
+uv = "0.13.10"
 yq = "4.54.3"
 
 [[watch_files]]

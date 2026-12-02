@@ -287,8 +287,8 @@ tools = { "oh-my-pi" = "latest" }
 run = [
   "engram setup opencode",
   "herdr integration install opencode",
-  "opencode plugin install https://github.com/DietrichGebert/ponytail",
-  "rtk init -g --agent opencode"
+  "opencode plugin add https://github.com/DietrichGebert/ponytail",
+  "rtk init -g --opencode"
 ]
 tools = { "opencode" = "latest" }
 

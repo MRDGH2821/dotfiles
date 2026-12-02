@@ -193,9 +193,9 @@ auto = true
 # tombi: format.rules.array-values-order = "ascending"
 run = [
   { task = "antigravity" },
+  { task = "claude-code" },
   { task = "codex" },
   { task = "grok" },
-  { task = "claude-code" },
   { task = "hermes" },
   { task = "omp" },
   { task = "opencode" }
@@ -226,9 +226,7 @@ tools = { claude-code = "latest" }
 
 [tasks.claude-marketplace]
 # tombi: format.rules.array-values-order = "ascending"
-run = [
-  "claude plugin marketplace add https://github.com/DietrichGebert/ponytail"
-]
+run = ["claude plugin marketplace add DietrichGebert/ponytail"]
 tools = { claude-code = "latest" }
 
 [tasks.codex]
@@ -252,7 +250,6 @@ run = [
 tools = { codex = "latest" }
 
 [tasks.grok]
-depends = [{ task = "grok-marketplace" }]
 # tombi: format.rules.array-values-order = "ascending"
 run = [
   "grok plugin install https://github.com/DietrichGebert/ponytail --trust",

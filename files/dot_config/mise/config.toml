@@ -194,58 +194,102 @@ auto = true
 run = [
   { task = "antigravity" },
   { task = "codex" },
-  { task = "cursor" },
+  { task = "grok" },
   { task = "claude-code" },
   { task = "hermes" },
-  { task = "omp" }
+  { task = "omp" },
+  { task = "opencode" }
 ]
-
-[tasks.ai-setup-local]
-# tombi: format.rules.array-values-order = "ascending"
-run = ["rtk init --agent antigravity"]
 
 [tasks.antigravity]
 # tombi: format.rules.array-values-order = "ascending"
 run = [
+  "agy plugin install https://github.com/DietrichGebert/ponytail",
+  "agy plugin install https://github.com/mattpocock/skills",
   "engram setup antigravity-cli",
-  "herdr integration install antigravity-cli"
+  "herdr integration install antigravity-cli",
+  "rtk init --agent antigravity -g"
 ]
 tools = { "antigravity-cli" = "latest" }
 
 [tasks.claude-code]
+depends = [{ task = "claude-marketplace" }]
 # tombi: format.rules.array-values-order = "ascending"
-run = ["engram setup claude-code", "herdr integration install claude"]
+run = [
+  "claude plugin install mattpocock-skills@claude-plugins-official",
+  "claude plugin install ponytail@ponytail",
+  "engram setup claude-code",
+  "herdr integration install claude",
+  "rtk init --agent claude -g"
+]
+tools = { claude-code = "latest" }
+
+[tasks.claude-marketplace]
+# tombi: format.rules.array-values-order = "ascending"
+run = [
+  "claude plugin marketplace add https://github.com/DietrichGebert/ponytail"
+]
+tools = { claude-code = "latest" }
 
 [tasks.codex]
 depends = [{ task = "codex-marketplace" }]
 # tombi: format.rules.array-values-order = "ascending"
 run = [
+  "codex plugin add mattpocock-skills@mattpocock",
+  "codex plugin add ponytail@ponytail",
   "engram setup codex",
   "herdr integration install codex",
   "rtk init -g --codex"
 ]
+tools = { codex = "latest" }
 
 [tasks.codex-marketplace]
 # tombi: format.rules.array-values-order = "ascending"
 run = [
-  # superpowers plugin is official, no need for separate marketplace entry
+  "codex plugin marketplace add DietrichGebert/ponytail",
+  "codex plugin marketplace add mattpocock/skills"
 ]
+tools = { codex = "latest" }
 
-[tasks.cursor]
+[tasks.grok]
+depends = [{ task = "grok-marketplace" }]
 # tombi: format.rules.array-values-order = "ascending"
 run = [
-  "engram setup cursor",
-  "herdr integration install cursor",
-  "rtk init -g --agent cursor"
+  "grok plugin install https://github.com/DietrichGebert/ponytail --trust",
+  # "engram setup cursor",
+  "grok plugin install https://github.com/mattpocock/skills --trust",
+  "herdr integration install grok"
+  # "rtk init -g --agent grok"
 ]
+tools = { grok = "latest" }
 
 [tasks.hermes]
 # tombi: format.rules.array-values-order = "ascending"
-run = ["herdr integration install hermes", "rtk init --agent hermes"]
+run = [
+  "herdr integration install hermes",
+  "hermes plugins install https://github.com/mattpocock/skills",
+  "rtk init --agent hermes"
+]
 
 [tasks.omp]
 # tombi: format.rules.array-values-order = "ascending"
-run = ["herdr integration install omp", "rtk init -g --agent pi"]
+run = [
+  "herdr integration install omp",
+  "omp plugin install https://github.com/DietrichGebert/ponytail",
+  "omp plugin install https://github.com/mattpocock/skills",
+  "rtk init -g --agent pi"
+]
+tools = { "oh-my-pi" = "latest" }
+
+[tasks.opencode]
+# tombi: format.rules.array-values-order = "ascending"
+run = [
+  "engram setup opencode",
+  "herdr integration install opencode",
+  "opencode plugin install https://github.com/DietrichGebert/ponytail",
+  "rtk init -g --agent opencode"
+]
+tools = { "opencode" = "latest" }
 
 [tools]
 age = "latest"

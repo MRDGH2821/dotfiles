@@ -250,21 +250,25 @@ run = [
 tools = { codex = "latest" }
 
 [tasks.grok]
+depends = [{ task = "grok-clean-plugin" }]
 # tombi: format.rules.array-values-order = "ascending"
 run = [
   "grok plugin install https://github.com/DietrichGebert/ponytail --trust",
   # "engram setup cursor",
-  "grok plugin install https://github.com/mattpocock/skills --trust",
+  "grok plugin install mattpocock-skills@claude-plugins-official --trust",
   "herdr integration install grok"
   # "rtk init -g --agent grok"
 ]
 tools = { grok = "latest" }
 
+[tasks.grok-clean-plugin]
+run = ["grok plugin uninstall ponytail"]
+
 [tasks.hermes]
 # tombi: format.rules.array-values-order = "ascending"
 run = [
   "herdr integration install hermes",
-  "hermes plugins install https://github.com/mattpocock/skills",
+  "hermes plugins install https://github.com/mattpocock/skills --force",
   "rtk init --agent hermes"
 ]
 

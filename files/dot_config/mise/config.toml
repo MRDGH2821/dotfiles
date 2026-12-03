@@ -302,7 +302,6 @@ antigravity-cli = { minimum_release_age = "0", version = "latest" }
 "aqua:hickford/git-credential-oauth" = "latest"
 "aqua:iffse/pay-respects" = "latest"
 "aqua:kamadorueda/alejandra" = "latest"
-"aqua:kiro.dev/kiro-cli" = "2.37.0"
 "aqua:numtide/treefmt" = "latest"
 bat = "latest"
 betterleaks = "latest"

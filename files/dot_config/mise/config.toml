@@ -341,7 +341,6 @@ git-cliff = "latest"
 "github:p-arndt/compose-check-updates" = "latest"
 "github:tawan475/teyvat.me-capture" = { minimum_release_age = "0", version = "latest" }
 glab = "latest"
-grok = { minimum_release_age = "0", version = "latest" }
 herdr = "latest"
 hk = { version = "latest", workflow = "release.yml" }
 lazygit = "latest"
@@ -373,6 +372,13 @@ typstyle = "latest"
 uv = "latest"
 yq = "latest"
 zoxide = "latest"
+
+[tools."http:grok"]
+bin = "grok"
+checksum_url = "https://x.ai/cli/unified/agent-host-{{ version }}-{{ os() }}-{{ arch(x64='x86_64', arm64='aarch64') }}.sha256"
+url = "https://x.ai/cli/unified/agent-host-{{ version }}-{{ os() }}-{{ arch(x64='x86_64', arm64='aarch64') }}"
+version = "latest"
+version_list_url = "https://x.ai/cli/unified/latest"
 
 [tools.oh-my-pi]
 minimum_release_age = "0"

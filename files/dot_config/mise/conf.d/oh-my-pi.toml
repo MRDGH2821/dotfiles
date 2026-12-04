@@ -1,0 +1,14 @@
+[tasks.omp]
+# tombi: format.rules.array-values-order = "ascending"
+run = [
+  "herdr integration install omp",
+  "omp plugin install https://github.com/DietrichGebert/ponytail",
+  "omp plugin install https://github.com/mattpocock/skills",
+  "rtk init -g --agent pi"
+]
+tools = { "oh-my-pi" = "latest" }
+
+[tools.oh-my-pi]
+minimum_release_age = "0"
+rename_exe = "omp"
+version = "latest"

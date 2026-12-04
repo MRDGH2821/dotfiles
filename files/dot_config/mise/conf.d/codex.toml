@@ -1,0 +1,22 @@
+[tasks.codex]
+depends = [{ task = "codex-marketplace" }]
+# tombi: format.rules.array-values-order = "ascending"
+run = [
+  "codex plugin add mattpocock-skills@mattpocock",
+  "codex plugin add ponytail@ponytail",
+  "engram setup codex",
+  "herdr integration install codex",
+  "rtk init -g --codex"
+]
+tools = { codex = "latest" }
+
+[tasks.codex-marketplace]
+# tombi: format.rules.array-values-order = "ascending"
+run = [
+  "codex plugin marketplace add DietrichGebert/ponytail",
+  "codex plugin marketplace add mattpocock/skills"
+]
+tools = { codex = "latest" }
+
+[tools]
+codex = { minimum_release_age = "0", version = "latest" }

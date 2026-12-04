@@ -1,0 +1,19 @@
+[tasks.claude-code]
+depends = [{ task = "claude-marketplace" }]
+# tombi: format.rules.array-values-order = "ascending"
+run = [
+  "claude plugin install mattpocock-skills@claude-plugins-official",
+  "claude plugin install ponytail@ponytail",
+  "engram setup claude-code",
+  "herdr integration install claude",
+  "rtk init --agent claude -g"
+]
+tools = { claude-code = "latest" }
+
+[tasks.claude-marketplace]
+# tombi: format.rules.array-values-order = "ascending"
+run = ["claude plugin marketplace add DietrichGebert/ponytail"]
+tools = { claude-code = "latest" }
+
+[tools]
+claude-code = { minimum_release_age = "0", version = "latest" }

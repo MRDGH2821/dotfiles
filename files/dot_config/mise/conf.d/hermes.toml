@@ -1,0 +1,7 @@
+[tasks.hermes]
+# tombi: format.rules.array-values-order = "ascending"
+run = [
+  "herdr integration install hermes",
+  "hermes plugins install https://github.com/mattpocock/skills --force",
+  "rtk init --agent hermes"
+]

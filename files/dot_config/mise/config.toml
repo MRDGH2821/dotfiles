@@ -201,101 +201,9 @@ run = [
   { task = "opencode" }
 ]
 
-[tasks.antigravity]
-# tombi: format.rules.array-values-order = "ascending"
-run = [
-  "agy plugin install https://github.com/DietrichGebert/ponytail",
-  "agy plugin install https://github.com/mattpocock/skills",
-  "engram setup antigravity-cli",
-  "herdr integration install antigravity-cli",
-  "rtk init --agent antigravity -g"
-]
-tools = { "antigravity-cli" = "latest" }
-
-[tasks.claude-code]
-depends = [{ task = "claude-marketplace" }]
-# tombi: format.rules.array-values-order = "ascending"
-run = [
-  "claude plugin install mattpocock-skills@claude-plugins-official",
-  "claude plugin install ponytail@ponytail",
-  "engram setup claude-code",
-  "herdr integration install claude",
-  "rtk init --agent claude -g"
-]
-tools = { claude-code = "latest" }
-
-[tasks.claude-marketplace]
-# tombi: format.rules.array-values-order = "ascending"
-run = ["claude plugin marketplace add DietrichGebert/ponytail"]
-tools = { claude-code = "latest" }
-
-[tasks.codex]
-depends = [{ task = "codex-marketplace" }]
-# tombi: format.rules.array-values-order = "ascending"
-run = [
-  "codex plugin add mattpocock-skills@mattpocock",
-  "codex plugin add ponytail@ponytail",
-  "engram setup codex",
-  "herdr integration install codex",
-  "rtk init -g --codex"
-]
-tools = { codex = "latest" }
-
-[tasks.codex-marketplace]
-# tombi: format.rules.array-values-order = "ascending"
-run = [
-  "codex plugin marketplace add DietrichGebert/ponytail",
-  "codex plugin marketplace add mattpocock/skills"
-]
-tools = { codex = "latest" }
-
-[tasks.grok]
-depends = [{ task = "grok-clean-plugin" }]
-# tombi: format.rules.array-values-order = "ascending"
-run = [
-  "grok plugin install https://github.com/DietrichGebert/ponytail --trust",
-  # "engram setup cursor",
-  "grok plugin install mattpocock-skills@claude-plugins-official --trust",
-  "herdr integration install grok"
-  # "rtk init -g --agent grok"
-]
-tools = { grok = "latest" }
-
-[tasks.grok-clean-plugin]
-run = ["grok plugin uninstall ponytail"]
-
-[tasks.hermes]
-# tombi: format.rules.array-values-order = "ascending"
-run = [
-  "herdr integration install hermes",
-  "hermes plugins install https://github.com/mattpocock/skills --force",
-  "rtk init --agent hermes"
-]
-
-[tasks.omp]
-# tombi: format.rules.array-values-order = "ascending"
-run = [
-  "herdr integration install omp",
-  "omp plugin install https://github.com/DietrichGebert/ponytail",
-  "omp plugin install https://github.com/mattpocock/skills",
-  "rtk init -g --agent pi"
-]
-tools = { "oh-my-pi" = "latest" }
-
-[tasks.opencode]
-# tombi: format.rules.array-values-order = "ascending"
-run = [
-  "engram setup opencode",
-  "herdr integration install opencode",
-  "opencode plugin add https://github.com/DietrichGebert/ponytail",
-  "rtk init -g --opencode"
-]
-tools = { "opencode" = "latest" }
-
 [tools]
 age = "latest"
 android-sdk = "latest"
-antigravity-cli = { minimum_release_age = "0", version = "latest" }
 "aqua:acheronfail/repgrep" = "latest"
 "aqua:cantino/mcfly" = "latest"
 "aqua:google/keep-sorted" = "latest"
@@ -316,11 +224,8 @@ cargo-binstall = "latest"
 "cargo:https://github.com/vlaci/git-agecrypt" = "latest"
 "cargo:ludusavi" = "latest"
 chezmoi = "latest"
-claude-code = { minimum_release_age = "0", version = "latest" }
 cocogitto = "latest"
-codex = { minimum_release_age = "0", version = "latest" }
 copier = "latest"
-copilot = { minimum_release_age = "0", version = "latest" }
 cspell = "latest"
 delta = "latest"
 direnv = "latest"
@@ -350,7 +255,6 @@ mr-boxington = { version = "latest", workflow = "release.yml@refs/heads/main" }
 node = "latest"
 npm = "latest"
 "npm:orcacompass" = "latest"
-opencode = { minimum_release_age = "0", version = "latest" }
 "packslip:sweepies/count-patchula" = "latest"
 pitchfork = { version = "latest", workflow = "release.yml@refs/heads/main" }
 "pypi:mcp-nixos" = "latest"
@@ -372,18 +276,6 @@ typstyle = "latest"
 uv = "latest"
 yq = "latest"
 zoxide = "latest"
-
-[tools."http:grok"]
-bin = "grok"
-checksum_url = "https://x.ai/cli/unified/agent-host-{{ version }}-{{ os() }}-{{ arch(x64='x86_64', arm64='aarch64') }}.sha256"
-url = "https://x.ai/cli/unified/agent-host-{{ version }}-{{ os() }}-{{ arch(x64='x86_64', arm64='aarch64') }}"
-version = "latest"
-version_list_url = "https://x.ai/cli/unified/latest"
-
-[tools.oh-my-pi]
-minimum_release_age = "0"
-rename_exe = "omp"
-version = "latest"
 
 [tools.packslip]
 identity_prefix = "https://github.com/jdx/packslip/.github/workflows/release.yml@"

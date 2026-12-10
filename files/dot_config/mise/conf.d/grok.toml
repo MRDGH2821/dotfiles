@@ -13,9 +13,5 @@ tools = { grok = "latest" }
 [tasks.grok-clean-plugin]
 run = ["grok plugin uninstall ponytail"]
 
-[tools."http:grok"]
-bin = "grok"
-checksum_url = "https://x.ai/cli/unified/agent-host-{{ version }}-{{ os() }}-{{ arch(x64='x86_64', arm64='aarch64') }}.sha256"
-url = "https://x.ai/cli/unified/agent-host-{{ version }}-{{ os() }}-{{ arch(x64='x86_64', arm64='aarch64') }}"
-version = "latest"
-version_list_url = "https://x.ai/cli/unified/latest"
+[tools]
+grok = { minimum_release_age = "0", version = "latest" }

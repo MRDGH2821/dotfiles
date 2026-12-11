@@ -1,0 +1,42 @@
+[bootstrap.apt.sources.firefox]
+components = "main"
+fingerprint = "35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3"
+key = "https://packages.mozilla.org/apt/repo-signing-key.gpg"
+suites = "mozilla"
+uris = "https://packages.mozilla.org/apt"
+
+[bootstrap.packages]
+"apt:discover" = { env = ["kde"], version = "latest" }
+"apt:ffmpeg" = { env = ["laptop"], version = "latest" }
+"apt:filelight" = { env = ["kde"], version = "latest" }
+"apt:firefox" = "latest"
+"apt:flatpak" = "latest"
+"apt:gamescope" = "latest"
+"apt:git" = "latest"
+"apt:gnupg2" = "latest"
+"apt:iio-sensor-proxy" = { env = ["tablet"], version = "latest" }
+"apt:kcalc" = { env = ["kde"], version = "latest" }
+"apt:kclock" = { env = ["kde"], version = "latest" }
+"apt:keepassxc" = "latest"
+"apt:kleopatra" = "latest"
+"apt:libpam-u2f" = "latest"
+"apt:mangohud" = "latest"
+"apt:meld" = "latest"
+"apt:nix" = "latest"
+"apt:nvtop" = "latest"
+"apt:obs-studio" = { env = ["laptop"], version = "latest" }
+"apt:pamu2fcfg" = "latest"
+"apt:partitionmanager" = { env = ["kde"], version = "latest" }
+"apt:podman" = "latest"
+"apt:print-manager" = { env = ["kde"], version = "latest" }
+"apt:sane-utils" = "latest"
+"apt:skanlite" = { env = ["kde"], version = "latest" }
+"apt:skanpage" = { env = ["kde"], version = "latest" }
+"apt:syncthing" = "latest"
+"apt:syncthingtray" = "latest"
+"apt:syncthingtray-kde-plasma" = { env = ["kde"], version = "latest" }
+"apt:system-config-printer" = "latest"
+"apt:vlc" = "latest"
+"apt:waydroid" = { env = ["tablet"], version = "latest" }
+"apt:waydroid-helper" = { env = ["tablet"], version = "latest" }
+"apt:zsh" = "latest"

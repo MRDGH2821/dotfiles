@@ -4,13 +4,21 @@ depends = [{ task = "copilot-marketplace" }]
 run = [
   "copilot plugin add mattpocock-skills@mattpocock",
   "copilot plugin add ponytail@ponytail",
-  "engram setup copilot",
+  # "engram setup copilot",
   "herdr integration install copilot",
   "rtk init -g --copilot"
 ]
 tools = { copilot = "latest" }
 
+[tasks.copilot-clean-plugin]
+# tombi: format.rules.array-values-order = "ascending"
+run = [
+  "copilot plugin marketplace remove mattpocock --force",
+  "copilot plugin marketplace remove ponytail --force"
+]
+
 [tasks.copilot-marketplace]
+depends = [{ task = "copilot-clean-plugin" }]
 # tombi: format.rules.array-values-order = "ascending"
 run = [
   "copilot plugin marketplace add DietrichGebert/ponytail",

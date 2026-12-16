@@ -18,18 +18,6 @@ auto = true
 [shell_alias]
 "ir" = "install-release"
 
-[tasks.ai-setup-global]
-# tombi: format.rules.array-values-order = "ascending"
-run = [
-  { task = "antigravity" },
-  { task = "claude-code" },
-  { task = "codex" },
-  { task = "grok" },
-  { task = "hermes" },
-  { task = "omp" },
-  { task = "opencode" }
-]
-
 [tools]
 age = "latest"
 android-sdk = "latest"
@@ -65,12 +53,9 @@ fnox = { version = "latest", workflow = "release.yml" }
 fzf = "latest"
 gh = "latest"
 git-cliff = "latest"
-"github:Gentleman-Programming/engram" = "latest"
 "github:Rishang/install-release" = "latest"
 "github:doron-cohen/antidot" = "latest"
-"github:infragate/capa" = "latest"
 "github:konkers/irminsul" = "latest"
-"github:lidge-jun/opencodex" = { minimum_release_age = "0", version = "latest" }
 "github:p-arndt/compose-check-updates" = "latest"
 "github:tawan475/teyvat.me-capture" = { minimum_release_age = "0", version = "latest" }
 glab = "latest"
@@ -82,7 +67,6 @@ ls-lint = "latest"
 mr-boxington = { version = "latest", workflow = "release.yml@refs/heads/main" }
 node = "latest"
 npm = "latest"
-"npm:orcacompass" = "latest"
 "packslip:MRDGH2821/refpinner" = "latest"
 "packslip:sweepies/count-patchula" = "latest"
 pitchfork = { version = "latest", workflow = "release.yml@refs/heads/main" }
@@ -91,7 +75,6 @@ pitchfork = { version = "latest", workflow = "release.yml@refs/heads/main" }
 python = "latest"
 rclone = "latest"
 ripgrep = "latest"
-rtk = "latest"
 ruff = "latest"
 rumdl = "latest"
 rust = { mr_boxington = true, version = "latest" }

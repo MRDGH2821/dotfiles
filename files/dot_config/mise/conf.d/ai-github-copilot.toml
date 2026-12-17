@@ -27,4 +27,4 @@ run = [
 tools = { copilot = "latest" }
 
 [tools]
-"copilot" = "latest"
+"copilot" = { minimum_release_age = "0", version = "latest" }

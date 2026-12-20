@@ -4,6 +4,81 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.1.1](https://github.com/MRDGH2821/dotfiles/compare/v0.1.0..v0.1.1) - 2026-12-20
+
+### Bug Fixes
+
+- **(mise)** fix task list & syntax - ([44dc4d9](https://github.com/MRDGH2821/dotfiles/commit/44dc4d904b5431f5d2751abca80f956a99cd7bb3)) - MRDGH2821
+- **(mise)** make plugin installs durable - ([fe19df5](https://github.com/MRDGH2821/dotfiles/commit/fe19df51bd22c19bcbe0d0f05b345f5fb0a3d3aa)) - MRDGH2821
+- **(mise)** fix task syntax - ([d406ef7](https://github.com/MRDGH2821/dotfiles/commit/d406ef73d463728f099bc7965566046000e16642)) - MRDGH2821
+- **(mise)** install grok from unified feed - ([93b21a1](https://github.com/MRDGH2821/dotfiles/commit/93b21a16e350eb19acd9634f3d39bada98879cf4)) - MRDGH2821
+- **(mise)** rename files again - ([fb95bb5](https://github.com/MRDGH2821/dotfiles/commit/fb95bb523127aaf015db8588f089a7e0e2b5ea15)) - MRDGH2821
+- **(mise)** make copilot plugin installation idempotent - ([33fa17a](https://github.com/MRDGH2821/dotfiles/commit/33fa17a7afc49605a6769835fe9727ba8027ba4b)) - MRDGH2821
+- **(script)** add opencodex script - ([4966341](https://github.com/MRDGH2821/dotfiles/commit/4966341f2fe1b0a5c4e261258452e97bb421927d)) - MRDGH2821
+- **(version)** preserve corrected changelog spellings - ([e0ba87a](https://github.com/MRDGH2821/dotfiles/commit/e0ba87ad001f460950cea98fa77fc3a38883c658)) - MRDGH2821
+
+### Documentation
+
+- **(mise)** research mise dotfiles as chezmoi replacement - ([f119303](https://github.com/MRDGH2821/dotfiles/commit/f119303d70dbe579235207ff0bcb4db9f2aba383)) - MRDGH2821
+- **(mise)** research public mise dotfiles adoption - ([49b014b](https://github.com/MRDGH2821/dotfiles/commit/49b014bc28b9315ccbbcfbef3cd30a5461090bfd)) - MRDGH2821
+- **(packages)** update list - ([9dd2dcd](https://github.com/MRDGH2821/dotfiles/commit/9dd2dcd2f6d4d9f3a437e0359f722ead79f9fb47)) - MRDGH2821
+- fix typos - ([3c34b97](https://github.com/MRDGH2821/dotfiles/commit/3c34b979ff51f0f1b5d608a20533307f500e51cb)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- **(copier)** update template - ([18fc833](https://github.com/MRDGH2821/dotfiles/commit/18fc8336514f5793c875a5b6be851e39c7b42c58)) - MRDGH2821
+- **(copier)** update trusted templates - ([51478a0](https://github.com/MRDGH2821/dotfiles/commit/51478a04168eac17ffdd0365175d289a3db030b1)) - MRDGH2821
+- **(copier)** recopy template - ([fb5f461](https://github.com/MRDGH2821/dotfiles/commit/fb5f4611a12a31130612071e2e406f86f83936c8)) - MRDGH2821
+- **(cspell)** update words - ([a38ba30](https://github.com/MRDGH2821/dotfiles/commit/a38ba307d5889107f1510a7a269c302ba35a8030)) - MRDGH2821
+- **(cspell)** update words - ([97c22fc](https://github.com/MRDGH2821/dotfiles/commit/97c22fc016d8729631f6debdb57dda0661e58db4)) - MRDGH2821
+- **(cspell)** update words - ([8211450](https://github.com/MRDGH2821/dotfiles/commit/821145080b045e3d7117b77040762582af716073)) - MRDGH2821
+- **(cspell)** update words - ([46297ed](https://github.com/MRDGH2821/dotfiles/commit/46297ed0f241e67eb99a929b809176eb2f07ad28)) - MRDGH2821
+- **(mise)** disable package configs - ([d65045a](https://github.com/MRDGH2821/dotfiles/commit/d65045adcd5f75bad9c9c811ac628e23454b9d6d)) - MRDGH2821
+- **(mise)** disable grok - ([7ec088f](https://github.com/MRDGH2821/dotfiles/commit/7ec088fc47e43087e1e8d302c7c8b3adba981073)) - MRDGH2821
+- **(mise)** change backend of one tool - ([91da0cd](https://github.com/MRDGH2821/dotfiles/commit/91da0cd441cb17648c69df20733662c386504f86)) - MRDGH2821
+- **(mise)** use latest versions - ([359f72d](https://github.com/MRDGH2821/dotfiles/commit/359f72d422cc61117bb29ff6cfb9266616fdc947)) - MRDGH2821
+- **(zed)** replace oxfmt with bun fmt - ([83773e5](https://github.com/MRDGH2821/dotfiles/commit/83773e555b657b8423c3b09ebadfa77a28bee3b3)) - MRDGH2821
+- **(zed)** remove cursor agent - ([714aee9](https://github.com/MRDGH2821/dotfiles/commit/714aee9e72e88e33adabec065680b488151f5130)) - MRDGH2821
+- **(zed)** add gitvolt & shortcut - ([dc121c3](https://github.com/MRDGH2821/dotfiles/commit/dc121c3c67229c3e15e4337517f06fc33e8fefe8)) - MRDGH2821
+- update topgrade config - ([0724323](https://github.com/MRDGH2821/dotfiles/commit/0724323f4e314e765677739befb465756616ade9)) - MRDGH2821
+- update dolphin config - ([c7a6cfc](https://github.com/MRDGH2821/dotfiles/commit/c7a6cfc4066b8c8e9450d416c180ab15c4be8cb1)) - MRDGH2821
+- use latest copilot - ([421f280](https://github.com/MRDGH2821/dotfiles/commit/421f2806cbc0e8b178d65b39f81e79851cdf6698)) - MRDGH2821
+- ignore chezmoiignore from being sorted - ([051df8b](https://github.com/MRDGH2821/dotfiles/commit/051df8bcabcd988863c2ea1fc445bf9f71e5426b)) - MRDGH2821
+- update lockfiles - ([fe53e79](https://github.com/MRDGH2821/dotfiles/commit/fe53e79eeb8578ab871dc01bdb057835fda209c4)) - MRDGH2821
+- delete root capa config - ([a1676da](https://github.com/MRDGH2821/dotfiles/commit/a1676da5a442db2c076c1288170d99e608620ee3)) - MRDGH2821
+- install instructions - ([2653a80](https://github.com/MRDGH2821/dotfiles/commit/2653a80512b756b2100fc2e1b4d7d2f22dfe92cd)) - MRDGH2821
+- merge pull request #3 from MRDGH2821/dev - ([46108be](https://github.com/MRDGH2821/dotfiles/commit/46108bebddfedba9a52e4b4c6e0bd95972bbd759)) - Mihir Rabade
+- merge pull request #4 from MRDGH2821/mrdgh2821/docs/mise-dotfiles-research - ([d52c181](https://github.com/MRDGH2821/dotfiles/commit/d52c181d0c141832e8b221161f0acae544a87641)) - Mihir Rabade
+
+### Refactoring
+
+- **(chezmoi)** use correct syntax for removals - ([01ecc9a](https://github.com/MRDGH2821/dotfiles/commit/01ecc9abaa49c8c0e27a3717b8c2c7875488b703)) - MRDGH2821
+- **(mise)** split config - ([1378400](https://github.com/MRDGH2821/dotfiles/commit/137840073213ab5aff758a4ddf429f8cd502276f)) - MRDGH2821
+- **(mise)** split bootstrap packages - ([29d6f79](https://github.com/MRDGH2821/dotfiles/commit/29d6f79329de349a3725e534f81f35b90f1c66b1)) - MRDGH2821
+- **(mise)** move into subfolder - ([ccd921d](https://github.com/MRDGH2821/dotfiles/commit/ccd921dddee1b58d5d8f1686beba38fa0fa3fb48)) - MRDGH2821
+- **(mise)** split config even further - ([bf56c37](https://github.com/MRDGH2821/dotfiles/commit/bf56c3705bac7cb5096c23f703959976a585e83b)) - MRDGH2821
+
+### Style
+
+- format files - ([5d960cb](https://github.com/MRDGH2821/dotfiles/commit/5d960cb6be94b124010b082e3d854cb42090bc11)) - MRDGH2821
+- format file - ([e5609a1](https://github.com/MRDGH2821/dotfiles/commit/e5609a130910d505cb2c3f61c9b11844c7129a04)) - MRDGH2821
+
+### Build
+
+- **(mise)** update lock files - ([25f04b9](https://github.com/MRDGH2821/dotfiles/commit/25f04b9b9e3b77aace87821ac439151476f89b4e)) - MRDGH2821
+- **(mise)** add nixd & nixos-cli in bootstrap - ([5abbf93](https://github.com/MRDGH2821/dotfiles/commit/5abbf9331ca7747da7c57880bc62f3582452db4f)) - MRDGH2821
+- **(mise)** update packages - ([0638f92](https://github.com/MRDGH2821/dotfiles/commit/0638f9298f940a0ecbba259f0c049857365e8cc8)) - MRDGH2821
+- **(mise)** add new tools - ([92f4f2a](https://github.com/MRDGH2821/dotfiles/commit/92f4f2a96de67df4ca756c0219fa7342c9a6c667)) - MRDGH2821
+- **(mise)** update tool list - ([95ab2c4](https://github.com/MRDGH2821/dotfiles/commit/95ab2c45f026ddcf4c221234263c78f24fe07a47)) - MRDGH2821
+- **(mise)** update tools - ([a699d22](https://github.com/MRDGH2821/dotfiles/commit/a699d2273d25021b823da9a47effc002a33bda99)) - MRDGH2821
+- **(mise)** update agent plugin tasks - ([8aa52d8](https://github.com/MRDGH2821/dotfiles/commit/8aa52d815bd3c9d270765aeea7810a0ebb1de8f4)) - MRDGH2821
+- **(mise)** remove kiro cli - ([2966f63](https://github.com/MRDGH2821/dotfiles/commit/2966f6363c0b2bb6255a88fdd3875ea164de3297)) - MRDGH2821
+- **(mise)** update tools - ([0bdb21f](https://github.com/MRDGH2821/dotfiles/commit/0bdb21f2fda5543c47aac21d734a72fe98a8085e)) - MRDGH2821
+- **(mise)** update lockfile - ([5c42a92](https://github.com/MRDGH2821/dotfiles/commit/5c42a92c697db8cbb7ea7fb9b12a904c5c1c1b17)) - MRDGH2821
+- **(mise)** add grok - ([e78646d](https://github.com/MRDGH2821/dotfiles/commit/e78646d831bfed678e6860c125462a706d3f69c5)) - MRDGH2821
+
+---
+
 ## [0.1.0] - 2026-11-20
 
 ### Bug Fixes

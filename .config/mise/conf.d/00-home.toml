@@ -1,8 +1,7 @@
 [settings]
-dotfiles.root = "{{ config_source | canonicalize | dirname | dirname | dirname }}"
+dotfiles.root = "{{ config_root }}/home"
 experimental = true
 lockfile_auto_prune = true
-windows_default_inline_shell_args = "powershell -NoProfile -Command"
 
 [settings.cargo]
 binstall = true
@@ -10,9 +9,6 @@ binstall_quickinstall = true
 
 [settings.github]
 use_git_credentials = true
-
-[settings.self_update]
-auto = true
 
 [shell_alias]
 "ir" = "install-release"
@@ -98,13 +94,13 @@ device_type = "{% if mise_env is defined and 'tablet' in mise_env %}tablet{% els
 gpu_vendor = "{% if mise_env is defined and 'nvidia' in mise_env %}nvidia{% elif mise_env is defined and 'amd' in mise_env %}amd{% else %}none{% endif %}"
 
 [vars.git_email]
+default = "you@example.com"
 prompt = "Git commit email address"
-required = "Set git_email with mise vars git_email=<you@example.com> or run mise bootstrap --prompt-vars"
 
 [vars.keepassxc_database]
+default = "/path/to/database.kdbx"
 prompt = "KeePassXC database file path"
-required = "Set keepassxc_database with mise vars keepassxc_database=<path> or run mise bootstrap --prompt-vars"
 
 [vars.pcloud_folder]
+default = "/path/to/pCloud"
 prompt = "pCloud local folder path"
-required = "Set pcloud_folder with mise vars pcloud_folder=<path> or run mise bootstrap --prompt-vars"

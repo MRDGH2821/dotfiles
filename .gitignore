@@ -20,8 +20,9 @@ apm_modules/
 opencode.json
 
 # mise local machine overrides
+.config/mise/*.local.toml
+.config/mise/conf.d/*.local.toml
 .miserc.local.toml
-home/.config/mise/*.local.toml
 
 # env files
 .env

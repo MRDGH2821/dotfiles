@@ -505,7 +505,7 @@ fi
 login_shell = "zsh"
 
 [dotfile_groups.home]
-exclude = [".config/mise", ".config/plasma-workspace", "Documents", "*.tera"]
+exclude = [".config/plasma-workspace", "Documents", "*.tera"]
 root = "."
 target = "~"
 

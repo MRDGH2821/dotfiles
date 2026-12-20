@@ -1,39 +1,3 @@
-[bootstrap.hooks.post-dotfiles]
-run_windows = '''
-$config = Join-Path $env:AppData 'espanso'
-$newConfig = Join-Path '{{ vars.pcloud_folder | default(value="") | replace(from="'", to="''") }}' 'Apps\espanso'
-if (Get-Command espanso -ErrorAction SilentlyContinue) {
-  $current = $null
-  if (Test-Path $config) {
-    $item = Get-Item -Force $config
-    if ($item.LinkType -eq 'SymbolicLink') { $current = ($item.Target -join '') }
-  }
-  if ($current -ne $newConfig) {
-    espanso stop 2>$null
-    if (Test-Path $config) { Remove-Item -Recurse -Force $config }
-    New-Item -ItemType SymbolicLink -Path $config -Target $newConfig | Out-Null
-  }
-  espanso service register
-  espanso service restart
-}
-'''
-
-[bootstrap.hooks.post-tools]
-run_windows = '''
-if (Get-Command gh -ErrorAction SilentlyContinue) {
-  $null = gh auth status 2>$null
-  if ($LASTEXITCODE -ne 0) { gh auth login -p https -h github.com -w }
-  gh auth setup-git
-}
-if (Get-Command ggshield -ErrorAction SilentlyContinue) {
-  ggshield install -m global
-}
-if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
-  oh-my-posh font install meslo
-  oh-my-posh enable upgrade
-}
-'''
-
 [bootstrap.packages]
 "winget:7zip.7zip" = "latest"
 "winget:Discord.Discord" = "latest"
@@ -89,3 +53,40 @@ target = "~"
 "~/Documents/PowerShell/Microsoft.VSCode_profile.ps1" = { mode = "template", source = ".config/powershell/profile.ps1.tera" }
 "~/Documents/WindowsPowerShell/Microsoft.PowerShell_profile.ps1" = { mode = "template", source = ".config/powershell/profile.ps1.tera" }
 "~/Documents/WindowsPowerShell/Microsoft.VSCode_profile.ps1" = { mode = "template", source = ".config/powershell/profile.ps1.tera" }
+
+[tasks.bootstrap]
+run_windows = [
+  '''
+$config = Join-Path $env:AppData 'espanso'
+$newConfig = Join-Path '{{ vars.pcloud_folder | default(value="") | replace(from="'", to="''") }}' 'Apps\espanso'
+if (Get-Command espanso -ErrorAction SilentlyContinue) {
+  $current = $null
+  if (Test-Path $config) {
+    $item = Get-Item -Force $config
+    if ($item.LinkType -eq 'SymbolicLink') { $current = ($item.Target -join '') }
+  }
+  if ($current -ne $newConfig) {
+    espanso stop 2>$null
+    if (Test-Path $config) { Remove-Item -Recurse -Force $config }
+    New-Item -ItemType SymbolicLink -Path $config -Target $newConfig | Out-Null
+  }
+  espanso service register
+  espanso service restart
+}
+  ''',
+  '''
+if (Get-Command gh -ErrorAction SilentlyContinue) {
+  $null = gh auth status 2>$null
+  if ($LASTEXITCODE -ne 0) { gh auth login -p https -h github.com -w }
+  gh auth setup-git
+}
+if (Get-Command ggshield -ErrorAction SilentlyContinue) {
+  ggshield install -m global
+}
+if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
+  oh-my-posh font install meslo
+  oh-my-posh enable upgrade
+}
+  '''
+]
+shell = "powershell -Command"

@@ -66,7 +66,10 @@ local markdown = new Group {
 
 local repository_checks = new Group {
   steps {
-    ["check-added-large-files"] = Builtins.check_added_large_files
+    // Pre-existing font asset moved from files/dot_local to home/.local.
+    ["check-added-large-files"] = (Builtins.check_added_large_files) {
+      exclude = List("home/.local/share/fonts/NotoColorEmoji.ttf")
+    }
     ["check-case-conflict"] = Builtins.check_case_conflict
     ["check-executables-have-shebangs"] = Builtins.check_executables_have_shebangs
     ["check-merge-conflict"] = Builtins.check_merge_conflict

@@ -32,6 +32,8 @@ home/.config/mise/*.local.toml
 **.egg-info
 **/__pycache__/**
 *.local
+!home/.local/
+!home/.local/**
 .DS_Store
 .devenv
 .direnv

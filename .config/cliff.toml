@@ -44,10 +44,14 @@ header = """
 # Changelog\n
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.\n
 """
+# cspell:ignore instl ation bscri
 # postprocessors
 postprocessors = [
   # Replace the placeholder `$REPO` with the repository URL.
-  { pattern = '\$REPO', replace = "https://github.com/MRDGH2821/dotfiles" }
+  { pattern = '\$REPO', replace = "https://github.com/MRDGH2821/dotfiles" },
+  # Preserve spelling fixes in generated changelog entries.
+  { pattern = "instl{2}ation", replace = "installation" },
+  { pattern = '\bscri[t]\b', replace = "script" }
 ]
 # Remove leading and trailing whitespaces from the changelog's body.
 trim = true

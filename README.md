@@ -7,64 +7,73 @@ Dotfiles and machine setup managed with [mise](https://mise.jdx.dev/)
 
 ## Apply to a fresh machine
 
-Install mise, then let mise clone this repository, link its
-`home/.config/mise` directory as the global mise config, and bootstrap the
-machine:
+Install mise, then let mise clone this repository and bootstrap it from its
+project config:
 
 ```sh
 curl https://mise.run | sh
-mv ~/.config/mise ~/.config/mise.bak 2>/dev/null || true
-mise -E kde,laptop,amd bootstrap \
+MISE_AUTO_ENV=true mise -E kde,laptop,amd bootstrap \
   --from <repository-url> \
   --from-dir ~/.dotfiles \
-  --config-dir home/.config/mise \
-  --save-env --prompt-vars --yes
+  --prompt-vars --yes
 ```
 
-`--from` keeps the checkout at `~/.dotfiles` and applies it as a bootstrap
-project. `--config-dir home/.config/mise` links `~/.config/mise` to the global
-config directory inside that checkout. The target path must be missing, empty,
-or already this link, so move an existing `~/.config/mise` aside first.
+`--from` keeps the checkout at `~/.dotfiles`, trusts the repository's project
+config for this run, and bootstraps from the project root. The machine setup
+lives in `.config/mise/conf.d/` and `.config/mise/config.linux.toml` or
+`config.windows.toml`; the root `.miserc.toml` enables platform config files.
+Set `MISE_AUTO_ENV=true` for the initial `--from` run because `.miserc.toml` is
+discovered from the current directory, which is outside the checkout; later
+commands from `~/.dotfiles` read it automatically.
 `--adopt` does not fit this repository: it expects the repository root to be
 the global mise config (`config.toml`, `conf.d/`, and `tasks/` at the root) or a
-tracked setup repository containing `.mise-history/format.toml`. Here the
-global config lives under `home/.config/mise`.
+tracked setup repository containing `.mise-history/format.toml`. Here the mise
+files are under `.config/mise/`.
 
 Choose the profiles for the machine: `kde` for KDE, `laptop` or `tablet`, and
-`amd`, `nvidia`, or `none` for the GPU. `--save-env` stores the selection in
-`~/.config/mise/miserc.local.toml` (ignored by Git). `--prompt-vars` asks for
-`git_email`, `pcloud_folder`, and `keepassxc_database`; the answers are saved
-outside the repository. Provide them as environment variables of the same
-names to skip the prompts, or set them after the first run:
+`amd`, `nvidia`, or `none` for the GPU. `--prompt-vars` asks for `git_email`,
+`pcloud_folder`, and `keepassxc_database`; the answers are saved outside the
+repository. Provide them as environment variables of the same names to skip
+the prompts, or set them after the first run:
 
 ```sh
+cd ~/.dotfiles
+mise trust
 mise vars git_email=you@example.com
 mise vars pcloud_folder=/path/to/pCloud
 mise vars keepassxc_database=/path/to/database.kdbx
 ```
 
-On Windows (PowerShell), install mise first, move an existing config directory
-aside if needed, and use the same `--from --config-dir` flow:
+To keep the profile selection for the checkout, create the gitignored project
+override file:
+
+```sh
+printf 'env = ["kde", "laptop", "amd"]\n' > ~/.dotfiles/.miserc.local.toml
+```
+
+On Windows (PowerShell), install mise first and use the same `--from` flow:
 
 ```powershell
-if (Test-Path "$env:USERPROFILE\.config\mise") {
-  Move-Item "$env:USERPROFILE\.config\mise" "$env:USERPROFILE\.config\mise.bak"
-}
-mise -E laptop,none bootstrap --from <repository-url> --from-dir "$env:USERPROFILE\.dotfiles" --config-dir home/.config/mise --save-env --prompt-vars --yes
+$env:MISE_AUTO_ENV = "true"
+mise -E laptop,none bootstrap --from <repository-url> --from-dir "$env:USERPROFILE\.dotfiles" --prompt-vars --yes
 ```
 
 Use `laptop` or `tablet` and `amd`, `nvidia`, or `none`; omit `kde` on
 Windows.
 
-`--from` runs bootstrap from the checkout under `~/.dotfiles`, so the
-repository's contributor `.config/mise` configuration also loads during that
-run. Later commands such as `mise dot apply` and `mise bootstrap --update` find
-the linked global config through `~/.config/mise` and the checkout through that
-link.
+`--from` trusts the project config only for that run. Later commands must run
+from the checkout (or with `mise -C ~/.dotfiles`), and non-interactive commands
+need `mise trust ~/.dotfiles` first. Because the setup is project config, no
+global `~/.config/mise` config is installed: global tools, settings, and
+`mise dot apply` are only available while mise loads the project. The
+checkout's contributor `.config/mise` config also loads, so its tool pins
+override overlapping home `[tools]` entries.
 
-Preview and apply parts independently when needed:
+Preview and apply parts independently from the checkout:
 
 ```sh
+cd ~/.dotfiles
+mise trust
 mise bootstrap --dry-run
 MISE_NO_HOOKS=1 mise dot apply
 mise dot status
@@ -74,11 +83,11 @@ mise bootstrap --update
 ## Layout
 
 `home/` is the single home-shaped source tree deployed to `~` with
-`[dotfile_groups.home]` (`symlink-each` by default). `home/.config/mise/` is
-the global mise configuration linked by the setup command above and excluded
-from the dotfiles walk. Platform setup lives in `home/.config/mise/config.linux.toml`
-and `home/.config/mise/config.windows.toml`, loaded by `auto_env = true` in
-`home/.config/mise/miserc.toml`.
+`[dotfile_groups.home]` (`symlink-each` by default). Project setup lives in
+`.config/mise/conf.d/00-home.toml` (settings, vars, and tools),
+`.config/mise/conf.d/ai-*.toml`, and `.config/mise/config.linux.toml` or
+`.config/mise/config.windows.toml`, loaded by `auto_env = true` in the root
+`.miserc.toml`. `dotfiles.root` resolves to `{{ config_root }}/home`.
 
 Templates use the `.tera` suffix, Tera syntax, `[vars]`, and the selected
 config environments. Machine values are not committed.
@@ -101,8 +110,11 @@ config environments. Machine values are not committed.
   `/etc/pam.d/u2f-sufficient` files are inline `[bootstrap.files]` entries in
   `config.linux.toml` with `root:root`, mode `0644`, and Linux gating.
 - Setup without a native mise section lives in idempotent `[bootstrap.hooks]`
-  entries. Windows hooks use `run_windows` and the global
-  `windows_default_inline_shell_args = "powershell -NoProfile -Command"` setting.
+  entries. Windows PowerShell setup runs in `[tasks.bootstrap]` with
+  `shell = "powershell -Command"` because `windows_default_inline_shell_args` is
+  global-only and ignored in project config. `self_update.auto` is likewise
+  global-only and is not set by the project config. Project `[tools]` and the
+  project `mise.lock` now also cover the migrated home tool list.
 
 ## Contributing
 

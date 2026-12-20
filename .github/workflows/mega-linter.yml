@@ -115,8 +115,12 @@ jobs:
             github.event.pull_request.head.repo.full_name == github.repository
           ) && !contains(github.event.head_commit.message, 'skip fix')
         name: Create Pull Request with applied fixes
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3, 2026-11-10
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4, 2026-11-10
         with:
+          # PR events check out a detached merge commit, so the target branch
+          # must be named explicitly; push events default to the checked-out
+          # branch's name.
+          base: ${{ github.event.pull_request.base.ref || github.ref_name }}
           commit-message: "chore(megalinter): apply linters automatic fixes"
           labels: bot
           sign-commits: true
@@ -162,7 +166,7 @@ jobs:
             github.event.pull_request.head.repo.full_name == github.repository
           ) && !contains(github.event.head_commit.message, 'skip fix')
         name: Commit and push applied linter fixes
-        uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
         with:
           branch: |-
             ${{

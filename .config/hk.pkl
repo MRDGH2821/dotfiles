@@ -1,88 +1,101 @@
-amends "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
+amends "hk:/Config.pkl"
 
-import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Builtins.pkl"
-// Keep this version pinned to the latest copier-mr-mise release; the zip is
-// attached to each `v*` release by .github/workflows/pkl-package.yml.
-import
-  "package://github.com/MRDGH2821/copier-mr-mise/releases/download/v0.30.0/mr-hk-hooks@0.30.0#/MrHkHooks.pkl"
+import "hk:/Builtins.pkl"
+// The release pre-bump hook updates this tag pin.
+import "hk:/git/github.com/MRDGH2821/copier-mr-mise@v0.37.5/src/hk-hooks/MrHkHooks.pkl"
 
-local sorters = new Group {
+local sorting = new Group {
   steps {
+    ["keep-sorted"] = Builtins.keep_sorted
     ["cspell-sort"] = MrHkHooks.cspell_sort
     ["jscpd-sort"] = MrHkHooks.jscpd_sort
-    ["keep-sorted"] = Builtins.keep_sorted
-    ["toml-sort"] = MrHkHooks.toml_sort
     ["key-sort"] = MrHkHooks.key_sort
-    ["gitignore-tidy"] = (MrHkHooks.gitignore_tidy) { exclude = "**/.chezmoiignore" }
+    ["toml-sort"] = MrHkHooks.toml_sort
+    ["gitignore-tidy"] = MrHkHooks.gitignore_tidy
   }
 }
 
-local secret_linters = new Group {
+local config_files = new Group {
+  steps {
+    ["hk-validate"] = Builtins.hk_validate
+    ["pkl"] = (Builtins.pkl) {
+      check { command = "pkl eval --external-module-reader 'hk=hk read' {{files}} >/dev/null" }
+    }
+    ["pkl-format"] = Builtins.pkl_format
+    ["tombi-format"] = Builtins.tombi_format
+    ["tombi"] = (Builtins.tombi) { depends = "tombi-format" }
+    ["ryl"] = (Builtins.ryl) { depends = "ryl-format" }
+    ["ryl-format"] = Builtins.ryl_format
+  }
+}
+
+local python = new Group {
+  steps {
+    ["ruff"] = (Builtins.ruff) { depends = "ruff-format" }
+    ["ruff-format"] = Builtins.ruff_format
+    ["ty"] = Builtins.ty
+    ["uv_lock"] = Builtins.uv_lock
+  }
+}
+
+local typescript = new Group {
+  steps {
+    ["bun-check"] = Builtins.bun_check
+    ["bun-test"] = Builtins.bun_test
+  }
+}
+
+local text_style = new Group {
+  steps {
+    ["trailing-whitespace"] = Builtins.trailing_whitespace
+    ["mixed-line-ending"] = Builtins.mixed_line_ending
+    ["editorconfig-checker"] = Builtins.editorconfig_checker
+    ["fix-smart-quotes"] = Builtins.fix_smart_quotes
+  }
+}
+
+local markdown = new Group {
+  steps {
+    ["rumdl-format"] = Builtins.rumdl_format
+    ["rumdl"] = (Builtins.rumdl) { depends = List("rumdl-format") }
+    ["ryl-markdown-format"] = Builtins.ryl_markdown_format
+    ["ryl-markdown"] = (Builtins.ryl_markdown) { depends = List("ryl-markdown-format") }
+    ["sort-markdown-tables"] = MrHkHooks.sort_markdown_tables
+  }
+}
+
+local repository_checks = new Group {
+  steps {
+    ["check-added-large-files"] = Builtins.check_added_large_files
+    ["check-case-conflict"] = Builtins.check_case_conflict
+    ["check-executables-have-shebangs"] = Builtins.check_executables_have_shebangs
+    ["check-merge-conflict"] = Builtins.check_merge_conflict
+    ["check-portable-filenames"] = Builtins.check_portable_filenames
+    ["check-shebang-scripts-are-executable"] = Builtins.check_shebang_scripts_are_executable
+    ["check-symlinks"] = Builtins.check_symlinks
+    ["destroyed-symlinks"] = Builtins.destroyed_symlinks
+    ["check-placeholders"] = MrHkHooks.check_placeholders
+    ["ls-lint"] = Builtins.ls_lint
+  }
+}
+
+local secrets = new Group {
   steps {
     ["betterleaks"] = Builtins.betterleaks
     ["detect-private-key"] = Builtins.detect_private_key
   }
 }
 
-local config_linters = new Group {
-  steps {
-    ["pkl"] = Builtins.pkl
-    ["pkl_format"] = Builtins.pkl_format
-    ["tombi"] = (Builtins.tombi) { depends = "tombi_format" }
-    ["tombi_format"] = Builtins.tombi_format
-    ["xmllint"] = (Builtins.xmllint) {
-      // shortcut: xmllint can alter mixed-content whitespace; use a preservation-aware formatter when XML text depends on exact spacing.
-      glob = List("**/*.xml", "**/dolphinui.rc", "**/fontconfig/**/*.conf") // cspell:ignore dolphinui
-      fix =
-        """
-        for file in {{files}}; do
-        tmp=$(mktemp "${file}.tmp.XXXXXX") || exit 1
-        if XMLLINT_INDENT="  " xmllint --format --encode UTF-8 --output "$tmp" "$file" &&
-          mv "$tmp" "$file"; then
-        :
-        else
-        rm -f "$tmp"
-        exit 1
-        fi
-        done
-        """
-    }
-  }
-}
-
-local misc_linters = new Group {
-  steps {
-    ["check_merge_conflict"] = Builtins.check_merge_conflict
-    ["check_shebang_scripts_are_executable"] = Builtins.check_shebang_scripts_are_executable
-    ["check-placeholders"] = MrHkHooks.check_placeholders
-    ["ls_lint"] = Builtins.ls_lint
-  }
-}
-
-local text_linters = new Group {
-  steps {
-    ["fix_smart_quotes"] = Builtins.fix_smart_quotes
-    ["rumdl"] = (Builtins.rumdl) { depends = List("rumdl_format") }
-    ["rumdl_format"] = Builtins.rumdl_format
-    ["ryl"] = Builtins.ryl
-    ["ryl_markdown"] = Builtins.ryl_markdown
-    ["sort-markdown-tables"] = MrHkHooks.sort_markdown_tables
-  }
-}
-
-local style_linters = new Group {
-  steps {
-    ["trailing-whitespace"] = Builtins.trailing_whitespace
-    ["newlines"] = Builtins.newlines
-    ["mixed_line_ending"] = Builtins.mixed_line_ending
-    ["editorconfig-checker"] = Builtins.editorconfig_checker
-  }
-}
-
-local spell_linters = new Group {
+local spelling = new Group {
   steps {
     ["cspell"] = Builtins.cspell
     ["typos"] = Builtins.typos
+  }
+}
+
+local formatting = new Group {
+  steps {
+    ["bun-fmt"] = Builtins.bun_fmt
   }
 }
 
@@ -96,38 +109,41 @@ exclude =
     "**/mise/locks/**",
     "**/npm-shrinkwrap.json",
     "**/package-lock.json",
-    "**/pnpm-lock.yaml",
-    "AGENTS.md",
-    "CLAUDE.md"
+    "**/pnpm-lock.yaml"
+    // "AGENTS.md",
+    // "CLAUDE.md"
     // keep-sorted end
   )
 
 steps = new Mapping<String, Step | Group> {
-  ["sorters"] = sorters
-  ["config"] = config_linters
-  ["style"] = style_linters
-  ["text"] = text_linters
-  ["misc"] = misc_linters
-  ["secrets"] = secret_linters
-  ["spell"] = spell_linters
-  ["bun_fmt"] = Builtins.bun_fmt
+  ["sorting"] = sorting
+  ["config-files"] = config_files
+  ["python"] = python
+  ["typescript"] = typescript
+  ["text-style"] = text_style
+  ["markdown"] = markdown
+  ["repository-checks"] = repository_checks
+  ["secrets"] = secrets
+  ["spelling"] = spelling
+  ["formatting"] = formatting
+  ["newlines"] = (Builtins.newlines) { exclusive = true }
 }
 
 hooks {
   ["pre-commit"] {
     steps {
-      ["no_commit_to_branch"] = Builtins.no_commit_to_branch
+      ["no-commit-to-branch"] = Builtins.no_commit_to_branch
     }
   }
   ["pre-push"] {
     steps {
-      ["no_commit_to_branch"] = Builtins.no_commit_to_branch
+      ["no-commit-to-branch"] = Builtins.no_commit_to_branch
     }
   }
   ["commit-msg"] {
     steps {
-      ["check_conventional_commit"] = Builtins.check_conventional_commit
-      ["cocogitto_commit_msg"] = Builtins.cocogitto_commit_msg
+      ["check-conventional-commit"] = Builtins.check_conventional_commit
+      ["cocogitto-commit-msg"] = Builtins.cocogitto_commit_msg
       ["cspell"] = Builtins.cspell_commit_message
       ["typos"] = Builtins.typos
     }

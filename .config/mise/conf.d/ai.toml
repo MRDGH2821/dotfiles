@@ -1,0 +1,28 @@
+[deps.capabilities]
+auto = true
+description = "Install Agent plugins"
+# tombi: format.rules.array-values-order = "ascending"
+outputs = [
+  ".agents/skills/",
+  ".claude/",
+  ".codex/",
+  ".config/capa/capabilities.lock",
+  ".mcp.json"
+]
+run = "capa install --yes"
+# tombi: format.rules.array-values-order = "ascending"
+sources = [".config/capa/", ".config/capa/config.yaml"]
+
+[hooks]
+enter = ["capa start"]
+postinstall = [{ task = "ai-setup" }]
+
+[tasks]
+ai-setup = "capa install --yes"
+
+[tasks.prepare]
+interactive = true
+run = [{ task = "ai-setup" }]
+
+[tools]
+"github:infragate/capa" = { minimum_release_age = "0", version = "3.1.0" }

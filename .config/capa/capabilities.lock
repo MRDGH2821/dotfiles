@@ -1,6 +1,6 @@
 version: 1
-generator: capa@2.4.0
-generatedAt: '2026-11-11T08:52:57.143Z'
+generator: capa@3.1.0
+generatedAt: '2026-12-20T01:40:13.169Z'
 skills:
   - id: atomic-commits
     source: github
@@ -16,31 +16,31 @@ skills:
     skillName: bootstrap
     requestedVersion: null
     requestedRef: null
-    resolvedRef: d7af1197d4214599b8143794212b6094c9096d99
-    resolvedVersion: v2.4.0
+    resolvedRef: e615336673afe5445919ee91e567710bc2ac95cb
+    resolvedVersion: v3.1.0
   - id: capabilities-manager
     source: github
     repo: infragate/capa
     skillName: capabilities-manager
     requestedVersion: null
     requestedRef: null
-    resolvedRef: d7af1197d4214599b8143794212b6094c9096d99
-    resolvedVersion: v2.4.0
+    resolvedRef: e615336673afe5445919ee91e567710bc2ac95cb
+    resolvedVersion: v3.1.0
   - id: gh
     source: github
     repo: cli/cli
     skillName: gh
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 63837fb778d6a39f02be0ce76ff89f2bc8d74bdc
-    resolvedVersion: v2.103.3
+    resolvedRef: 2f28d66fec4786d7e0fe6e549407932b73435b81
+    resolvedVersion: v2.108.0
   - id: git-commit
     source: github
     repo: github/awesome-copilot
     skillName: git-commit
     requestedVersion: null
     requestedRef: null
-    resolvedRef: b6483db44fb602654bca6a097185fcaddb305f97
+    resolvedRef: ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b
     resolvedVersion: null
 plugins:
   - id: caveman
@@ -50,10 +50,21 @@ plugins:
     requestedSearchName: null
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 1e91f1306d602d4ca23618701b1185575ae1869b
-    resolvedVersion: v4.1.0
+    resolvedRef: 35c0b3066f039a5e49f07faec2585270da15e37f
+    resolvedVersion: v5.1.0
     manifestName: caveman
-    manifestVersion: 4.1.0
+    manifestVersion: 5.1.0
+  - id: copier-mr-mise
+    source: github
+    repo: MRDGH2821/copier-mr-mise
+    subpath: plugins/copier-mr-mise
+    requestedSearchName: null
+    requestedVersion: null
+    requestedRef: null
+    resolvedRef: 0a6c0f820d084551f666f189cb574a25b5331514
+    resolvedVersion: v0.37.5
+    manifestName: copier-mr-mise
+    manifestVersion: 0.37.5
   - id: mattpocock-skills
     source: github
     repo: mattpocock/skills
@@ -61,10 +72,10 @@ plugins:
     requestedSearchName: null
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 24fe0ef7737efae15c87225755e9f6f5965e4888
-    resolvedVersion: v1.3.1
+    resolvedRef: d1478fcb140db0b93c0c8df17bcfd311844749d0
+    resolvedVersion: v1.3.2
     manifestName: mattpocock-skills
-    manifestVersion: 1.3.1
+    manifestVersion: 1.3.2
   - id: megalinter
     source: github
     repo: oxsecurity/megalinter
@@ -72,21 +83,21 @@ plugins:
     requestedSearchName: null
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 9949bad031045f366be2467e00e8371a7328a2e2
-    resolvedVersion: v10.1.0
+    resolvedRef: f2fe8c1cba37091848df3e524066c8c23ef353ed
+    resolvedVersion: v10.2.0
     manifestName: megalinter
-    manifestVersion: 1.0.5
+    manifestVersion: 1.0.27
   - id: paad
     source: github
-    repo: Ovid/paad
+    repo: ovid/paad
     subpath: plugins/paad
     requestedSearchName: null
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 7425d7384c3c7813f5e695fc37edf49403208527
+    resolvedRef: 9cd34d2b6268a7acc47a4bc0a82ec196e6cadf70
     resolvedVersion: null
     manifestName: paad
-    manifestVersion: 2.0.2
+    manifestVersion: 2.1.0
   - id: ponytail
     source: github
     repo: DietrichGebert/ponytail
@@ -94,8 +105,8 @@ plugins:
     requestedSearchName: null
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 7801d061243d7b753bad0e0b3c057cd250b11755
-    resolvedVersion: v5.3.3
+    resolvedRef: 4b36f09c2754e7663f93afe1ee8b79b684e59356
+    resolvedVersion: v5.4.0
     manifestName: ponytail
-    manifestVersion: 5.3.3
+    manifestVersion: 5.4.0
 hooks: []

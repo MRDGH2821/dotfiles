@@ -166,10 +166,10 @@ running a release command.
 ## Agent instruction sources
 
 Edit this file for shared guidance. Use other files in
-`.config/capabilities/instructions/` for project-specific context and
-`.config/capabilities/rules/` for shared policies.
+`.config/capa/instructions/` for project-specific context and
+`.config/capa/rules/` for shared policies.
 
-After editing these sources, run `mise run ai-setup` when `capabilities.yaml`
+After editing these sources, run `mise run ai-setup` when `.config/capa/config.yaml`
 exists. Otherwise, keep corresponding `AGENTS.md` sections in sync. Keep
 editable sources outside `.agents/rules/`; Capa prunes that generated directory.
 
@@ -177,11 +177,12 @@ editable sources outside `.agents/rules/`; Capa prunes that generated directory.
 
 Read the relevant rule before acting:
 
-- Branching, committing, or creating a pull request: `.config/capabilities/rules/commits.md`.
-- For an AI-assisted commit, also read `.config/capabilities/rules/ai-co-author.md`.
-- Recording AI-assisted work: `.config/capabilities/rules/ai-logs.md`.
-- Reviewing on behalf of a human: `.config/capabilities/rules/ai-reviews.md`.
-- Using mise or hk, or running project checks: `.config/capabilities/rules/tooling.md`.
+- Branching, committing, or creating a pull request: `.config/capa/rules/commits.md`.
+- Committing or publishing or editing reviews, pull requests, issues, or comments: `.config/capa/rules/ai-attribution.md`.
+- Recording AI-assisted work: `.config/capa/rules/ai-logs.md`.
+- Reviewing on behalf of a human: `.config/capa/rules/ai-reviews.md`.
+- Using mise or hk, or running project checks: `.config/capa/rules/tooling.md`.
+- Adding app or library config resolution: `.config/capa/rules/config-directory.md`.
 
 ### Dependencies
 
@@ -203,7 +204,24 @@ Inspect source files, dependency manifests, and configuration to learn the proje
 
 Use `copier update` to apply template updates, then review the resulting changes.
 
-### Recommendations
+### Configuration directory
 
-When implementing a tool, CLI, or library that reads its own configuration, consider the `.config/` recommendation in `README.md`. Verify its fit against maintained source and configuration before following it.
+When implementing a tool, CLI, or library that reads its own configuration, follow
+`.config/capa/rules/config-directory.md`.
 <!-- capa:end:template-context -->
+
+<!-- capa:start:rule:config-directory -->
+## Configuration directory
+
+If this project is a tool, CLI, or library that reads its own configuration,
+support resolving it from a project-level `.config/` directory
+(e.g. `.config/<project-slug>.toml`) alongside any other locations you accept.
+It keeps consumers' repo roots tidy and follows an emerging cross-ecosystem
+convention:
+
+- <https://github.com/numtide/prj-spec> — project directory specification
+- <https://dot-config.github.io/> — the `.config/` directory convention
+- <https://github.com/pi0/config-dir> — reference implementation for resolving it
+
+Verify fit against maintained source and configuration before following it.
+<!-- capa:end:rule:config-directory -->

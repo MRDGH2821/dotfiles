@@ -1,0 +1,8 @@
+---
+scripts:
+  setup: |
+    mise trust
+    mise install
+    mise run prepare
+    mise deps
+setupAgentStartupPolicy: wait-for-setup

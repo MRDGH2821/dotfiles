@@ -1,0 +1,12 @@
+[tasks.opencode]
+# tombi: format.rules.array-values-order = "ascending"
+run = [
+  "engram setup opencode",
+  "herdr integration install opencode",
+  "opencode plugin add https://github.com/DietrichGebert/ponytail",
+  "rtk init -g --opencode"
+]
+tools = { "opencode" = "latest" }
+
+[tools]
+opencode = { minimum_release_age = "0", version = "latest" }

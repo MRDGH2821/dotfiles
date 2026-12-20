@@ -14,7 +14,7 @@
     "allow_concurrent_runs": false,
     "args": [
       "-c",
-      "'nix fmt || mise run fmt || hk fix || treefmt -vv || oxfmt --write .'"
+      "'nix fmt || mise run fmt || hk fix || treefmt -vv || bun fmt --write .'"
     ],
     "command": "sh",
     "hide": "never",
@@ -50,6 +50,13 @@
     "command": "sourcegit",
     "hide": "always",
     "label": "Open Sourcegit",
+    "tags": ["git"]
+  },
+  {
+    "args": ["\"$ZED_WORKTREE_ROOT\""],
+    "command": "gitvolt",
+    "hide": "always",
+    "label": "Open GitVolt",
     "tags": ["git"]
   },
   {

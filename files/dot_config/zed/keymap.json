@@ -25,6 +25,12 @@
   },
   {
     "bindings": {
+      "alt-ctrl-g": [
+        "task::Spawn",
+        {
+          "task_name": "Open GitVolt"
+        }
+      ],
       "alt-g": [
         "task::Spawn",
         {

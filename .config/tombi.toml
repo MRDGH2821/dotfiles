@@ -7,19 +7,38 @@ include = ["cog.toml"]
 
 [[schemas]]
 path = "https://schemastore.org/treefmt.json"
-include = ["treefmt.toml"]
+# tombi: format.rules.array-values-order = "ascending"
+include = [
+  "**/.config/treefmt.toml",
+  "**/treefmt.toml",
+  ".config/treefmt.toml",
+  "treefmt.toml"
+]
 
 [[schemas]]
 path = "https://www.schemastore.org/ryl.json"
-include = ["ryl.toml"]
+# tombi: format.rules.array-values-order = "ascending"
+include = ["**/.config/ryl.toml", "**/ryl.toml", ".config/ryl.toml", "ryl.toml"]
+
+[[schemas]]
+path = "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/packages/cspell-types/cspell.schema.json"
+# tombi: format.rules.array-values-order = "ascending"
+include = [
+  "**/.config/cspell.config.toml",
+  "**/cspell.config.toml",
+  ".config/cspell.config.toml",
+  "cspell.config.toml"
+]
 
 [[schemas]]
 path = "https://mise.jdx.dev/schema/mise.json"
 # tombi: format.rules.array-values-order = "ascending"
 include = [
+  "**/.config/mise/conf.d/*.toml",
   "**/.config/mise/config.toml",
   "**/.mise.toml",
   "**/mise.toml",
+  ".config/mise/conf.d/*.toml",
   ".config/mise/config.toml",
   ".mise.toml",
   "mise.toml"
@@ -30,10 +49,22 @@ root = "tasks"
 path = "https://mise.jdx.dev/schema/mise-task.json"
 # tombi: format.rules.array-values-order = "ascending"
 include = [
+  "**/.config/mise/conf.d/*.toml",
   "**/.config/mise/config.toml",
   "**/.mise.toml",
   "**/mise.toml",
+  ".config/mise/conf.d/*.toml",
   ".config/mise/config.toml",
   ".mise.toml",
   "mise.toml"
 ]
+
+[[schemas]]
+path = "https://www.schemastore.org/bunfig.json"
+include = ["bunfig.toml"]
+
+[[schemas]]
+path = "https://raw.githubusercontent.com/infragate/capa/main/schema/capabilities.schema.json"
+# tombi: format.rules.array-values-order = "ascending"
+include = ["**/.config/capa/config.toml", ".config/capa/config.toml"]
+strict = false

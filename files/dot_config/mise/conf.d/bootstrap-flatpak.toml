@@ -1,0 +1,15 @@
+[bootstrap.hooks.pre-packages]
+run = [
+  "flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo --user"
+]
+
+[bootstrap.packages]
+"flatpak-user:app.grayjay.Grayjay" = "latest"
+"flatpak-user:com.github.tchx84.Flatseal" = "latest"
+"flatpak-user:io.ente.auth" = "latest"
+"flatpak-user:io.github.alainm23.planify" = "latest"
+"flatpak-user:io.github.flattool.Warehouse" = "latest"
+"flatpak-user:io.github.radiolamp.mangojuice" = "latest"
+"flatpak-user:org.gnome.Firmware" = "latest"
+"flatpak-user:org.gramps_project.Gramps" = "latest"
+"flatpak-user:org.onlyoffice.desktopeditors" = "latest"

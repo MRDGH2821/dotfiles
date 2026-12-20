@@ -138,8 +138,11 @@ Verify: `git credential-libsecret` (or full path) with operation `get`/`store`, 
    ```
 
 2. **Debian/Ubuntu** → install build deps + compile the shipped contrib tree (or upstream tarball), then set `credential.helper` to the resulting binary path (or install into `libexec/git-core` via `make install` and use the short name).
+
 3. **Need one command across many Linux hosts** → `brew install git-credential-libsecret` (Linuxbrew), then configure short name or absolute Homebrew path.
+
 4. **Nix** → `pkgs.git.override { withLibsecret = true; }` and point `credential.helper` at that package's `git-credential-libsecret`.
+
 5. **macOS / Windows** → do **not** prioritize libsecret; use osxkeychain / wincred / GCM per upstream.
 
 **Package-per-distro matrix (quick):**

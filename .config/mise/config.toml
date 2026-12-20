@@ -1,38 +1,13 @@
 [deps.bun]
 auto = true
 
-[deps.capabilities]
-auto = true
-description = "Install Agent plugins"
-# tombi: format.rules.array-values-order = "ascending"
-outputs = [
-  ".agents/skills/",
-  ".claude/",
-  ".codex/",
-  ".cursor/",
-  ".kiro/",
-  ".mcp.json",
-  "capabilities.lock"
-]
-run = "capa install --yes"
-# tombi: format.rules.array-values-order = "ascending"
-sources = [
-  ".config/capabilities/",
-  "capabilities.yaml",
-  "template/.config/capabilities/"
-]
-
-[deps.uv]
-auto = true
-
 [env]
 HK_MISE = 1
+_.file = [".env"]
 
 [hooks]
 # Automatically install/update git hooks when tools are installed.
-# Then reconcile agent capabilities — capa is installed as a mise tool, so it
-# is guaranteed present by the time postinstall runs.
-postinstall = ["hk install --mise", { task = "ai-setup" }]
+postinstall = ["hk install --mise"]
 
 [settings]
 experimental = true
@@ -43,7 +18,6 @@ lockfile_auto_prune = true
 use_git_credentials = true
 
 [tasks]
-ai-setup = "capa install --yes"
 check = ["hk check --all", "cog check"]
 prepare-ci = ["bun ci"]
 
@@ -63,32 +37,29 @@ sources = [
 
 [tasks.prepare]
 interactive = true
-run = ["bun install", { task = "ai-setup" }]
+run = ["bun install"]
 
 [tools]
-"aqua:google/keep-sorted" = "0.11.0"
-"aqua:owenlamont/ryl" = "0.29.0"
-betterleaks = "1.10.1"
-bun = "1.4.4"
+"aqua:google/keep-sorted" = "0.11.1"
+"aqua:owenlamont/ryl" = "0.30.1"
+betterleaks = "2.0.3"
+bun = "1.4.5"
 cocogitto = "7.0.0"
-cspell = "10.4.1"
+cspell = "10.7.0"
 editorconfig-checker = "4.0.2"
-gh = "2.104.0"
 git-cliff = "2.14.2"
 "github:MRDGH2821/Sort-Markdown-Tables" = "0.6.0"
-"github:infragate/capa" = "2.4.0"
-hk = { version = "2.12.0", workflow = "release.yml" }
+hk = { version = "2.18.0", workflow = "release.yml" }
 ls-lint = "2.3.2"
-pkl = "0.33.0"
+pkl = "0.33.2"
 "pypi:lorenzwalthert/gitignore-tidy" = "latest"
-"pypi:toml-sort" = "0.25.0"
-python = "latest"
-ruff = "0.17.4"
-rumdl = "0.3.4"
-tombi = "1.11.2"
-typos = "1.52.2"
-uv = "0.13.8"
-yq = "4.54.3"
+"pypi:toml-sort" = "0.26.0"
+python = "3.15.3"
+rumdl = "0.4.2"
+tombi = "1.12.0"
+typos = "1.53.0"
+uv = "0.13.17"
+yq = "4.55.1"
 
 [[watch_files]]
 # tombi: format.rules.array-values-order = "ascending"

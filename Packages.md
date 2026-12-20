@@ -73,7 +73,6 @@
 | Podman                   | 🚫   | 👍🧰   | 👍🧰   | 👍🧰   | 🚫      |
 | Powertoys                | 🚫   | 🚫     | 🚫     | 🚫     | 👍🧰    |
 | Rclone                   | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
-| Shapin                   | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | Shellcheck               | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | Shfmt                    | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | Skanlite                 | 👍🧰 | 👍🧰   | 👍🧰   | 👍🧰   | 🚫      |
@@ -112,9 +111,9 @@
 | copilot                  | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | count-patchula           | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | cspell                   | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
-| cursor-agent             | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | direnv                   | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | emplace                  | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
+| engram                   | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | escrcpy                  | 🪽🔗 | 🪽🔗   | 🪽🔗   | 🪽🔗   | 🚫      |
 | fd                       | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | flatpak                  | 👍🧰 | 👍🧰   | 👍🧰   | 👍🧰   | 🚫      |
@@ -125,7 +124,7 @@
 | git-credential-libsecret | 🚫   | 🚫     | 👍🧰   | 🚫     | 🚫      |
 | git-credential-oauth     | 🧰   | 🧰     | 🧰     | 🧰     | 👍🧰    |
 | go-yq                    | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
-| hashpinner               | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
+| grok                     | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | herdr                    | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | hermes                   | 💻🔗 | 💻🔗   | 💻🔗   | 💻🔗   | 🚫      |
 | hk                       | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
@@ -139,15 +138,16 @@
 | ls-lint                  | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | marktext                 | 🚫   | 👍📥   | 👍📥   | 👍📥   | 🚫      |
 | mcp-nixos                | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
-| memorix                  | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | mr-boxington             | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | nix                      | 👍🧰 | 👍🧰   | 👍🧰   | 👍🧰   | 🚫      |
 | node                     | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | npm                      | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | nvtop                    | 🚫   | 👍🧰   | 👍🧰   | 👍🧰   | 🚫      |
 | oh-my-pi                 | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
+| opencode                 | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | opencodex                | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | orca                     | 🚫   | 👍📥   | 👍📥   | 🚫     | 🚫      |
+| orcacompass              | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | pCloud                   | 🚫   | 🚫     | 🚫     | 🚫     | 👍🧰    |
 | packslip                 | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | pam-u2f                  | 👍🧰 | 👍🧰   | 👍🧰   | 👍🧰   | 🚫      |
@@ -159,6 +159,8 @@
 | prettypst                | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | print-manager            | 👍🧰 | 👍🧰   | 🚫     | 👍🧰   | 🚫      |
 | psmux                    | 🚫   | 🚫     | 🚫     | 🚫     | 👍🧰    |
+| python                   | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
+| refpinner                | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | repgrep                  | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | ripgrep                  | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |
 | rtk                      | 🧰   | 🧰     | 🧰     | 🧰     | 🧰      |

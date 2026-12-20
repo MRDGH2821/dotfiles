@@ -1,0 +1,17 @@
+[tasks.grok]
+depends = [{ task = "grok-clean-plugin" }]
+# tombi: format.rules.array-values-order = "ascending"
+run = [
+  "grok plugin install https://github.com/DietrichGebert/ponytail --trust",
+  # "engram setup cursor",
+  "grok plugin install mattpocock-skills@claude-plugins-official --trust",
+  "herdr integration install grok"
+  # "rtk init -g --agent grok"
+]
+tools = { grok = "latest" }
+
+[tasks.grok-clean-plugin]
+run = ["grok plugin uninstall ponytail"]
+
+[tools]
+grok = { minimum_release_age = "0", version = "latest" }

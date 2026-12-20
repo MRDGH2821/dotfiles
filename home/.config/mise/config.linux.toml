@@ -521,3 +521,21 @@ target = "~"
 "~/.config/powershell/Microsoft.VSCode_profile.ps1" = { mode = "template", source = ".config/powershell/profile.ps1.tera" }
 "~/.config/spectaclerc" = { mode = "template" }
 "~/.config/zed/settings.json" = { mode = "copy", permissions = "0600" }
+
+[shell_alias]
+bunx = "bun x"
+cat = "bat --paging=never"
+dir = "dir --color=auto"
+dnf = "dnf5"
+egrep = "egrep --color=auto"
+fgrep = "fgrep --color=auto"
+grep = "grep --color=auto"
+l = "ls -CF"
+la = "ls -A"
+ll = "ls -alF"
+ls = "ls --color=auto"
+tb = "nc termbin.com 9999"
+tf = "touchfile"
+vdir = "vdir --color=auto"
+wget = 'wget --hsts-file="${XDG_CACHE_HOME}/wget-hsts"'
+zed = "{% if exec(command='command -v zeditor >/dev/null 2>&1 && echo yes || true') == 'yes' %}zeditor{% else %}command zed{% endif %}"

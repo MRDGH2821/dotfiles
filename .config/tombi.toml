@@ -66,8 +66,5 @@ include = ["bunfig.toml"]
 [[schemas]]
 path = "https://raw.githubusercontent.com/infragate/capa/main/schema/capabilities.schema.json"
 # tombi: format.rules.array-values-order = "ascending"
-include = [
-  "**/.config/capa/config.toml",
-  ".config/capa/config.toml",
-]
+include = ["**/.config/capa/config.toml", ".config/capa/config.toml"]
 strict = false

@@ -7,24 +7,35 @@ Dotfiles and machine setup managed with [mise](https://mise.jdx.dev/)
 
 ## Apply to a fresh machine
 
-Install mise, clone this repository, and link mise's global config to the
-home-shaped source tree:
+Install mise, then let mise clone this repository, link its
+`home/.config/mise` directory as the global mise config, and bootstrap the
+machine:
 
 ```sh
 curl https://mise.run | sh
-git clone <repository-url> ~/.dotfiles
-mkdir -p ~/.config
 mv ~/.config/mise ~/.config/mise.bak 2>/dev/null || true
-ln -s ~/.dotfiles/home/.config/mise ~/.config/mise
-cd ~
-mise -E kde,laptop,amd bootstrap --save-env --prompt-vars --yes
+mise -E kde,laptop,amd bootstrap \
+  --from <repository-url> \
+  --from-dir ~/.dotfiles \
+  --config-dir home/.config/mise \
+  --save-env --prompt-vars --yes
 ```
+
+`--from` keeps the checkout at `~/.dotfiles` and applies it as a bootstrap
+project. `--config-dir home/.config/mise` links `~/.config/mise` to the global
+config directory inside that checkout. The target path must be missing, empty,
+or already this link, so move an existing `~/.config/mise` aside first.
+`--adopt` does not fit this repository: it expects the repository root to be
+the global mise config (`config.toml`, `conf.d/`, and `tasks/` at the root) or a
+tracked setup repository containing `.mise-history/format.toml`. Here the
+global config lives under `home/.config/mise`.
 
 Choose the profiles for the machine: `kde` for KDE, `laptop` or `tablet`, and
 `amd`, `nvidia`, or `none` for the GPU. `--save-env` stores the selection in
 `~/.config/mise/miserc.local.toml` (ignored by Git). `--prompt-vars` asks for
 `git_email`, `pcloud_folder`, and `keepassxc_database`; the answers are saved
-outside the repository. You can set them beforehand instead:
+outside the repository. Provide them as environment variables of the same
+names to skip the prompts, or set them after the first run:
 
 ```sh
 mise vars git_email=you@example.com
@@ -32,22 +43,24 @@ mise vars pcloud_folder=/path/to/pCloud
 mise vars keepassxc_database=/path/to/database.kdbx
 ```
 
-On Windows (PowerShell), link the config directory with a junction and run
-bootstrap from the profile directory:
+On Windows (PowerShell), install mise first, move an existing config directory
+aside if needed, and use the same `--from --config-dir` flow:
 
 ```powershell
-git clone <repository-url> "$env:USERPROFILE\.dotfiles"
-New-Item -ItemType Junction -Path "$env:USERPROFILE\.config\mise" -Target "$env:USERPROFILE\.dotfiles\home\.config\mise"
-Set-Location $env:USERPROFILE
-mise -E laptop,none bootstrap --save-env --prompt-vars --yes
+if (Test-Path "$env:USERPROFILE\.config\mise") {
+  Move-Item "$env:USERPROFILE\.config\mise" "$env:USERPROFILE\.config\mise.bak"
+}
+mise -E laptop,none bootstrap --from <repository-url> --from-dir "$env:USERPROFILE\.dotfiles" --config-dir home/.config/mise --save-env --prompt-vars --yes
 ```
 
 Use `laptop` or `tablet` and `amd`, `nvidia`, or `none`; omit `kde` on
 Windows.
 
-Run machine setup from a directory outside the checkout. The repository's own
-`.config/mise/config.toml` is its contributor toolchain, and mise loads it when
-commands run from inside `~/.dotfiles`.
+`--from` runs bootstrap from the checkout under `~/.dotfiles`, so the
+repository's contributor `.config/mise` configuration also loads during that
+run. Later commands such as `mise dot apply` and `mise bootstrap --update` find
+the linked global config through `~/.config/mise` and the checkout through that
+link.
 
 Preview and apply parts independently when needed:
 

@@ -11,7 +11,7 @@ local sorting = new Group {
     ["jscpd-sort"] = MrHkHooks.jscpd_sort
     ["key-sort"] = MrHkHooks.key_sort
     ["toml-sort"] = MrHkHooks.toml_sort
-    ["gitignore-tidy"] = MrHkHooks.gitignore_tidy
+    ["gitignore-tidy"] = (MrHkHooks.gitignore_tidy) { exclude = "**/.chezmoiignore" }
   }
 }
 

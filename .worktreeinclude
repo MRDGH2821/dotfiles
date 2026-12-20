@@ -1,0 +1,4 @@
+# https://orca.dev/docs/model/orca-yaml#worktreeinclude-format-and-copy-budget
+.env
+.env.local
+.envrc.local

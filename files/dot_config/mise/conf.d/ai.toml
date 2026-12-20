@@ -1,0 +1,18 @@
+[tasks.ai-setup-global]
+# tombi: format.rules.array-values-order = "ascending"
+run = [
+  { task = "antigravity" },
+  { task = "claude-code" },
+  { task = "codex" },
+  { task = "grok" },
+  { task = "hermes" },
+  { task = "omp" },
+  { task = "opencode" }
+]
+
+[tools]
+"github:Gentleman-Programming/engram" = { minimum_release_age = "0", version = "latest" }
+"github:infragate/capa" = { minimum_release_age = "0", version = "latest" }
+"github:lidge-jun/opencodex" = { minimum_release_age = "0", version = "latest" }
+"npm:orcacompass" = "latest"
+rtk = "latest"

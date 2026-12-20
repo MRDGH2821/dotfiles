@@ -32,10 +32,11 @@ opencode.json
 .devenv
 .direnv
 .git
+.out/
 .pre-commit-config.yaml
 .svn
 .venv/
-.worktrees/
+.worktrees
 /.devenv
 __MACOSX
 __pycache__
@@ -43,4 +44,5 @@ dist/
 megalinter-reports/
 node_modules/
 report/
+site/
 target/

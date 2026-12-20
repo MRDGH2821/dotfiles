@@ -1,10 +1,10 @@
 ---
 trust:
-  - https://github.com/MRDGH2821/copier-mr-minimal.git
-  - gh:MRDGH2821/copier-mr-minimal
+  - https://github.com/MRDGH2821/copier-mr-nix.git
+  - gh:MRDGH2821/copier-mr-nix
   - https://gitlab.com/axisnexa/an-repo-template.git
   - gl:axisnexa/an-repo-template
-  - https://gitlab.com/AxisNexa/an-repo-template.git
-  - gl:AxisNexa/an-repo-template
+  - https://github.com/AxisNexa/an-repo-template.git
+  - gh:AxisNexa/an-repo-template
   - https://github.com/MRDGH2821/copier-mr-mise.git
   - gh:MRDGH2821/copier-mr-mise

@@ -1,0 +1,3 @@
+[bootstrap.packages]
+"nix:github:nix-community/nixos-cli#nixos-cli" = "latest"
+"nix:nixd" = "latest"

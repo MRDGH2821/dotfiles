@@ -1,0 +1,45 @@
+[bootstrap.dnf.repos]
+waydroid-helper = { copr = "cuteneko/waydroid-helper" }
+
+[bootstrap.packages]
+"dnf:discord" = "latest"
+"dnf:espanso-wayland" = "latest"
+"dnf:filelight" = { env = ["kde"], version = "latest" }
+"dnf:firefox" = "latest"
+"dnf:flatpak" = "latest"
+"dnf:gamescope" = "latest"
+"dnf:git" = "latest"
+"dnf:git-credential-libsecret" = "latest"
+"dnf:gnupg2" = "latest"
+"dnf:iio-sensor-proxy" = { env = ["tablet"], version = "latest" }
+"dnf:kcalc" = { env = ["kde"], version = "latest" }
+"dnf:kclock" = { env = ["kde"], version = "latest" }
+"dnf:kde-partitionmanager" = { env = ["kde"], version = "latest" }
+"dnf:keepassxc" = "latest"
+"dnf:kleopatra" = "latest"
+"dnf:libavcodec-freeworld" = "latest"
+"dnf:mangohud" = "latest"
+"dnf:meld" = "latest"
+"dnf:nix" = "latest"
+"dnf:nvtop" = "latest"
+"dnf:obs-studio" = { env = ["laptop"], version = "latest" }
+"dnf:obs-studio-plugin-vkcapture" = { env = ["laptop"], version = "latest" }
+"dnf:obs-studio-plugin-vlc-video" = { env = ["laptop"], version = "latest" }
+"dnf:obs-studio-plugin-webkitgtk" = { env = ["laptop"], version = "latest" }
+"dnf:pam-u2f" = "latest"
+"dnf:pamu2fcfg" = "latest"
+"dnf:plasma-camera" = "latest"
+"dnf:podman" = "latest"
+"dnf:podman-docker" = "latest"
+"dnf:sane-backends" = "latest"
+"dnf:skanlite" = { env = ["kde"], version = "latest" }
+"dnf:skanpage" = { env = ["kde"], version = "latest" }
+"dnf:steam" = "latest"
+"dnf:syncthing" = "latest"
+"dnf:syncthingplasmoid-qt6" = { env = ["kde"], version = "latest" }
+"dnf:syncthingtray-qt6" = "latest"
+"dnf:system-config-printer" = "latest"
+"dnf:vlc" = "latest"
+"dnf:waydroid" = { env = ["tablet"], version = "latest" }
+"dnf:waydroid-helper" = { env = ["tablet"], version = "latest" }
+"dnf:zsh" = "latest"

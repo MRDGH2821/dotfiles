@@ -1,0 +1,13 @@
+[tasks.antigravity]
+# tombi: format.rules.array-values-order = "ascending"
+run = [
+  "agy plugin install https://github.com/DietrichGebert/ponytail",
+  "agy plugin install https://github.com/mattpocock/skills",
+  "engram setup antigravity-cli",
+  "herdr integration install antigravity-cli",
+  "rtk init --agent antigravity -g"
+]
+tools = { "antigravity-cli" = "latest" }
+
+[tools]
+antigravity-cli = { minimum_release_age = "0", version = "latest" }

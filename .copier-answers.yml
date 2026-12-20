@@ -1,7 +1,13 @@
 ---
-_commit: v0.30.0
+_commit: v0.37.5
 _src_path: gh:MRDGH2821/copier-mr-mise
-ci: github
-project_name: dotfiles
-use_ai: true
-use_taste_skill: false
+q000_ci: github
+q000_project_name: dotfiles
+q000_project_slug: dotfiles
+q001_use_docs: false
+q001_use_typst: false
+q005_use_python: true
+q005_use_rust: false
+q010_use_ai: true
+q010_use_orca: true
+q010_use_taste_skill: false

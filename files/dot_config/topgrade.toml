@@ -11,6 +11,6 @@ repos = ["~/Projects/*/*"]
 
 [misc]
 cleanup = true
-disable = ["containers"]
-no_self_update = true
+# tombi: format.rules.array-values-order = "ascending"
+disable = ["containers", "self_update"]
 notify_each_step = false

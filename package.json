@@ -2,7 +2,7 @@
   "name": "dotfiles",
   "version": "0.1.1",
   "private": true,
-  "description": "This is my dotfiles repo managed using chezmoi.",
+  "description": "Dotfiles and machine setup managed with mise bootstrap and mise dotfiles.",
   "author": {
     "name": "MRDGH2821",
     "url": "https://github.com/MRDGH2821"

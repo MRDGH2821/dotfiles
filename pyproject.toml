@@ -1,14 +1,6 @@
 [project]
 name = "dotfiles"
 version = "0.1.1"
-description = "This is my dotfiles repo managed using chezmoi."
+description = "Dotfiles and machine setup managed with mise bootstrap and mise dotfiles."
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = ["pyyaml>=6.0.3", "rich>=15.0.0"]
-
-[project.scripts]
-gen-packages-table = "chez_helpers.gen_packages_table:main"
-repology-filter = "chez_helpers.repology_filter:main"
-
-[tool.uv]
-package = true

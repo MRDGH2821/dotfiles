@@ -1,10 +1,10 @@
 [
   {
     "allow_concurrent_runs": false,
-    "args": ["apply"],
-    "command": "chezmoi",
+    "args": ["dot", "apply"],
+    "command": "mise",
     "hide": "on_success",
-    "label": "Apply Chezmoi",
+    "label": "Apply mise dotfiles",
     "reveal_target": "center"
   },
   {
@@ -30,46 +30,5 @@
     "hide": "on_success",
     "label": "Update Soar",
     "reveal_target": "center"
-  },
-  {
-    "allow_concurrent_runs": false,
-    "args": ["re-add"],
-    "command": "chezmoi",
-    "hide": "on_success",
-    "label": "Re-add files",
-    "reveal_target": "center"
-  },
-  {
-    "allow_concurrent_runs": false,
-    "args": ["state", "delete-bucket", "--bucket=entryState"],
-    "command": "chezmoi",
-    "hide": "on_success",
-    "label": "Clear run_onchange bucket"
-  },
-  {
-    "allow_concurrent_runs": false,
-    "args": ["state", "delete-bucket", "--bucket=scriptState"],
-    "command": "chezmoi",
-    "hide": "on_success",
-    "label": "Clear run_once bucket"
-  },
-  {
-    "args": ["execute-template", "-f", "$ZED_FILE"],
-    "command": "chezmoi",
-    "hide": "never",
-    "label": "Execute Chezmoi template",
-    "reveal_target": "center"
-  },
-  {
-    "args": ["run", "repology-filter"],
-    "command": "uv",
-    "hide": "never",
-    "label": "Search Repology"
-  },
-  {
-    "args": ["run", "generate-package-table"],
-    "command": "mise",
-    "hide": "on_success",
-    "label": "Generate packages table"
   }
 ]

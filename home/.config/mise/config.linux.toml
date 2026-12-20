@@ -1,0 +1,523 @@
+[bootstrap.apt.sources.fastfetch]
+ppa = "zhangsongcui3371/fastfetch"
+
+[bootstrap.apt.sources.firefox]
+components = "main"
+fingerprint = "35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3"
+key = "https://packages.mozilla.org/apt/repo-signing-key.gpg"
+suites = "mozilla"
+uris = "https://packages.mozilla.org/apt"
+
+[bootstrap.apt.sources.keepassxc]
+ppa = "phoerious/keepassxc"
+
+[bootstrap.apt.sources.obs-studio]
+ppa = "obsproject/obs-studio"
+
+[bootstrap.apt.sources.waydroid-helper]
+ppa = "ichigo666/ppa"
+
+[bootstrap.dnf.repos]
+waydroid-helper = { copr = "cuteneko/waydroid-helper" }
+
+[bootstrap.files."/etc/pam.d/fingerprint-sufficient"]
+content = '''
+#%PAM-1.0
+# Make sure to include this file in /etc/pam.d/sudo & /usr/lib/pam.d/polkit-1
+# Add following lines in the above mentioned file:
+# auth include fingerprint-sufficient
+
+# Configure using pamu2fcfg in debian based system using
+# https://support.yubico.com/hc/en-us/articles/360016649099-Ubuntu-Linux-Login-Guide-U2F
+
+# Configure using pamu2fcfg in fedora based system using
+# https://fedoramagazine.org/use-fido-u2f-security-keys-with-fedora-linux/
+
+# Below are the configuration steps common to both above mentioned URLs and should work with any linux distro
+# mkdir -p ~/.config/Yubico
+# pamu2fcfg > ~/.config/Yubico/u2f_keys
+# pamu2fcfg --nouser >> ~/.config/Yubico/u2f_keys
+
+auth		    sufficient  	pam_fprintd_grosshack.so
+auth		    sufficient  	pam_unix.so try_first_pass nullok
+auth 			  sufficient  	pam_fprintd.so
+auth        sufficient    pam_u2f.so debug_file=/var/log/pam-u2f.log cue [cue_prompt=[sudo\] Touch your Yubikey!]
+'''
+group = "root"
+mode = "0644"
+os = "linux"
+owner = "root"
+
+[bootstrap.files."/etc/pam.d/u2f-sufficient"]
+content = '''
+#%PAM-1.0
+# Make sure to include this file in /etc/pam.d/sudo & /usr/lib/pam.d/polkit-1
+# Add following lines in the above mentioned file:
+# auth include u2f-sufficient
+
+# Configure using pamu2fcfg in debian based system using
+# https://support.yubico.com/hc/en-us/articles/360016649099-Ubuntu-Linux-Login-Guide-U2F
+
+# Configure using pamu2fcfg in fedora based system using
+# https://fedoramagazine.org/use-fido-u2f-security-keys-with-fedora-linux/
+
+# Below are the configuration steps common to both above mentioned URLs and should work with any linux distro
+# mkdir -p ~/.config/Yubico
+# pamu2fcfg > ~/.config/Yubico/u2f_keys
+# pamu2fcfg --nouser >> ~/.config/Yubico/u2f_keys
+
+auth sufficient pam_u2f.so debug_file=/var/log/pam-u2f.log cue [cue_prompt=[sudo\] Touch your Yubikey!]
+'''
+group = "root"
+mode = "0644"
+os = "linux"
+owner = "root"
+
+[bootstrap.hooks.post-dotfiles]
+description = "Sync Soar, configure Espanso, Waydroid, and KDE"
+run = '''
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
+
+if ! command -v soar >/dev/null 2>&1; then
+  curl -fsSL https://raw.githubusercontent.com/pkgforge/soar/main/install.sh | sh
+fi
+if command -v soar >/dev/null 2>&1; then
+  soar_cfg="$HOME/.config/soar/packages.toml"
+  soar_stamp="$HOME/.local/state/mise/soar-packages.sha256"
+  if [ -f "$soar_cfg" ]; then
+    soar_hash="$(sha256sum "$soar_cfg" | awk '{print $1}')"
+    if [ ! -f "$soar_stamp" ] || [ "$(cat "$soar_stamp")" != "$soar_hash" ]; then
+      soar sync
+      soar apply --prune
+      soar update
+      mkdir -p "$(dirname "$soar_stamp")"
+      printf '%s\n' "$soar_hash" > "$soar_stamp"
+    fi
+  fi
+fi
+
+if command -v espanso >/dev/null 2>&1; then
+  espanso_target={{ ((vars.pcloud_folder | default(value="")) ~ "/Apps/espanso") | quote }}
+  espanso_config="$HOME/.config/espanso"
+  if [ ! -L "$espanso_config" ] || [ "$(readlink "$espanso_config")" != "$espanso_target" ]; then
+    espanso stop >/dev/null 2>&1 || true
+    rm -rf "$espanso_config"
+    ln -s "$espanso_target" "$espanso_config"
+  fi
+  espanso service register >/dev/null 2>&1 || true
+  espanso service restart >/dev/null 2>&1 || true
+fi
+{% if vars.device_type == "tablet" %}
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl --user enable --now waydroid-monitor.service || true
+  sudo systemctl enable --now waydroid-mount.service || true
+fi
+{% endif %}
+{% if mise_env is defined and 'kde' in mise_env %}
+kde_write=''
+if command -v kwriteconfig6 >/dev/null 2>&1; then
+  kde_write='kwriteconfig6'
+elif command -v kwriteconfig5 >/dev/null 2>&1; then
+  kde_write='kwriteconfig5'
+fi
+if [ -n "$kde_write" ]; then
+  "$kde_write" --file "$HOME/.config/systemsettingsrc" --group systemsettings_sidebar_mode --key HighlightNonDefaultSettings true
+  "$kde_write" --file "$HOME/.config/kglobalshortcutsrc" --group services --group org.kde.spectacle.desktop --key RectangularRegionScreenShot "$(printf 'Meta+Shift+Print\tMeta+Shift+S')"
+fi
+{% endif %}
+'''
+
+[bootstrap.hooks.post-packages]
+description = "Install Linux curl apps and Debian/Ubuntu .deb releases"
+run = '''
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
+if [ -r /etc/os-release ]; then
+  . /etc/os-release
+fi
+distro_vc="${VERSION_CODENAME:-}"
+distro_uc="${UBUNTU_CODENAME:-}"
+
+if ! command -v calibre >/dev/null 2>&1; then
+  sudo -v && wget -nv -O- https://download.calibre-ebook.com/linux-installer.sh | sudo sh /dev/stdin
+fi
+if ! command -v hermes >/dev/null 2>&1; then
+  curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+fi
+if ! command -v oh-my-posh >/dev/null 2>&1; then
+  curl -s https://ohmyposh.dev/install.sh | bash -s -- -d "$HOME/.local/bin"
+fi
+if ! command -v tailscale >/dev/null 2>&1; then
+  curl -fsSL https://tailscale.com/install.sh | sh
+fi
+if ! command -v zed >/dev/null 2>&1; then
+  curl -f https://zed.dev/install.sh | sh
+fi
+
+install_deb_url() {
+  pkg_name="$1"
+  pkg_url="$2"
+  if ! dpkg-query -W -f='${Status}' "$pkg_name" 2>/dev/null | grep -q 'install ok installed'; then
+    sudo nala install --update -y -o APT::Get::AllowUnauthenticated=true "$pkg_url"
+  fi
+}
+
+case "$distro_vc" in
+  forky|gigi|kali-rolling|trixie)
+    if command -v apt >/dev/null 2>&1; then
+      install_deb_url steam "https://cdn.akamai.steamstatic.com/client/installer/steam.deb"
+      install_deb_url discord "https://discord.com/api/download?platform=linux&format=deb"
+    fi
+    ;;
+  *)
+    case "$distro_uc" in
+      jammy|noble|oracular|plucky|questing|resolute)
+        if command -v apt >/dev/null 2>&1; then
+          install_deb_url steam "https://cdn.akamai.steamstatic.com/client/installer/steam.deb"
+          install_deb_url discord "https://discord.com/api/download?platform=linux&format=deb"
+        fi
+        ;;
+    esac
+    ;;
+esac
+
+if command -v aa-status >/dev/null 2>&1; then
+  sudo aa-disable firefox >/dev/null 2>&1 || true
+fi
+'''
+
+[bootstrap.hooks.post-tools]
+description = "Configure GitHub CLI, install-release apps, fonts, and Espanso capability"
+run = '''
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
+if [ -r /etc/os-release ]; then
+  . /etc/os-release
+fi
+distro_id="${ID:-}"
+distro_vc="${VERSION_CODENAME:-}"
+distro_uc="${UBUNTU_CODENAME:-}"
+
+if command -v gh >/dev/null 2>&1; then
+  if ! gh auth status >/dev/null 2>&1; then
+    gh auth login -p https -h github.com -w
+  fi
+  gh auth setup-git
+fi
+
+if command -v oh-my-posh >/dev/null 2>&1; then
+  if ! command -v fc-list >/dev/null 2>&1 || ! fc-list 2>/dev/null | grep -qi 'Meslo'; then
+    oh-my-posh font install meslo
+  fi
+  oh-my-posh enable upgrade
+fi
+
+if command -v espanso >/dev/null 2>&1; then
+  espanso_path="$(command -v espanso)"
+  sudo setcap "cap_dac_override+p" "$espanso_path"
+fi
+
+if command -v install-release >/dev/null 2>&1; then
+  ir_ls="$(install-release ls 2>/dev/null || true)"
+  install_release() {
+    ir_name="$1"
+    shift
+    ir_url="$1"
+    shift
+    if ! printf '%s\n' "$ir_ls" | grep -qi "$ir_name"; then
+      install-release get --pkg -y "$ir_url" "$@"
+    fi
+  }
+  case "$distro_id" in
+    fedora|nobara)
+      install_release heroicgameslauncher https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher
+      install_release marktext https://github.com/marktext/marktext
+      install_release sourcegit https://github.com/sourcegit-scm/sourcegit
+      install_release orca https://github.com/stablyai/orca
+      ;;
+    *)
+      case "$distro_vc" in
+        forky|gigi|kali-rolling|trixie)
+          install_release espanso https://github.com/espanso/espanso --file wayland
+          install_release heroicgameslauncher https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher
+          install_release marktext https://github.com/marktext/marktext
+          install_release sourcegit https://github.com/sourcegit-scm/sourcegit
+          install_release orca https://github.com/stablyai/orca
+          ;;
+        *)
+          case "$distro_uc" in
+            jammy|noble|oracular|plucky|questing|resolute)
+              install_release espanso https://github.com/espanso/espanso
+              install_release heroicgameslauncher https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher
+              install_release marktext https://github.com/marktext/marktext
+              install_release sourcegit https://github.com/sourcegit-scm/sourcegit
+              ;;
+          esac
+          ;;
+      esac
+      ;;
+  esac
+fi
+'''
+
+[bootstrap.hooks.pre-packages]
+description = "Prepare host package managers and repositories (Arch, Fedora, Debian, Ubuntu)"
+run = '''
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
+if [ -r /etc/os-release ]; then
+  . /etc/os-release
+fi
+distro_id="${ID:-}"
+distro_vc="${VERSION_CODENAME:-}"
+distro_uc="${UBUNTU_CODENAME:-}"
+
+case "$distro_id" in
+  arch|cachyos|endeavouros)
+    if ! grep -q '^\[chaotic-aur\]' /etc/pacman.conf 2>/dev/null; then
+      sudo pacman-key --recv-key 3056513887B78AEB --keyserver keyserver.ubuntu.com
+      sudo pacman-key --lsign-key 3056513887B78AEB
+      sudo pacman -U --noconfirm 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst' 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst'
+      printf '\n[chaotic-aur]\nInclude = /etc/pacman.d/chaotic-mirrorlist\n' | sudo tee -a /etc/pacman.conf >/dev/null
+    fi
+    sudo pacman -S --noconfirm --needed yay paru flatpak
+    ;;
+  fedora|nobara)
+    sudo dnf install -y dnf5 dnf-plugins-core flatpak gcc
+    if ! grep -q '^max_parallel_downloads=10' /etc/dnf/dnf.conf 2>/dev/null; then
+      printf '\nmax_parallel_downloads=10\n' | sudo tee -a /etc/dnf/dnf.conf >/dev/null
+    fi
+    if ! grep -q '^fastestmirror=True' /etc/dnf/dnf.conf 2>/dev/null; then
+      printf '\nfastestmirror=True\n' | sudo tee -a /etc/dnf/dnf.conf >/dev/null
+    fi
+    fedora_version="$(rpm -E %fedora)"
+    if ! rpm -q rpmfusion-free-release >/dev/null 2>&1; then
+      sudo dnf install -y "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-${fedora_version}.noarch.rpm" "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-${fedora_version}.noarch.rpm"
+    fi
+    sudo dnf config-manager setopt fedora-cisco-openh264.enabled=1 -y >/dev/null 2>&1 || true
+    if [ ! -f /etc/yum.repos.d/home:mkittler.repo ]; then
+      sudo dnf config-manager addrepo --from-repofile="https://download.opensuse.org/repositories/home:mkittler/Fedora_${fedora_version}/home:mkittler.repo" -y
+    fi
+    if ! dnf5 repolist 2>/dev/null | grep -qi terra; then
+      sudo dnf5 install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release -y
+    fi
+    ;;
+  *)
+    case "$distro_vc" in
+      forky|gigi|kali-rolling|trixie)
+        if command -v apt >/dev/null 2>&1; then
+          if ! command -v nala >/dev/null 2>&1; then
+            curl -fsSL https://gitlab.com/volian/volian-archive/-/raw/main/install-nala.sh | bash
+            sudo apt install -y -t nala nala
+            sudo nala fetch --auto -y --https-only --non-free
+          fi
+          sudo nala install --update -y curl wget git ca-certificates libfuse2 gnupg2 flatpak || true
+          if ! command -v waydroid >/dev/null 2>&1; then
+            curl -fsSL https://repo.waydro.id | sudo bash
+          fi
+          if [ "$distro_vc" = trixie ] || [ "${VERSION_ID:-}" = 13 ]; then
+            if [ ! -f /etc/apt/sources.list.d/home:CuteNeko:waydroid-helper.list ]; then
+              printf '%s\n' 'deb https://download.opensuse.org/repositories/home:/CuteNeko:/waydroid-helper/Debian_13/ /' | sudo tee /etc/apt/sources.list.d/home:CuteNeko:waydroid-helper.list >/dev/null
+            fi
+            if [ ! -f /etc/apt/trusted.gpg.d/home_CuteNeko_waydroid-helper.gpg ]; then
+              curl -fsSL https://download.opensuse.org/repositories/home:/CuteNeko:/waydroid-helper/Debian_12/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/home_CuteNeko_waydroid-helper.gpg >/dev/null
+            fi
+            if [ ! -f /etc/apt/preferences.d/99-pywayland.pref ]; then
+              printf 'Package: python3-pywayland\nPin: origin "download.opensuse.org"\nPin-Priority: 1001\n' | sudo tee /etc/apt/preferences.d/99-pywayland.pref >/dev/null
+            fi
+          fi
+          if [ ! -f /etc/apt/preferences.d/mozilla ]; then
+            printf 'Package: *\nPin: origin packages.mozilla.org\nPin-Priority: 1000\n' | sudo tee /etc/apt/preferences.d/mozilla >/dev/null
+          fi
+        fi
+        ;;
+      *)
+        case "$distro_uc" in
+          jammy|noble|oracular|plucky|questing|resolute)
+            if command -v apt >/dev/null 2>&1; then
+              if ! command -v nala >/dev/null 2>&1; then
+                curl -fsSL https://gitlab.com/volian/volian-archive/-/raw/main/install-nala.sh | bash
+                sudo apt install -y -t nala nala
+                sudo nala fetch --auto -y --https-only
+              fi
+              sudo nala install --update -y curl wget git ca-certificates libfuse2 gnupg2 flatpak software-properties-common || true
+              if ! command -v waydroid >/dev/null 2>&1; then
+                curl -fsSL https://repo.waydro.id | sudo bash
+              fi
+              if [ ! -f /etc/apt/sources.list.d/github-cli.list ]; then
+                sudo install -d -m 0755 /etc/apt/keyrings /etc/apt/sources.list.d
+                curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg >/dev/null
+                sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg
+                printf 'deb [arch=%s signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main\n' "$(dpkg --print-architecture)" | sudo tee /etc/apt/sources.list.d/github-cli.list >/dev/null
+              fi
+              if [ ! -f /etc/apt/trusted.gpg.d/debian.griffo.io.gpg ]; then
+                curl -fsSL https://debian.griffo.io/EA0F721D231FDD3A0A17B9AC7808B4DD62C41256.asc | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/debian.griffo.io.gpg
+                griffo_codename="$(lsb_release -sc 2>/dev/null || printf '%s' "$distro_uc")"
+                printf 'deb https://debian.griffo.io/apt %s main\n' "$griffo_codename" | sudo tee /etc/apt/sources.list.d/debian.griffo.io.list >/dev/null
+              fi
+              if [ ! -f /etc/apt/preferences.d/99-ichigo666-ppa.pref ]; then
+                printf 'Package: python3-pywayland\nPin: origin "ppa.launchpadcontent.net"\nPin-Priority: 1001\n' | sudo tee /etc/apt/preferences.d/99-ichigo666-ppa.pref >/dev/null
+              fi
+              if [ ! -f /etc/apt/preferences.d/mozilla ]; then
+                printf 'Package: *\nPin: origin packages.mozilla.org\nPin-Priority: 1000\n' | sudo tee /etc/apt/preferences.d/mozilla >/dev/null
+              fi
+            fi
+            ;;
+        esac
+        ;;
+    esac
+    ;;
+esac
+if command -v flatpak >/dev/null 2>&1; then
+  flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo --user || true
+fi
+'''
+
+[bootstrap.packages]
+"apt:discover" = { env = ["kde"], version = "latest" }
+"apt:ffmpeg" = { env = ["laptop"], version = "latest" }
+"apt:filelight" = { env = ["kde"], version = "latest" }
+"apt:firefox" = "latest"
+"apt:flatpak" = "latest"
+"apt:gamescope" = "latest"
+"apt:git" = "latest"
+"apt:gnupg2" = "latest"
+"apt:iio-sensor-proxy" = { env = ["tablet"], version = "latest" }
+"apt:kcalc" = { env = ["kde"], version = "latest" }
+"apt:kclock" = { env = ["kde"], version = "latest" }
+"apt:keepassxc" = "latest"
+"apt:kleopatra" = "latest"
+"apt:libpam-u2f" = "latest"
+"apt:mangohud" = "latest"
+"apt:meld" = "latest"
+"apt:nix" = "latest"
+"apt:nvtop" = "latest"
+"apt:obs-studio" = { env = ["laptop"], version = "latest" }
+"apt:pamu2fcfg" = "latest"
+"apt:partitionmanager" = { env = ["kde"], version = "latest" }
+"apt:podman" = "latest"
+"apt:print-manager" = { env = ["kde"], version = "latest" }
+"apt:sane-utils" = "latest"
+"apt:skanlite" = { env = ["kde"], version = "latest" }
+"apt:skanpage" = { env = ["kde"], version = "latest" }
+"apt:syncthing" = "latest"
+"apt:syncthingtray" = "latest"
+"apt:syncthingtray-kde-plasma" = { env = ["kde"], version = "latest" }
+"apt:system-config-printer" = "latest"
+"apt:vlc" = "latest"
+"apt:waydroid" = { env = ["tablet"], version = "latest" }
+"apt:waydroid-helper" = { env = ["tablet"], version = "latest" }
+"apt:zsh" = "latest"
+"aur:espanso-wayland" = "latest"
+"aur:heroic-games-launcher-bin" = "latest"
+"aur:mangojuice" = "latest"
+"aur:onlyoffice-bin" = "latest"
+"aur:parui" = "latest"
+"aur:sourcegit-bin" = "latest"
+"dnf:discord" = "latest"
+"dnf:dnf-plugins-core" = "latest"
+"dnf:dnf5" = "latest"
+"dnf:espanso-wayland" = "latest"
+"dnf:filelight" = { env = ["kde"], version = "latest" }
+"dnf:firefox" = "latest"
+"dnf:flatpak" = "latest"
+"dnf:gamescope" = "latest"
+"dnf:gcc" = "latest"
+"dnf:git" = "latest"
+"dnf:git-credential-libsecret" = "latest"
+"dnf:gnupg2" = "latest"
+"dnf:iio-sensor-proxy" = { env = ["tablet"], version = "latest" }
+"dnf:kcalc" = { env = ["kde"], version = "latest" }
+"dnf:kclock" = { env = ["kde"], version = "latest" }
+"dnf:kde-partitionmanager" = { env = ["kde"], version = "latest" }
+"dnf:keepassxc" = "latest"
+"dnf:kleopatra" = "latest"
+"dnf:libavcodec-freeworld" = "latest"
+"dnf:mangohud" = "latest"
+"dnf:meld" = "latest"
+"dnf:nix" = "latest"
+"dnf:nvtop" = "latest"
+"dnf:obs-studio" = { env = ["laptop"], version = "latest" }
+"dnf:obs-studio-plugin-vkcapture" = { env = ["laptop"], version = "latest" }
+"dnf:obs-studio-plugin-vlc-video" = { env = ["laptop"], version = "latest" }
+"dnf:obs-studio-plugin-webkitgtk" = { env = ["laptop"], version = "latest" }
+"dnf:pam-u2f" = "latest"
+"dnf:pamu2fcfg" = "latest"
+"dnf:plasma-camera" = "latest"
+"dnf:podman" = "latest"
+"dnf:podman-docker" = "latest"
+"dnf:sane-backends" = "latest"
+"dnf:skanlite" = { env = ["kde"], version = "latest" }
+"dnf:skanpage" = { env = ["kde"], version = "latest" }
+"dnf:steam" = "latest"
+"dnf:syncthing" = "latest"
+"dnf:syncthingplasmoid-qt6" = { env = ["kde"], version = "latest" }
+"dnf:syncthingtray-qt6" = "latest"
+"dnf:system-config-printer" = "latest"
+"dnf:vlc" = "latest"
+"dnf:waydroid" = { env = ["tablet"], version = "latest" }
+"dnf:waydroid-helper" = { env = ["tablet"], version = "latest" }
+"dnf:zsh" = "latest"
+"flatpak-user:app.grayjay.Grayjay" = "latest"
+"flatpak-user:com.github.tchx84.Flatseal" = "latest"
+"flatpak-user:io.ente.auth" = "latest"
+"flatpak-user:io.github.alainm23.planify" = "latest"
+"flatpak-user:io.github.flattool.Warehouse" = "latest"
+"flatpak-user:io.github.radiolamp.mangojuice" = "latest"
+"flatpak-user:org.gnome.Firmware" = "latest"
+"flatpak-user:org.gramps_project.Gramps" = "latest"
+"flatpak-user:org.onlyoffice.desktopeditors" = "latest"
+"nix:github:nix-community/nixos-cli#nixos-cli" = "latest"
+"nix:nixd" = "latest"
+"pacman:base-devel" = "latest"
+"pacman:discord" = "latest"
+"pacman:discover" = { env = ["kde"], version = "latest" }
+"pacman:filelight" = { env = ["kde"], version = "latest" }
+"pacman:firefox" = "latest"
+"pacman:flatpak" = "latest"
+"pacman:gamescope" = "latest"
+"pacman:git" = "latest"
+"pacman:gnupg" = "latest"
+"pacman:iio-sensor-proxy" = { env = ["tablet"], version = "latest" }
+"pacman:kcalc" = { env = ["kde"], version = "latest" }
+"pacman:kclock" = { env = ["kde"], version = "latest" }
+"pacman:keepassxc" = "latest"
+"pacman:kleopatra" = "latest"
+"pacman:lib32-mangohud" = "latest"
+"pacman:meld" = "latest"
+"pacman:nix" = "latest"
+"pacman:obs-studio" = { env = ["laptop"], version = "latest" }
+"pacman:pam-u2f" = "latest"
+"pacman:partitionmanager" = { env = ["kde"], version = "latest" }
+"pacman:paru" = "latest"
+"pacman:print-manager" = { env = ["kde"], version = "latest" }
+"pacman:sane" = "latest"
+"pacman:skanlite" = { env = ["kde"], version = "latest" }
+"pacman:skanpage" = { env = ["kde"], version = "latest" }
+"pacman:steam" = "latest"
+"pacman:syncthing" = "latest"
+"pacman:syncthingtray-qt6" = "latest"
+"pacman:system-config-printer" = "latest"
+"pacman:unzip" = "latest"
+"pacman:waydroid" = { env = ["tablet"], version = "latest" }
+"pacman:waydroid-helper" = { env = ["tablet"], version = "latest" }
+"pacman:yay" = "latest"
+"pacman:zsh" = "latest"
+
+[bootstrap.user]
+login_shell = "zsh"
+
+[dotfile_groups.home]
+exclude = [".config/mise", ".config/plasma-workspace", "Documents", "*.tera"]
+root = "."
+target = "~"
+
+[dotfile_groups.home.entries]
+"~/.config/emplace.toml" = { mode = "template" }
+"~/.config/git/config" = { mode = "template" }
+"~/.config/marktext/dataCenter.json" = { mode = "template" }
+"~/.config/marktext/preferences.json" = { mode = "template" }
+"~/.config/plasma-workspace" = { mode = "symlink-each", variants = [
+  { profile = "kde" }
+] }
+"~/.config/powershell/Microsoft.PowerShell_profile.ps1" = { mode = "template", source = ".config/powershell/profile.ps1.tera" }
+"~/.config/powershell/Microsoft.VSCode_profile.ps1" = { mode = "template", source = ".config/powershell/profile.ps1.tera" }
+"~/.config/spectaclerc" = { mode = "template" }
+"~/.config/zed/settings.json" = { mode = "copy", permissions = "0600" }

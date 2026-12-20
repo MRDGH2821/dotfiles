@@ -1,0 +1,14 @@
+{
+  "cloudImages": [],
+  "currentUploader": "none",
+  "imageBed": {
+    "github": {
+      "branch": "",
+      "owner": "",
+      "repo": ""
+    }
+  },
+  "imageFolderPath": {{ (vars.pcloud_folder ~ "/Pictures/MarkText-Images") | json_encode }},
+  "screenshotFolderPath": "~/.config/marktext/screenshot",
+  "webImages": []
+}

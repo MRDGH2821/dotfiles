@@ -1,0 +1,5 @@
+repo_directory = "{{ env.HOME }}/.local/share/emplace"
+
+[repo]
+branch = "master"
+file = ".emplace"

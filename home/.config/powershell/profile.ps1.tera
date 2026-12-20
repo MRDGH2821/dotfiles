@@ -1,0 +1,43 @@
+{% if os() != "windows" -%}
+$env:PATH = "$HOME/.local/bin:$env:PATH"
+{% endif -%}
+{% if os() == "windows" -%}
+$package = Get-AppxPackage -Name ohmyposh.cli
+$installLocation = $package.InstallLocation
+
+$themeDirs = @(
+  (Join-Path $env:UserProfile 'AppData/Local/Programs/oh-my-posh/themes')
+  (Join-Path $env:UserProfile '.oh-my-posh/themes')
+  (Join-Path $installLocation 'themes')
+)
+
+$validJsonFiles = @()
+
+foreach ($dir in $themeDirs) {
+  if (Test-Path $dir) {
+    $jsonFiles = Get-ChildItem -Path $dir -Filter '*.json' -File -ErrorAction SilentlyContinue
+    if ($jsonFiles.Count -gt 0) {
+      $validJsonFiles = $jsonFiles
+      break
+    }
+  }
+}
+
+$theme = Get-Random -InputObject $validJsonFiles
+{% else -%}
+$theme = Get-ChildItem ~/.cache/oh-my-posh/themes/*.json | Get-Random
+{% endif -%}
+Write-Output $theme.name
+oh-my-posh --init --shell pwsh --config $theme.FullName | Invoke-Expression
+
+$ChocolateyProfile = "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
+if (Test-Path($ChocolateyProfile)) {
+  Import-Module "$ChocolateyProfile"
+}
+
+Invoke-Expression (& { (zoxide init powershell --cmd cd | Out-String) })
+{% if os() == "windows" -%}
+Remove-Item Alias:cat -Force
+Set-Alias -Name cat -Value bat
+{% endif -%}
+Invoke-Expression -Command $(mcfly init powershell | out-string)

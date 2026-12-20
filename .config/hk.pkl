@@ -9,9 +9,9 @@ local sorting = new Group {
     ["keep-sorted"] = Builtins.keep_sorted
     ["cspell-sort"] = MrHkHooks.cspell_sort
     ["jscpd-sort"] = MrHkHooks.jscpd_sort
-    ["key-sort"] = MrHkHooks.key_sort
+    ["key-sort"] = (MrHkHooks.key_sort) { exclude = List("*.jsonc", "**/*.jsonc") }
     ["toml-sort"] = MrHkHooks.toml_sort
-    ["gitignore-tidy"] = (MrHkHooks.gitignore_tidy) { exclude = "**/.chezmoiignore" }
+    ["gitignore-tidy"] = MrHkHooks.gitignore_tidy
   }
 }
 

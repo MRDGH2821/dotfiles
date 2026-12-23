@@ -13,6 +13,6 @@ run = [
 [tools]
 "github:Gentleman-Programming/engram" = { minimum_release_age = "0", version = "latest" }
 "github:infragate/capa" = { minimum_release_age = "0", version = "latest" }
-"github:lidge-jun/opencodex" = { minimum_release_age = "0", version = "latest" }
+"github:lidge-jun/opencodex" = { minimum_release_age = "0", postinstall = "ocx service restart", version = "latest" }
 "npm:orcacompass" = "latest"
 rtk = "latest"

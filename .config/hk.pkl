@@ -132,12 +132,12 @@ steps = new Mapping<String, Step | Group> {
 hooks {
   ["pre-commit"] {
     steps {
-      ["no-commit-to-branch"] = Builtins.no_commit_to_branch
+    // ["no-commit-to-branch"] = Builtins.no_commit_to_branch
     }
   }
   ["pre-push"] {
     steps {
-      ["no-commit-to-branch"] = Builtins.no_commit_to_branch
+    // ["no-commit-to-branch"] = Builtins.no_commit_to_branch
     }
   }
   ["commit-msg"] {

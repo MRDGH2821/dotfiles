@@ -1,0 +1,62 @@
+[bootstrap.apt.sources.fastfetch]
+ppa = "zhangsongcui3371/fastfetch"
+
+[bootstrap.apt.sources.keepassxc]
+ppa = "phoerious/keepassxc"
+
+[bootstrap.apt.sources.obs-studio]
+ppa = "obsproject/obs-studio"
+
+[bootstrap.apt.sources.waydroid-helper]
+ppa = "ichigo666/ppa"
+
+[bootstrap.hooks.post-tools]
+description = "Install Ubuntu install-release apps"
+run = '''
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
+
+if command -v install-release >/dev/null 2>&1; then
+  ir_ls="$(install-release ls 2>/dev/null || true)"
+  install_release() {
+    ir_name="$1"
+    shift
+    ir_url="$1"
+    shift
+    if ! printf '%s\n' "$ir_ls" | grep -qi "$ir_name"; then
+      install-release get --pkg -y "$ir_url" "$@"
+    fi
+  }
+  install_release espanso https://github.com/espanso/espanso
+fi
+'''
+
+[bootstrap.hooks.pre-packages]
+description = "Prepare Ubuntu host package managers and repositories"
+run = '''
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
+if [ -r /etc/os-release ]; then
+  . /etc/os-release
+fi
+distro_uc="${UBUNTU_CODENAME:-}"
+
+if command -v apt >/dev/null 2>&1; then
+  if command -v nala >/dev/null 2>&1 && [ ! -f /etc/apt/sources.list.d/nala-sources.list ]; then
+    sudo nala fetch --auto -y --https-only
+  fi
+  sudo nala install --update -y software-properties-common || true
+  if [ ! -f /etc/apt/sources.list.d/github-cli.list ]; then
+    sudo install -d -m 0755 /etc/apt/keyrings /etc/apt/sources.list.d
+    curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg >/dev/null
+    sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg
+    printf 'deb [arch=%s signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main\n' "$(dpkg --print-architecture)" | sudo tee /etc/apt/sources.list.d/github-cli.list >/dev/null
+  fi
+  if [ ! -f /etc/apt/trusted.gpg.d/debian.griffo.io.gpg ]; then
+    curl -fsSL https://debian.griffo.io/EA0F721D231FDD3A0A17B9AC7808B4DD62C41256.asc | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/debian.griffo.io.gpg
+    griffo_codename="$(lsb_release -sc 2>/dev/null || printf '%s' "$distro_uc")"
+    printf 'deb https://debian.griffo.io/apt %s main\n' "$griffo_codename" | sudo tee /etc/apt/sources.list.d/debian.griffo.io.list >/dev/null
+  fi
+  if [ ! -f /etc/apt/preferences.d/99-ichigo666-ppa.pref ]; then
+    printf 'Package: python3-pywayland\nPin: origin "ppa.launchpadcontent.net"\nPin-Priority: 1001\n' | sudo tee /etc/apt/preferences.d/99-ichigo666-ppa.pref >/dev/null
+  fi
+fi
+'''

@@ -21,11 +21,6 @@ ppa = "ichigo666/ppa"
 description = "Install Debian/Ubuntu .deb releases"
 run = '''
 export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
-if [ -r /etc/os-release ]; then
-  . /etc/os-release
-fi
-distro_vc="${VERSION_CODENAME:-}"
-distro_uc="${UBUNTU_CODENAME:-}"
 
 install_deb_url() {
   pkg_name="$1"
@@ -35,24 +30,10 @@ install_deb_url() {
   fi
 }
 
-case "$distro_vc" in
-  forky|gigi|kali-rolling|trixie)
-    if command -v apt >/dev/null 2>&1; then
-      install_deb_url steam "https://cdn.akamai.steamstatic.com/client/installer/steam.deb"
-      install_deb_url discord "https://discord.com/api/download?platform=linux&format=deb"
-    fi
-    ;;
-  *)
-    case "$distro_uc" in
-      jammy|noble|oracular|plucky|questing|resolute)
-        if command -v apt >/dev/null 2>&1; then
-          install_deb_url steam "https://cdn.akamai.steamstatic.com/client/installer/steam.deb"
-          install_deb_url discord "https://discord.com/api/download?platform=linux&format=deb"
-        fi
-        ;;
-    esac
-    ;;
-esac
+if command -v apt >/dev/null 2>&1; then
+  install_deb_url steam "https://cdn.akamai.steamstatic.com/client/installer/steam.deb"
+  install_deb_url discord "https://discord.com/api/download?platform=linux&format=deb"
+fi
 '''
 
 [bootstrap.hooks.post-tools]

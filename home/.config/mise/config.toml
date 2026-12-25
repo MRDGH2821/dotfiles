@@ -1,8 +1,6 @@
 [settings]
-dotfiles.root = "{{ config_source | canonicalize | dirname | dirname | dirname }}"
 experimental = true
 lockfile_auto_prune = true
-windows_default_inline_shell_args = "powershell -NoProfile -Command"
 
 [settings.cargo]
 binstall = true
@@ -92,19 +90,3 @@ identity_prefix = "https://github.com/jdx/packslip/.github/workflows/release.yml
 issuer = "https://token.actions.githubusercontent.com"
 list_identity_prefix = "https://github.com/jdx/packslip/.github/workflows/packslip-releases.yml@"
 version = "latest"
-
-[vars]
-device_type = "{% if mise_env is defined and 'tablet' in mise_env %}tablet{% else %}laptop{% endif %}"
-gpu_vendor = "{% if mise_env is defined and 'nvidia' in mise_env %}nvidia{% elif mise_env is defined and 'amd' in mise_env %}amd{% else %}none{% endif %}"
-
-[vars.git_email]
-prompt = "Git commit email address"
-required = "Set git_email with mise vars git_email=<you@example.com> or run mise bootstrap --prompt-vars"
-
-[vars.keepassxc_database]
-prompt = "KeePassXC database file path"
-required = "Set keepassxc_database with mise vars keepassxc_database=<path> or run mise bootstrap --prompt-vars"
-
-[vars.pcloud_folder]
-prompt = "pCloud local folder path"
-required = "Set pcloud_folder with mise vars pcloud_folder=<path> or run mise bootstrap --prompt-vars"

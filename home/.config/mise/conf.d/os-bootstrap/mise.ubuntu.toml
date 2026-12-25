@@ -7,9 +7,6 @@ ppa = "phoerious/keepassxc"
 [bootstrap.apt.sources.obs-studio]
 ppa = "obsproject/obs-studio"
 
-[bootstrap.apt.sources.waydroid-helper]
-ppa = "ichigo666/ppa"
-
 [bootstrap.hooks.pre-packages]
 description = "Prepare Ubuntu host package managers and repositories"
 run = '''

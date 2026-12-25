@@ -52,7 +52,7 @@ os = "linux"
 owner = "root"
 
 [bootstrap.hooks.post-dotfiles]
-description = "Sync Soar, configure Espanso, Waydroid, and KDE"
+description = "Sync Soar, configure Espanso, and KDE"
 run = '''
 export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
 
@@ -85,12 +85,6 @@ if command -v espanso >/dev/null 2>&1; then
   espanso service register >/dev/null 2>&1 || true
   espanso service restart >/dev/null 2>&1 || true
 fi
-{% if vars.device_type == "tablet" %}
-if command -v systemctl >/dev/null 2>&1; then
-  systemctl --user enable --now waydroid-monitor.service || true
-  sudo systemctl enable --now waydroid-mount.service || true
-fi
-{% endif %}
 {% if mise_env is defined and 'kde' in mise_env %}
 kde_write=''
 if command -v kwriteconfig6 >/dev/null 2>&1; then

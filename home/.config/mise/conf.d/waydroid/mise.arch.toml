@@ -1,0 +1,3 @@
+[bootstrap.packages]
+"pacman:waydroid" = { env = ["tablet"], version = "latest" }
+"pacman:waydroid-helper" = { env = ["tablet"], version = "latest" }

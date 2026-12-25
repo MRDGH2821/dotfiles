@@ -29,7 +29,7 @@ description = "Install Debian/Ubuntu install-release apps"
 run = '''
 install-release get --pkg -y https://github.com/espanso/espanso --file wayland
 install-release get --pkg -y https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher
-install_release get --pkg -y https://github.com/marktext/marktext
+install-release get --pkg -y https://github.com/marktext/marktext
 install-release get --pkg -y https://github.com/sourcegit-scm/sourcegit
 install-release get --pkg -y https://github.com/stablyai/orca
 '''
@@ -54,20 +54,6 @@ if command -v apt >/dev/null 2>&1; then
     esac
   fi
   sudo nala install --update -y curl wget git ca-certificates libfuse2 gnupg2 flatpak || true
-  if ! command -v waydroid >/dev/null 2>&1; then
-    curl -fsSL https://repo.waydro.id | sudo bash
-  fi
-  if [ "$distro_vc" = trixie ] || [ "${VERSION_ID:-}" = 13 ]; then
-    if [ ! -f /etc/apt/sources.list.d/home:CuteNeko:waydroid-helper.list ]; then
-      printf '%s\n' 'deb https://download.opensuse.org/repositories/home:/CuteNeko:/waydroid-helper/Debian_13/ /' | sudo tee /etc/apt/sources.list.d/home:CuteNeko:waydroid-helper.list >/dev/null
-    fi
-    if [ ! -f /etc/apt/trusted.gpg.d/home_CuteNeko_waydroid-helper.gpg ]; then
-      curl -fsSL https://download.opensuse.org/repositories/home:/CuteNeko:/waydroid-helper/Debian_12/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/home_CuteNeko_waydroid-helper.gpg >/dev/null
-    fi
-    if [ ! -f /etc/apt/preferences.d/99-pywayland.pref ]; then
-      printf 'Package: python3-pywayland\nPin: origin "download.opensuse.org"\nPin-Priority: 1001\n' | sudo tee /etc/apt/preferences.d/99-pywayland.pref >/dev/null
-    fi
-  fi
 fi
 if command -v flatpak >/dev/null 2>&1; then
   flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo --user || true
@@ -106,6 +92,4 @@ fi
 "apt:syncthingtray-kde-plasma" = { env = ["kde"], version = "latest" }
 "apt:system-config-printer" = "latest"
 "apt:vlc" = "latest"
-"apt:waydroid" = { env = ["tablet"], version = "latest" }
-"apt:waydroid-helper" = { env = ["tablet"], version = "latest" }
 "apt:zsh" = "latest"

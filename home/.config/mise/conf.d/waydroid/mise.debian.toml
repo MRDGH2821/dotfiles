@@ -1,0 +1,30 @@
+[bootstrap.hooks.pre-packages]
+description = "Prepare Waydroid repositories for Debian"
+run = '''
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
+if [ -r /etc/os-release ]; then
+  . /etc/os-release
+fi
+distro_vc="${VERSION_CODENAME:-}"
+
+if command -v apt >/dev/null 2>&1; then
+  if ! command -v waydroid >/dev/null 2>&1; then
+    curl -fsSL https://repo.waydro.id | sudo bash
+  fi
+  if [ "$distro_vc" = trixie ] || [ "${VERSION_ID:-}" = 13 ]; then
+    if [ ! -f /etc/apt/sources.list.d/home:CuteNeko:waydroid-helper.list ]; then
+      printf '%s\n' 'deb https://download.opensuse.org/repositories/home:/CuteNeko:/waydroid-helper/Debian_13/ /' | sudo tee /etc/apt/sources.list.d/home:CuteNeko:waydroid-helper.list >/dev/null
+    fi
+    if [ ! -f /etc/apt/trusted.gpg.d/home_CuteNeko_waydroid-helper.gpg ]; then
+      curl -fsSL https://download.opensuse.org/repositories/home:/CuteNeko:/waydroid-helper/Debian_12/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/home_CuteNeko_waydroid-helper.gpg >/dev/null
+    fi
+    if [ ! -f /etc/apt/preferences.d/99-pywayland.pref ]; then
+      printf 'Package: python3-pywayland\nPin: origin "download.opensuse.org"\nPin-Priority: 1001\n' | sudo tee /etc/apt/preferences.d/99-pywayland.pref >/dev/null
+    fi
+  fi
+fi
+'''
+
+[bootstrap.packages]
+"apt:waydroid" = { env = ["tablet"], version = "latest" }
+"apt:waydroid-helper" = { env = ["tablet"], version = "latest" }

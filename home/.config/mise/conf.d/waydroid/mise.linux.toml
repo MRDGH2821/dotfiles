@@ -1,0 +1,10 @@
+[bootstrap.hooks.post-dotfiles]
+description = "Enable Waydroid systemd services on tablet"
+run = '''
+{% if vars.device_type == "tablet" %}
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl --user enable --now waydroid-monitor.service || true
+  sudo systemctl enable --now waydroid-mount.service || true
+fi
+{% endif %}
+'''

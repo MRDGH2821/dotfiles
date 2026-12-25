@@ -96,7 +96,5 @@ fi
 "pacman:syncthingtray-qt6" = "latest"
 "pacman:system-config-printer" = "latest"
 "pacman:unzip" = "latest"
-"pacman:waydroid" = { env = ["tablet"], version = "latest" }
-"pacman:waydroid-helper" = { env = ["tablet"], version = "latest" }
 "pacman:yay" = "latest"
 "pacman:zsh" = "latest"

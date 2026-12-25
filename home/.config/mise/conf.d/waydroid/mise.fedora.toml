@@ -1,0 +1,6 @@
+[bootstrap.dnf.repos]
+waydroid-helper = { copr = "cuteneko/waydroid-helper" }
+
+[bootstrap.packages]
+"dnf:waydroid" = { env = ["tablet"], version = "latest" }
+"dnf:waydroid-helper" = { env = ["tablet"], version = "latest" }

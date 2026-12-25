@@ -1,6 +1,3 @@
-[bootstrap.dnf.repos]
-waydroid-helper = { copr = "cuteneko/waydroid-helper" }
-
 [bootstrap.files."/etc/dnf/dnf.conf"]
 block = '''
 fastestmirror=True
@@ -80,8 +77,6 @@ fi
 "dnf:syncthingtray-qt6" = "latest"
 "dnf:system-config-printer" = "latest"
 "dnf:vlc" = "latest"
-"dnf:waydroid" = { env = ["tablet"], version = "latest" }
-"dnf:waydroid-helper" = { env = ["tablet"], version = "latest" }
 "dnf:zsh" = "latest"
 
 [env]

@@ -1,13 +1,22 @@
+[bootstrap.files."/etc/pacman.conf"]
+block = '''
+[chaotic-aur]
+Include = /etc/pacman.d/chaotic-mirrorlist
+'''
+id = "chaotic-aur"
+os = "linux"
+phase = "pre-packages"
+
 [bootstrap.hooks.pre-packages]
 description = "Prepare Arch host package managers and repositories"
 run = '''
 export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
 
 if ! grep -q '^\[chaotic-aur\]' /etc/pacman.conf 2>/dev/null; then
-  sudo pacman-key --recv-key 3056513887B78AEB --keyserver keyserver.ubuntu.com
-  sudo pacman-key --lsign-key 3056513887B78AEB
-  sudo pacman -U --noconfirm 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst' 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst'
-  printf '\n[chaotic-aur]\nInclude = /etc/pacman.d/chaotic-mirrorlist\n' | sudo tee -a /etc/pacman.conf >/dev/null
+  sudo pacman-key --recv-key EF925EA60F33D0CB85C44AD13056513887B78AEB --keyserver keyserver.ubuntu.com
+  sudo pacman-key --lsign-key EF925EA60F33D0CB85C44AD13056513887B78AEB
+  sudo pacman -U 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst'
+  sudo pacman -U 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst'
 fi
 sudo pacman -S --noconfirm --needed yay paru flatpak
 if command -v flatpak >/dev/null 2>&1; then

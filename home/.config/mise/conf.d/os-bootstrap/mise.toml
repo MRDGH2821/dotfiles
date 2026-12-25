@@ -1,5 +1,5 @@
 [settings]
-dotfiles.root = "{{ config_source | canonicalize | dirname | dirname | dirname }}"
+dotfiles.root = "{{ config_source | canonicalize | dirname | dirname | dirname | dirname | dirname }}"
 windows_default_inline_shell_args = "powershell -NoProfile -Command"
 
 [vars]

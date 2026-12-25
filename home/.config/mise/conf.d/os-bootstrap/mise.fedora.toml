@@ -12,22 +12,10 @@ phase = "pre-packages"
 [bootstrap.hooks.post-tools]
 description = "Install Fedora install-release apps"
 run = '''
-if command -v install-release >/dev/null 2>&1; then
-  ir_ls="$(install-release ls 2>/dev/null || true)"
-  install_release() {
-    ir_name="$1"
-    shift
-    ir_url="$1"
-    shift
-    if ! printf '%s\n' "$ir_ls" | grep -qi "$ir_name"; then
-      install-release get --pkg -y "$ir_url" "$@"
-    fi
-  }
-  install_release heroicgameslauncher https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher
-  install_release marktext https://github.com/marktext/marktext
-  install_release sourcegit https://github.com/sourcegit-scm/sourcegit
-  install_release orca https://github.com/stablyai/orca
-fi
+install-release get --pkg -y https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher
+install-release get --pkg -y https://github.com/marktext/marktext
+install-release get --pkg -y https://github.com/sourcegit-scm/sourcegit
+install-release get --pkg -y https://github.com/stablyai/orca
 '''
 
 [bootstrap.hooks.pre-packages]

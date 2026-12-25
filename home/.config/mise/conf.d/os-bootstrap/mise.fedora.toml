@@ -1,11 +1,17 @@
 [bootstrap.dnf.repos]
 waydroid-helper = { copr = "cuteneko/waydroid-helper" }
 
+[bootstrap.files."/etc/dnf/dnf.conf"]
+block = '''
+fastestmirror=True
+max_parallel_downloads=10
+'''
+id = "fast-downloads"
+phase = "pre-packages"
+
 [bootstrap.hooks.post-tools]
 description = "Install Fedora install-release apps"
 run = '''
-export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
-
 if command -v install-release >/dev/null 2>&1; then
   ir_ls="$(install-release ls 2>/dev/null || true)"
   install_release() {
@@ -27,15 +33,7 @@ fi
 [bootstrap.hooks.pre-packages]
 description = "Prepare Fedora host package managers and repositories"
 run = '''
-export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
-
 sudo dnf install -y dnf5 dnf-plugins-core flatpak gcc
-if ! grep -q '^max_parallel_downloads=10' /etc/dnf/dnf.conf 2>/dev/null; then
-  printf '\nmax_parallel_downloads=10\n' | sudo tee -a /etc/dnf/dnf.conf >/dev/null
-fi
-if ! grep -q '^fastestmirror=True' /etc/dnf/dnf.conf 2>/dev/null; then
-  printf '\nfastestmirror=True\n' | sudo tee -a /etc/dnf/dnf.conf >/dev/null
-fi
 fedora_version="$(rpm -E %fedora)"
 if ! rpm -q rpmfusion-free-release >/dev/null 2>&1; then
   sudo dnf install -y "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-${fedora_version}.noarch.rpm" "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-${fedora_version}.noarch.rpm"
@@ -97,6 +95,9 @@ fi
 "dnf:waydroid" = { env = ["tablet"], version = "latest" }
 "dnf:waydroid-helper" = { env = ["tablet"], version = "latest" }
 "dnf:zsh" = "latest"
+
+[env]
+_.path = ["$HOME/.local/bin", "$HOME/.local/share/mise/shims"]
 
 [shell_alias]
 dnf = "dnf5"

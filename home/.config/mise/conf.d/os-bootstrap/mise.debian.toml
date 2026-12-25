@@ -1,9 +1,18 @@
+[bootstrap.apt.sources.fastfetch]
+ppa = "zhangsongcui3371/fastfetch"
+
 [bootstrap.apt.sources.firefox]
 components = "main"
 fingerprint = "35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3"
 key = "https://packages.mozilla.org/apt/repo-signing-key.gpg"
 suites = "mozilla"
 uris = "https://packages.mozilla.org/apt"
+
+[bootstrap.apt.sources.keepassxc]
+ppa = "phoerious/keepassxc"
+
+[bootstrap.apt.sources.obs-studio]
+ppa = "obsproject/obs-studio"
 
 [bootstrap.hooks.post-packages]
 description = "Install Debian/Ubuntu .deb releases"
@@ -37,24 +46,10 @@ install-release get --pkg -y https://github.com/stablyai/orca
 [bootstrap.hooks.pre-packages]
 description = "Prepare Debian/Ubuntu host package managers and repositories"
 run = '''
-export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
-if [ -r /etc/os-release ]; then
-  . /etc/os-release
+if command -v nala >/dev/null 2>&1 && [ ! -f /etc/apt/sources.list.d/nala-sources.list ]; then
+  sudo nala fetch --auto -y --https-only
 fi
-distro_vc="${VERSION_CODENAME:-}"
 
-if command -v apt >/dev/null 2>&1; then
-  if ! command -v nala >/dev/null 2>&1; then
-    curl -fsSL https://gitlab.com/volian/volian-archive/-/raw/main/install-nala.sh | bash
-    sudo apt install -y -t nala nala
-    case "$distro_vc" in
-      forky|gigi|kali-rolling|trixie)
-        sudo nala fetch --auto -y --https-only --non-free
-        ;;
-    esac
-  fi
-  sudo nala install --update -y curl wget git ca-certificates libfuse2 gnupg2 flatpak || true
-fi
 if command -v flatpak >/dev/null 2>&1; then
   flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo --user || true
 fi
@@ -77,6 +72,7 @@ fi
 "apt:libpam-u2f" = "latest"
 "apt:mangohud" = "latest"
 "apt:meld" = "latest"
+"apt:nala" = "latest"
 "apt:nix" = "latest"
 "apt:nvtop" = "latest"
 "apt:obs-studio" = { env = ["laptop"], version = "latest" }

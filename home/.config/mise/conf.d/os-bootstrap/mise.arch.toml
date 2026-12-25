@@ -12,13 +12,48 @@ description = "Prepare Arch host package managers and repositories"
 run = '''
 export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
 
-if ! grep -q '^\[chaotic-aur\]' /etc/pacman.conf 2>/dev/null; then
+tmp_pacman_conf=''
+cleanup() {
+  [ -n "$tmp_pacman_conf" ] && rm -f "$tmp_pacman_conf"
+}
+trap cleanup EXIT
+
+if [ ! -r /etc/pacman.d/chaotic-mirrorlist ]; then
+  tmp_pacman_conf="$(mktemp)"
+  awk '
+    /^[[:space:]]*\[chaotic-aur\][[:space:]]*$/ { skip = 1; next }
+    /^[[:space:]]*\[/ { skip = 0 }
+    !skip
+  ' /etc/pacman.conf > "$tmp_pacman_conf"
+fi
+
+run_pacman() {
+  if [ -n "$tmp_pacman_conf" ]; then
+    pacman --config "$tmp_pacman_conf" "$@"
+  else
+    pacman "$@"
+  fi
+}
+
+run_sudo_pacman() {
+  if [ -n "$tmp_pacman_conf" ]; then
+    sudo pacman --config "$tmp_pacman_conf" "$@"
+  else
+    sudo pacman "$@"
+  fi
+}
+
+if ! sudo pacman-key --list-keys EF925EA60F33D0CB85C44AD13056513887B78AEB >/dev/null 2>&1; then
   sudo pacman-key --recv-key EF925EA60F33D0CB85C44AD13056513887B78AEB --keyserver keyserver.ubuntu.com
   sudo pacman-key --lsign-key EF925EA60F33D0CB85C44AD13056513887B78AEB
-  sudo pacman -U 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst'
-  sudo pacman -U 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst'
 fi
-sudo pacman -S --noconfirm --needed yay paru flatpak
+if ! run_pacman -Q chaotic-keyring >/dev/null 2>&1; then
+  run_sudo_pacman -U --noconfirm 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst'
+fi
+if ! run_pacman -Q chaotic-mirrorlist >/dev/null 2>&1; then
+  run_sudo_pacman -U --noconfirm 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst'
+fi
+sudo pacman -Syu --noconfirm --needed yay paru flatpak
 if command -v flatpak >/dev/null 2>&1; then
   flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo --user || true
 fi

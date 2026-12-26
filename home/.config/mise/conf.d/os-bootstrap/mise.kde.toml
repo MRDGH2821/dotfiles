@@ -1,0 +1,22 @@
+[bootstrap.hooks.post-dotfiles]
+description = "Configure KDE settings and shortcuts"
+run = '''
+kde_write=''
+if command -v kwriteconfig6 >/dev/null 2>&1; then
+  kde_write='kwriteconfig6'
+elif command -v kwriteconfig5 >/dev/null 2>&1; then
+  kde_write='kwriteconfig5'
+fi
+if [ -n "$kde_write" ]; then
+  "$kde_write" --file "$HOME/.config/systemsettingsrc" --group systemsettings_sidebar_mode --key HighlightNonDefaultSettings true
+  "$kde_write" --file "$HOME/.config/kglobalshortcutsrc" --group services --group org.kde.spectacle.desktop --key RectangularRegionScreenShot "$(printf 'Meta+Shift+Print\tMeta+Shift+S')"
+fi
+'''
+
+[dotfiles]
+"~/.config/plasma-workspace" = { mode = "symlink-each" }
+"~/.config/spectaclerc" = { mode = "template", source = "../../../../.config/spectaclerc.tera" }
+"~/.config/systemsettingsrc" = { block = '''
+[systemsettings_sidebar_mode]
+HighlightNonDefaultSettings=true
+''' }

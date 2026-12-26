@@ -24,7 +24,7 @@ os = "linux"
 owner = "root"
 
 [bootstrap.hooks.post-dotfiles]
-description = "Sync Soar, configure Espanso, and KDE"
+description = "Configure Espanso"
 run = '''
 export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
 
@@ -39,18 +39,6 @@ if command -v espanso >/dev/null 2>&1; then
   espanso service register >/dev/null 2>&1 || true
   espanso service restart >/dev/null 2>&1 || true
 fi
-{% if mise_env is defined and 'kde' in mise_env %}
-kde_write=''
-if command -v kwriteconfig6 >/dev/null 2>&1; then
-  kde_write='kwriteconfig6'
-elif command -v kwriteconfig5 >/dev/null 2>&1; then
-  kde_write='kwriteconfig5'
-fi
-if [ -n "$kde_write" ]; then
-  "$kde_write" --file "$HOME/.config/systemsettingsrc" --group systemsettings_sidebar_mode --key HighlightNonDefaultSettings true
-  "$kde_write" --file "$HOME/.config/kglobalshortcutsrc" --group services --group org.kde.spectacle.desktop --key RectangularRegionScreenShot "$(printf 'Meta+Shift+Print\tMeta+Shift+S')"
-fi
-{% endif %}
 '''
 
 [bootstrap.hooks.post-packages]
@@ -130,12 +118,8 @@ target = "~"
 "~/.config/git/config" = { mode = "template" }
 "~/.config/marktext/dataCenter.json" = { mode = "template" }
 "~/.config/marktext/preferences.json" = { mode = "template" }
-"~/.config/plasma-workspace" = { mode = "symlink-each", variants = [
-  { profile = "kde" }
-] }
 "~/.config/powershell/Microsoft.PowerShell_profile.ps1" = { mode = "template", source = ".config/powershell/profile.ps1.tera" }
 "~/.config/powershell/Microsoft.VSCode_profile.ps1" = { mode = "template", source = ".config/powershell/profile.ps1.tera" }
-"~/.config/spectaclerc" = { mode = "template" }
 "~/.config/zed/settings.json" = {}
 
 [shell_alias]

@@ -9,11 +9,14 @@ elif command -v kwriteconfig5 >/dev/null 2>&1; then
 fi
 if [ -n "$kde_write" ]; then
   "$kde_write" --file "$HOME/.config/systemsettingsrc" --group systemsettings_sidebar_mode --key HighlightNonDefaultSettings true
-  "$kde_write" --file "$HOME/.config/kglobalshortcutsrc" --group services --group org.kde.spectacle.desktop --key RectangularRegionScreenShot "$(printf 'Meta+Shift+Print\tMeta+Shift+S')"
 fi
 '''
 
 [dotfiles]
+"~/.config/kglobalshortcutsrc/spectacle" = { block = """
+[services][org.kde.spectacle.desktop]
+RectangularRegionScreenShot=Meta+Shift+Print\tMeta+Shift+S
+""" }
 "~/.config/plasma-workspace" = { mode = "symlink-each" }
 "~/.config/spectaclerc" = { mode = "template", source = "../../../../.config/spectaclerc.tera" }
 "~/.config/systemsettingsrc/settings" = { block = '''

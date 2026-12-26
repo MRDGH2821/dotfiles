@@ -136,7 +136,7 @@ target = "~"
 "~/.config/powershell/Microsoft.PowerShell_profile.ps1" = { mode = "template", source = ".config/powershell/profile.ps1.tera" }
 "~/.config/powershell/Microsoft.VSCode_profile.ps1" = { mode = "template", source = ".config/powershell/profile.ps1.tera" }
 "~/.config/spectaclerc" = { mode = "template" }
-"~/.config/zed/settings.json" = { mode = "copy", permissions = "0600" }
+"~/.config/zed/settings.json" = {}
 
 [shell_alias]
 bunx = "bun x"

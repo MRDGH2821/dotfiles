@@ -46,12 +46,6 @@ description = "Install Linux curl apps and configure AppArmor"
 run = '''
 export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
 
-if ! command -v calibre >/dev/null 2>&1; then
-  sudo -v && wget -nv -O- https://download.calibre-ebook.com/linux-installer.sh | sudo sh /dev/stdin
-fi
-if ! command -v hermes >/dev/null 2>&1; then
-  curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
-fi
 if ! command -v oh-my-posh >/dev/null 2>&1; then
   curl -s https://ohmyposh.dev/install.sh | bash -s -- -d "$HOME/.local/bin"
 fi
@@ -102,6 +96,7 @@ fi
 "flatpak-user:org.gnome.Firmware" = "latest"
 "flatpak-user:org.gramps_project.Gramps" = "latest"
 "flatpak-user:org.onlyoffice.desktopeditors" = "latest"
+"ir:ivan-hc/Calibre-appimage" = "latest"
 "nix:github:nix-community/nixos-cli#nixos-cli" = "latest"
 "nix:nixd" = "latest"
 

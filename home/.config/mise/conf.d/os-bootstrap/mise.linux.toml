@@ -28,24 +28,6 @@ description = "Sync Soar, configure Espanso, and KDE"
 run = '''
 export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
 
-if ! command -v soar >/dev/null 2>&1; then
-  curl -fsSL https://raw.githubusercontent.com/pkgforge/soar/main/install.sh | sh
-fi
-if command -v soar >/dev/null 2>&1; then
-  soar_cfg="$HOME/.config/soar/packages.toml"
-  soar_stamp="$HOME/.local/state/mise/soar-packages.sha256"
-  if [ -f "$soar_cfg" ]; then
-    soar_hash="$(sha256sum "$soar_cfg" | awk '{print $1}')"
-    if [ ! -f "$soar_stamp" ] || [ "$(cat "$soar_stamp")" != "$soar_hash" ]; then
-      soar sync
-      soar apply --prune
-      soar update
-      mkdir -p "$(dirname "$soar_stamp")"
-      printf '%s\n' "$soar_hash" > "$soar_stamp"
-    fi
-  fi
-fi
-
 if command -v espanso >/dev/null 2>&1; then
   espanso_target={{ ((vars.pcloud_folder | default(value="")) ~ "/Apps/espanso") | quote }}
   espanso_config="$HOME/.config/espanso"

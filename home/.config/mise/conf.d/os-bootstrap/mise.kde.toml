@@ -16,7 +16,7 @@ fi
 [dotfiles]
 "~/.config/plasma-workspace" = { mode = "symlink-each" }
 "~/.config/spectaclerc" = { mode = "template", source = "../../../../.config/spectaclerc.tera" }
-"~/.config/systemsettingsrc" = { block = '''
+"~/.config/systemsettingsrc/settings" = { block = '''
 [systemsettings_sidebar_mode]
 HighlightNonDefaultSettings=true
 ''' }

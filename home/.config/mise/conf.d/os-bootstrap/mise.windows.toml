@@ -25,9 +25,6 @@ if (Get-Command gh -ErrorAction SilentlyContinue) {
   if ($LASTEXITCODE -ne 0) { gh auth login -p https -h github.com -w }
   gh auth setup-git
 }
-if (Get-Command ggshield -ErrorAction SilentlyContinue) {
-  ggshield install -m global
-}
 if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
   oh-my-posh font install meslo
   oh-my-posh enable upgrade

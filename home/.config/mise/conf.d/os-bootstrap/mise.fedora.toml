@@ -6,15 +6,6 @@ max_parallel_downloads=10
 id = "fast-downloads"
 phase = "pre-packages"
 
-[bootstrap.hooks.post-tools]
-description = "Install Fedora install-release apps"
-run = '''
-install-release get --pkg -y https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher
-install-release get --pkg -y https://github.com/marktext/marktext
-install-release get --pkg -y https://github.com/sourcegit-scm/sourcegit
-install-release get --pkg -y https://github.com/stablyai/orca
-'''
-
 [bootstrap.hooks.pre-packages]
 description = "Prepare Fedora host package managers and repositories"
 run = '''
@@ -78,6 +69,14 @@ fi
 "dnf:system-config-printer" = "latest"
 "dnf:vlc" = "latest"
 "dnf:zsh" = "latest"
+"ir:GitVoltApp/gitvolt" = "latest"
+"ir:Heroic-Games-Launcher/HeroicGamesLauncher" = "latest"
+"ir:Vysp3r/ProtonPlus" = "latest"
+"ir:marktext/marktext" = "latest"
+"ir:rustdesk/rustdesk" = "latest"
+"ir:sourcegit-scm/sourcegit" = "latest"
+"ir:stablyai/orca" = "latest"
+"ir:viarotel-org/escrcpy" = "latest"
 
 [env]
 _.path = ["$HOME/.local/bin", "$HOME/.local/share/mise/shims"]

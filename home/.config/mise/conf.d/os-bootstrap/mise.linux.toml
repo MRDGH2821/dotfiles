@@ -105,6 +105,9 @@ fi
 "nix:github:nix-community/nixos-cli#nixos-cli" = "latest"
 "nix:nixd" = "latest"
 
+[bootstrap.plugins]
+ir = "git::https://github.com/MRDGH2821/dotfiles.git//src/mise-install-release"
+
 [bootstrap.user]
 login_shell = "zsh"
 

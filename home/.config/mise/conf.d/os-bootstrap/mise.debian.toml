@@ -33,16 +33,6 @@ if command -v apt >/dev/null 2>&1; then
 fi
 '''
 
-[bootstrap.hooks.post-tools]
-description = "Install Debian/Ubuntu install-release apps"
-run = '''
-install-release get --pkg -y https://github.com/espanso/espanso --file wayland
-install-release get --pkg -y https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher
-install-release get --pkg -y https://github.com/marktext/marktext
-install-release get --pkg -y https://github.com/sourcegit-scm/sourcegit
-install-release get --pkg -y https://github.com/stablyai/orca
-'''
-
 [bootstrap.hooks.pre-packages]
 description = "Prepare Debian/Ubuntu host package managers and repositories"
 run = '''
@@ -89,3 +79,8 @@ fi
 "apt:system-config-printer" = "latest"
 "apt:vlc" = "latest"
 "apt:zsh" = "latest"
+"ir:Heroic-Games-Launcher/HeroicGamesLauncher" = "latest"
+"ir:espanso/espanso?file=wayland" = "latest"
+"ir:marktext/marktext" = "latest"
+"ir:sourcegit-scm/sourcegit" = "latest"
+"ir:stablyai/orca" = "latest"

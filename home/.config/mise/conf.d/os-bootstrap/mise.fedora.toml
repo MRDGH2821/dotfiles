@@ -78,8 +78,5 @@ fi
 "ir:stablyai/orca" = "latest"
 "ir:viarotel-org/escrcpy" = "latest"
 
-[env]
-_.path = ["$HOME/.local/bin", "$HOME/.local/share/mise/shims"]
-
 [shell_alias]
 dnf = "dnf5"

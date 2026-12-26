@@ -10,8 +10,6 @@ phase = "pre-packages"
 [bootstrap.hooks.pre-packages]
 description = "Prepare Arch host package managers and repositories"
 run = '''
-export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
-
 tmp_pacman_conf=''
 cleanup() {
   [ -n "$tmp_pacman_conf" ] && rm -f "$tmp_pacman_conf"

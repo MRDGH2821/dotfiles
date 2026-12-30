@@ -1,6 +1,6 @@
 version: 1
-generator: capa@3.1.0
-generatedAt: '2026-12-20T01:40:13.169Z'
+generator: capa@3.1.2
+generatedAt: '2026-12-30T06:18:49.832Z'
 skills:
   - id: atomic-commits
     source: github
@@ -16,16 +16,16 @@ skills:
     skillName: bootstrap
     requestedVersion: null
     requestedRef: null
-    resolvedRef: e615336673afe5445919ee91e567710bc2ac95cb
-    resolvedVersion: v3.1.0
+    resolvedRef: f98d2f20f7c4575b9338587e5f7e196937248d06
+    resolvedVersion: v3.1.2
   - id: capabilities-manager
     source: github
     repo: infragate/capa
     skillName: capabilities-manager
     requestedVersion: null
     requestedRef: null
-    resolvedRef: e615336673afe5445919ee91e567710bc2ac95cb
-    resolvedVersion: v3.1.0
+    resolvedRef: f98d2f20f7c4575b9338587e5f7e196937248d06
+    resolvedVersion: v3.1.2
   - id: gh
     source: github
     repo: cli/cli
@@ -40,7 +40,7 @@ skills:
     skillName: git-commit
     requestedVersion: null
     requestedRef: null
-    resolvedRef: ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b
+    resolvedRef: ea868734db309b254d2aad21a2e6bc04b71f2304
     resolvedVersion: null
 plugins:
   - id: caveman
@@ -61,10 +61,10 @@ plugins:
     requestedSearchName: null
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 0a6c0f820d084551f666f189cb574a25b5331514
-    resolvedVersion: v0.37.5
+    resolvedRef: 80d901c8381f4aea5848e8a643462d57e6436db6
+    resolvedVersion: v0.43.0
     manifestName: copier-mr-mise
-    manifestVersion: 0.37.5
+    manifestVersion: 0.43.0
   - id: mattpocock-skills
     source: github
     repo: mattpocock/skills
@@ -94,7 +94,7 @@ plugins:
     requestedSearchName: null
     requestedVersion: null
     requestedRef: null
-    resolvedRef: 9cd34d2b6268a7acc47a4bc0a82ec196e6cadf70
+    resolvedRef: 34cd72ab02355ada4b01ea4dfebffd4e42806d4a
     resolvedVersion: null
     manifestName: paad
     manifestVersion: 2.1.0

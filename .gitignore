@@ -34,6 +34,9 @@ home/.config/mise/*.local.toml
 *.local
 !home/.local/
 !home/.local/**
+home/.local/**/.env
+home/.local/**/.env.*
+!home/.local/**/.env.sample
 .DS_Store
 .devenv
 .direnv

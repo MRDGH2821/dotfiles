@@ -10,6 +10,7 @@ extend-exclude = [
   "**/locks/**",
   "*.lock",
   ".config/cspell.json",
+  ".config/cspell.yaml",
   "go.sum",
   "npm-shrinkwrap.json",
   "package-lock.json",

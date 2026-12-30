@@ -105,11 +105,9 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 <!-- capa:start:rule:engineering -->
 ## Engineering Guidelines
 
-- Explain the intended change, state material assumptions, and clarify ambiguous requirements.
-- Read the relevant code and configuration before editing; reuse existing functionality.
+- Reuse existing functionality.
 - Inspect the working tree and preserve changes made by the user or other agents.
-- Match existing style and keep every changed line within the requested scope.
-- Define how to verify the change, run the relevant checks, and review the final diff.
+- Run the relevant checks and review the final diff.
 - Report what changed, which checks ran, and any failures or checks you could not run.
 <!-- capa:end:rule:engineering -->
 
@@ -189,10 +187,9 @@ Read the relevant rule before acting:
 Prefer lightweight, cross-platform dependencies. Use the project's package
 manager, update relevant configuration and lockfiles, and document installation.
 
-### Verification and documentation
+### Documentation
 
-If no relevant test or check exists, verify behavior directly. Update
-documentation when setup or behavior changes.
+Update documentation when setup or behavior changes.
 <!-- capa:end:__base__ -->
 
 <!-- capa:start:template-context -->
@@ -203,11 +200,6 @@ Inspect source files, dependency manifests, and configuration to learn the proje
 ### Template updates
 
 Use `copier update` to apply template updates, then review the resulting changes.
-
-### Configuration directory
-
-When implementing a tool, CLI, or library that reads its own configuration, follow
-`.config/capa/rules/config-directory.md`.
 <!-- capa:end:template-context -->
 
 <!-- capa:start:rule:config-directory -->

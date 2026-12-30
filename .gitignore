@@ -38,6 +38,7 @@ home/.local/**/.env
 home/.local/**/.env.*
 !home/.local/**/.env.sample
 .DS_Store
+.astro/
 .devenv
 .direnv
 .git

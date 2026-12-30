@@ -14,9 +14,6 @@ export XDG_CACHE_HOME="${XDG_CACHE_HOME:-${HOME}/.cache}"
 export PATH="${HOME}/.local/share/mise/shims:${PATH}"
 export PATH="/home/linuxbrew/.linuxbrew/bin:${PATH}"
 
-# soar
-export PATH="${XDG_DATA_HOME:-${HOME}/.local/share}/soar/bin:${PATH}"
-
 # antidot
 eval "$(antidot init)" || true
 

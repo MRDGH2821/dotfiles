@@ -7,7 +7,7 @@ Dotfiles and machine setup managed with [mise](https://mise.jdx.dev/)
 
 ## Apply to a fresh machine
 
-Install mise, then let mise clone this repository, link its
+Install mise 2026.12.16 or newer, then let mise clone this repository, link its
 `home/.config/mise` directory as the global mise config, and bootstrap the
 machine:
 
@@ -31,16 +31,16 @@ tracked setup repository containing `.mise-history/format.toml`. Here the
 global config lives under `home/.config/mise`.
 
 Choose the profiles for the machine: `kde` for KDE, `laptop` or `tablet`, and
-`amd`, `nvidia`, or `none` for the GPU. `--save-env` stores the selection in
-`~/.config/mise/miserc.local.toml` (ignored by Git). `--prompt-vars` asks for
-`git_email`, `pcloud_folder`, and `keepassxc_database`; the answers are saved
+`amd`, `nvidia`, or `none` for the GPU. Pass only these profile names with
+`-E` to the bootstrap command. `auto_env` loads the OS and Linux distro-family files. `--save-env` stores
+the selection in `~/.config/mise/miserc.local.toml` (ignored by Git).
+`--prompt-vars` asks for `git_email` and `pcloud_folder`; the answers are saved
 outside the repository. Provide them as environment variables of the same
 names to skip the prompts, or set them after the first run:
 
 ```sh
 mise vars git_email=you@example.com
 mise vars pcloud_folder=/path/to/pCloud
-mise vars keepassxc_database=/path/to/database.kdbx
 ```
 
 On Windows (PowerShell), install mise first, move an existing config directory
@@ -71,13 +71,31 @@ mise dot status
 mise bootstrap --update
 ```
 
+## AI tools
+
+The shared AI configuration in `home/.config/mise/conf.d/ai/mise.toml` loads by
+default and installs the common tools. Tool-specific configurations live in
+`mise.<tool>.toml` files in the same directory and load only when selected.
+For example, Codex is installed and configured with:
+
+```sh
+mise -E codex install
+mise -E codex run codex
+```
+
+Use the file suffix as the environment name. Task names are inside each file,
+such as `omp` for `oh-my-pi` and `copilot` for `github-copilot`. The `hermes`
+task expects `hermes` to already be installed on `PATH`.
+
 ## Layout
 
 `home/` is the single home-shaped source tree deployed to `~` with
 `[dotfile_groups.home]` (`symlink-each` by default). `home/.config/mise/` is
 the global mise configuration linked by the setup command above and excluded
-from the dotfiles walk. Platform setup lives in `home/.config/mise/config.linux.toml`
-and `home/.config/mise/config.windows.toml`, loaded by `auto_env = true` in
+from the dotfiles walk. Platform setup lives in
+`home/.config/mise/conf.d/os-bootstrap/mise.linux.toml` and
+`home/.config/mise/conf.d/os-bootstrap/mise.windows.toml`, with distro files
+alongside them. These load through `auto_env = true` in
 `home/.config/mise/miserc.toml`.
 
 Templates use the `.tera` suffix, Tera syntax, `[vars]`, and the selected
@@ -91,15 +109,17 @@ config environments. Machine values are not committed.
   `.config/spectaclerc`, and the PowerShell profiles. One shared
   `.config/powershell/profile.ps1.tera` source renders the six PowerShell and
   VSCode profile targets.
-- `.config/zed/settings.json` is copied with permissions `0600` because a
-  symlink cannot enforce the mode.
 - `.config/plasma-workspace` deploys only when the `kde` profile is selected.
+- `.config/paru/paru.conf` deploys only on Arch.
+- `misc/*.kksrc` stores the saved KDE global shortcuts. The `kde` profile imports
+  them into `~/.config/kglobalshortcutsrc` with `~/.local/bin/kksrc-import`.
 - Windows deploys the PowerShell profile templates plus `.shellcheckrc` and
   `.zshenv`; Linux owns the bash, zsh, `.config`, and `.local` trees, matching
   the previous OS selection rules.
-- The root-owned `/etc/pam.d/fingerprint-sufficient` and
-  `/etc/pam.d/u2f-sufficient` files are inline `[bootstrap.files]` entries in
-  `config.linux.toml` with `root:root`, mode `0644`, and Linux gating.
+- The root-owned `/etc/pam.d/u2f-sufficient` file is an inline
+  `[bootstrap.files]` entry in
+  `home/.config/mise/conf.d/os-bootstrap/mise.linux.toml` with `root:root`,
+  mode `0644`, and Linux gating.
 - Setup without a native mise section lives in idempotent `[bootstrap.hooks]`
   entries. Windows hooks use `run_windows` and the global
   `windows_default_inline_shell_args = "powershell -NoProfile -Command"` setting.

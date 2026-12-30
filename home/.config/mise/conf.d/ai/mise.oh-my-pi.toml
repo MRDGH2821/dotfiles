@@ -1,12 +1,18 @@
 [tasks.omp]
+depends = [{ task = "omp-marketplace" }]
 # tombi: format.rules.array-values-order = "ascending"
 run = [
   "herdr integration install omp",
   "omp plugin install https://github.com/DietrichGebert/ponytail",
   "omp plugin install https://github.com/mattpocock/skills",
+  "omp plugin install jev-router@omp-plugins",
   "omp plugin install smart-approve",
   "rtk init -g --agent pi"
 ]
+tools = { "oh-my-pi" = "latest" }
+
+[tasks.omp-marketplace]
+run = ["omp plugin marketplace add danieljohnmorris/omp-plugins"]
 tools = { "oh-my-pi" = "latest" }
 
 [tools.oh-my-pi]

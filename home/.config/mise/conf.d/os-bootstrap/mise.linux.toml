@@ -102,7 +102,7 @@ fi
 "nix:nixd" = "latest"
 
 [bootstrap.plugins]
-ir = "git::https://github.com/MRDGH2821/dotfiles.git//src/mise-install-release"
+ir = "git::https://github.com/MRDGH2821/dotfiles.git//src/mise-install-release?ref=MRDGH2821/feat/mise-bootstrap-dotfiles"
 
 [bootstrap.user]
 login_shell = "zsh"

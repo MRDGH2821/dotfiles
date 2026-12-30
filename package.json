@@ -1,6 +1,6 @@
 {
   "name": "dotfiles",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "description": "Dotfiles and machine setup managed with mise bootstrap and mise dotfiles.",
   "author": {

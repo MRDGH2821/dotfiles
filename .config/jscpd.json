@@ -4,8 +4,6 @@
     "**/*.svg",
     "**/*cache*/**",
     "**/.agents/**",
-    "**/.chezmoidata/**",
-    "**/.chezmoiscripts/**",
     "**/.git/**",
     "**/.github/**",
     "**/.idea/**",

@@ -25,16 +25,6 @@ prepare-ci = ["bun ci"]
 alias = "fmt"
 run = ["hk fix --all"]
 
-[tasks.generate-package-table]
-depends_post = [{ task = "format" }]
-run = "uv run gen-packages-table"
-# tombi: format.rules.array-values-order = "ascending"
-sources = [
-  "**/packages/**",
-  "dot_config/mise/config.toml",
-  "src/chez_helpers/packages-names.yaml"
-]
-
 [tasks.prepare]
 interactive = true
 run = ["bun install"]
@@ -60,13 +50,3 @@ tombi = "1.12.0"
 typos = "1.53.0"
 uv = "0.13.17"
 yq = "4.55.1"
-
-[[watch_files]]
-# tombi: format.rules.array-values-order = "ascending"
-patterns = [
-  "**/packages/**",
-  "dot_config/mise/config.toml",
-  "src/chez_helpers/gen_packages_table.py",
-  "src/chez_helpers/packages-names.yaml"
-]
-task = "generate-package-table"

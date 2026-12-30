@@ -1,9 +1,0 @@
-{{- println "#!/usr/bin/env bash" -}}
-{{- template "env_vars.tmpl" . -}}
-{{- $line := "printf '%*s\\n' \"${COLUMNS:-$(tput cols)}\" '' | tr ' ' '-'" -}}
-
-{{- /* Self installing packages */ -}}
-{{- range .common.installer_url -}}
-  {{- println "bash -c " ( . | quote) -}}
-{{- end -}}
-{{- println $line -}}

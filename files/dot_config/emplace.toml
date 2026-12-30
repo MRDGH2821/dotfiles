@@ -1,5 +1,0 @@
-repo_directory = "/home/mr-fw16/.local/share/emplace"
-
-[repo]
-branch = "master"
-file = ".emplace"

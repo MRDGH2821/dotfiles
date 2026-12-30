@@ -1,0 +1,69 @@
+[commit]
+gpgsign=true
+
+[core]
+autocrlf=false
+editor=zed -n --wait
+pager=!/usr/bin/env delta --side-by-side --dark
+
+[init]
+defaultBranch=main
+
+[merge]
+ff=only
+guitool=meld
+
+[tag]
+forceSignAnnotated=true
+gpgsign=true
+
+[delta]
+side-by-side=true
+line-numbers=true
+syntax-theme=Dracula
+
+[user]
+email={{ vars.git_email }}
+name=MRDGH2821
+signingkey=1915CBA05A598D01
+
+[credential "https://github.com"]
+helper=!/usr/bin/env gh auth git-credential
+
+[credential "https://gist.github.com"]
+helper=!/usr/bin/env gh auth git-credential
+
+[credential "https://gitlab.com"]
+helper=!/usr/bin/env glab auth git-credential
+
+[credential]
+helper=cache --timeout 21600
+helper=libsecret
+helper=oauth
+
+[interactive]
+diffFilter=!/usr/bin/env delta --color-only
+
+[includeIf "hasconfig:remote.*.url:https://gitlab.com/axisnexa/**"]
+path=~/.config/git/config-axisnexa
+
+[includeIf "hasconfig:remote.*.url:https://github.com/axisnexa/**"]
+path=~/.config/git/config-axisnexa
+
+[includeIf "hasconfig:remote.*.url:https://github.com/AxisNexa/**"]
+path=~/.config/git/config-axisnexa
+
+[includeIf "gitdir/i:**/AxisNexa/"]
+path=~/.config/git/config-axisnexa
+
+[includeIf "gitdir/i:**/UniMelb/"]
+path=~/.config/git/config-unimelb
+
+[push]
+followTags=true
+
+[log]
+showSignature=true
+
+[fetch]
+prune=true

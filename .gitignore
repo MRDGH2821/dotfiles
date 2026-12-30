@@ -19,6 +19,11 @@ apm.lock.yaml
 apm_modules/
 opencode.json
 
+# mise local machine overrides
+.config/mise/*.local.toml
+.config/mise/conf.d/*.local.toml
+.miserc.local.toml
+
 # env files
 .env
 .env.*
@@ -28,6 +33,8 @@ opencode.json
 **.egg-info
 **/__pycache__/**
 *.local
+!home/.local/
+!home/.local/**
 .DS_Store
 .devenv
 .direnv

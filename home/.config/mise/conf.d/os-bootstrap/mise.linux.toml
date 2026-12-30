@@ -23,26 +23,8 @@ mode = "0644"
 os = "linux"
 owner = "root"
 
-[bootstrap.hooks.post-dotfiles]
-description = "Configure Espanso"
-run = '''
-export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
-
-if command -v espanso >/dev/null 2>&1; then
-  espanso_target={{ ((vars.pcloud_folder | default(value="")) ~ "/Apps/espanso") | quote }}
-  espanso_config="$HOME/.config/espanso"
-  if [ ! -L "$espanso_config" ] || [ "$(readlink "$espanso_config")" != "$espanso_target" ]; then
-    espanso stop >/dev/null 2>&1 || true
-    rm -rf "$espanso_config"
-    ln -s "$espanso_target" "$espanso_config"
-  fi
-  espanso service register >/dev/null 2>&1 || true
-  espanso service restart >/dev/null 2>&1 || true
-fi
-'''
-
 [bootstrap.hooks.post-packages]
-description = "Install Linux curl apps and configure AppArmor"
+description = "Install Linux curl apps, configure Espanso, and configure AppArmor"
 run = '''
 export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
 
@@ -56,13 +38,27 @@ if ! command -v zed >/dev/null 2>&1; then
   curl -f https://zed.dev/install.sh | sh
 fi
 
+if command -v espanso >/dev/null 2>&1; then
+  espanso_target={{ ((vars.pcloud_folder | default(value="")) ~ "/Apps/espanso") | quote }}
+  espanso_config="$HOME/.config/espanso"
+  if [ ! -L "$espanso_config" ] || [ "$(readlink "$espanso_config")" != "$espanso_target" ]; then
+    espanso stop >/dev/null 2>&1 || true
+    rm -rf "$espanso_config"
+    ln -s "$espanso_target" "$espanso_config"
+  fi
+  espanso service register >/dev/null 2>&1 || true
+  espanso service restart >/dev/null 2>&1 || true
+  espanso_path="$(command -v espanso)"
+  sudo setcap "cap_dac_override+p" "$espanso_path"
+fi
+
 if command -v aa-status >/dev/null 2>&1; then
   sudo aa-disable firefox >/dev/null 2>&1 || true
 fi
 '''
 
 [bootstrap.hooks.post-tools]
-description = "Configure GitHub CLI, fonts, and Espanso capability"
+description = "Configure GitHub CLI and fonts"
 run = '''
 export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
 
@@ -78,11 +74,6 @@ if command -v oh-my-posh >/dev/null 2>&1; then
     oh-my-posh font install meslo
   fi
   oh-my-posh enable upgrade
-fi
-
-if command -v espanso >/dev/null 2>&1; then
-  espanso_path="$(command -v espanso)"
-  sudo setcap "cap_dac_override+p" "$espanso_path"
 fi
 '''
 

@@ -5,8 +5,3 @@ Inspect source files, dependency manifests, and configuration to learn the proje
 ### Template updates
 
 Use `copier update` to apply template updates, then review the resulting changes.
-
-### Configuration directory
-
-When implementing a tool, CLI, or library that reads its own configuration, follow
-`.config/capa/rules/config-directory.md`.

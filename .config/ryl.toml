@@ -15,8 +15,9 @@ yaml = ["*.yaml", "*.yml"]
 
 [format]
 comment-spacing = 1
+keep-quotes = false
 mapping-style = "block"
-quote-style = "preserve"
+quote-style = "double"
 sequence-style = "block"
 
 [lint.rules]
@@ -57,9 +58,10 @@ level = "warning"
 type = "unix"
 
 [lint.rules.quoted-strings]
+allow-double-quotes-for-escaping = true
 allow-quoted-quotes = true
-quote-type = "double"
-required = false
+quote-type = "any"
+required = "only-when-needed"
 
 [lint.rules.truthy]
 level = "warning"

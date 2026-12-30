@@ -23,6 +23,7 @@ Use the email address for the model provider, not the harness provider.
 | ----------------------- | ------------------------ |
 | Anthropic (Claude)      | `noreply@anthropic.com`  |
 | Cursor                  | `cursoragent@cursor.com` |
+| DeepSeek                | `noreply@deepseek.com`   |
 | Google (Gemini)         | `noreply@google.com`     |
 | Meta (Llama)            | `noreply@meta.com`       |
 | Microsoft (Copilot)     | `noreply@microsoft.com`  |
@@ -33,6 +34,8 @@ Use the email address for the model provider, not the harness provider.
 
 If a provider is missing, search its official documentation or public
 repositories for a documented address; never guess from the provider's domain.
+If no documented address can be found after searching, ask the user to confirm
+an address rather than fabricating one.
 
 Use the full model name and version supplied by the session. If the exact
 version is unavailable, use the most specific known name and do not guess.

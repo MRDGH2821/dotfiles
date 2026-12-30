@@ -1,0 +1,24 @@
+[bootstrap.hooks.post-dotfiles]
+description = "Configure KDE settings and shortcuts"
+run = '''
+kde_write=''
+if command -v kwriteconfig6 >/dev/null 2>&1; then
+  kde_write='kwriteconfig6'
+elif command -v kwriteconfig5 >/dev/null 2>&1; then
+  kde_write='kwriteconfig5'
+fi
+if [ -n "$kde_write" ]; then
+  "$kde_write" --file "$HOME/.config/systemsettingsrc" --group systemsettings_sidebar_mode --key HighlightNonDefaultSettings true
+fi
+config_dir="$(cd {{ mise_config_dir | quote }} 2>/dev/null && pwd -P)" || config_dir=''
+if [ -n "$config_dir" ] && [ -d "$config_dir/../../../misc" ]; then
+  for kksrc in "$config_dir"/../../../misc/*.kksrc; do
+    [ -f "$kksrc" ] || continue
+    "$HOME/.local/bin/kksrc-import" "$kksrc"
+  done
+fi
+'''
+
+[dotfiles]
+"~/.config/plasma-workspace" = { mode = "symlink-each" }
+"~/.config/spectaclerc" = { mode = "template", source = "../../../../.config/spectaclerc.tera" }

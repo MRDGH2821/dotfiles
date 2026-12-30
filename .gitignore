@@ -20,9 +20,8 @@ apm_modules/
 opencode.json
 
 # mise local machine overrides
-.config/mise/*.local.toml
-.config/mise/conf.d/*.local.toml
 .miserc.local.toml
+home/.config/mise/*.local.toml
 
 # env files
 .env
@@ -35,7 +34,11 @@ opencode.json
 *.local
 !home/.local/
 !home/.local/**
+home/.local/**/.env
+home/.local/**/.env.*
+!home/.local/**/.env.sample
 .DS_Store
+.astro/
 .devenv
 .direnv
 .git

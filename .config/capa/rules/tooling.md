@@ -18,12 +18,18 @@ or stale:
 If the project omits `.config/capa/config.yaml`, use the available tools and
 instructions.
 
-### Docs site (Zensical)
+### Docs site
 
-When `.config/mise/conf.d/zensical-docs.toml` is present (`q001_use_docs` in Copier),
-preview with `mise run docs` and build with
-`mise exec pypi:zensical -- zensical build --clean --strict`. Docs source lives
-under `docs/src/`; other trees under `docs/` are not part of the site.
+When `.config/mise/conf.d/zensical-docs.toml` is present (`q001_use_docs` with
+`q002_docs_engine=zensical` in Copier), preview with `mise run docs` and build
+with `mise exec pypi:zensical -- zensical build --clean --strict`. Docs source
+lives under `docs/src/`; other trees under `docs/` are not part of the site.
+
+When `.config/mise/conf.d/starlight-docs.toml` is present (`q001_use_docs` with
+`q002_docs_engine=starlight` in Copier), preview with `mise run docs` and build
+with `bun run docs:build`. Docs source lives under `docs/content/docs/`, Astro
+configuration lives at the repository root, and other trees under `docs/` are
+not part of the site.
 
 ### mise & hk
 
@@ -40,6 +46,10 @@ files with `--files0-from` and select the project root with `--cd`. Prefer
 `--safe`; review command effects and require approval for unknown or destructive
 commands.
 
+The `mise run check` and `mise run fmt` tasks pass `--quiet`. When calling `hk`
+directly, pass `--quiet` or set `HK_QUIET=1` for that invocation so progress
+output does not bury diagnostics; failed-step diagnostics are still printed.
+
 Use `--no-stage` when formatting and `--stash none` when checking explicit
 working-tree files.
 
@@ -55,9 +65,9 @@ the check.
 
 ### Formatting and hooks
 
-Before committing, format affected files with `hk fix --no-stage` and run
-`hk run pre-commit --check` on the same files. Resolve failures and retry
-without skipping hooks. `mise run fmt` formats the full repository; review its
-scope before running it.
+Before committing, format affected files with `hk fix --no-stage --quiet` and
+run `hk run pre-commit --check --quiet` on the same files. Resolve failures and
+retry without skipping hooks. `mise run fmt` formats the full repository; review
+its scope before running it.
 
 If a hook fails, follow its diagnostic, fix the cause, and retry.

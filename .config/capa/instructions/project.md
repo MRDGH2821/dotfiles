@@ -24,7 +24,6 @@ Read the relevant rule before acting:
 Prefer lightweight, cross-platform dependencies. Use the project's package
 manager, update relevant configuration and lockfiles, and document installation.
 
-### Verification and documentation
+### Documentation
 
-If no relevant test or check exists, verify behavior directly. Update
-documentation when setup or behavior changes.
+Update documentation when setup or behavior changes.

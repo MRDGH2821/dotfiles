@@ -1,0 +1,82 @@
+[bootstrap.files."/etc/dnf/dnf.conf"]
+block = '''
+fastestmirror=True
+max_parallel_downloads=10
+'''
+id = "fast-downloads"
+phase = "pre-packages"
+
+[bootstrap.hooks.pre-packages]
+description = "Prepare Fedora host package managers and repositories"
+run = '''
+sudo dnf install -y dnf5 dnf-plugins-core flatpak gcc
+fedora_version="$(rpm -E %fedora)"
+if ! rpm -q rpmfusion-free-release >/dev/null 2>&1; then
+  sudo dnf install -y "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-${fedora_version}.noarch.rpm" "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-${fedora_version}.noarch.rpm"
+fi
+sudo dnf config-manager setopt fedora-cisco-openh264.enabled=1 -y >/dev/null 2>&1 || true
+if [ ! -f /etc/yum.repos.d/home:mkittler.repo ]; then
+  sudo dnf config-manager addrepo --from-repofile="https://download.opensuse.org/repositories/home:mkittler/Fedora_${fedora_version}/home:mkittler.repo" -y
+fi
+if ! dnf5 repolist 2>/dev/null | grep -qi terra; then
+  sudo dnf5 install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release -y
+fi
+if command -v flatpak >/dev/null 2>&1; then
+  flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo --user || true
+fi
+'''
+
+[bootstrap.packages]
+"dnf:discord" = "latest"
+"dnf:dnf-plugins-core" = "latest"
+"dnf:dnf5" = "latest"
+"dnf:espanso-wayland" = "latest"
+"dnf:filelight" = { env = ["kde"], version = "latest" }
+"dnf:firefox" = "latest"
+"dnf:flatpak" = "latest"
+"dnf:gamescope" = "latest"
+"dnf:gcc" = "latest"
+"dnf:git" = "latest"
+"dnf:git-credential-libsecret" = "latest"
+"dnf:gnupg2" = "latest"
+"dnf:iio-sensor-proxy" = { env = ["tablet"], version = "latest" }
+"dnf:kcalc" = { env = ["kde"], version = "latest" }
+"dnf:kclock" = { env = ["kde"], version = "latest" }
+"dnf:kde-partitionmanager" = { env = ["kde"], version = "latest" }
+"dnf:keepassxc" = "latest"
+"dnf:kleopatra" = "latest"
+"dnf:libavcodec-freeworld" = "latest"
+"dnf:mangohud" = "latest"
+"dnf:meld" = "latest"
+"dnf:nix" = "latest"
+"dnf:nvtop" = "latest"
+"dnf:obs-studio" = { env = ["laptop"], version = "latest" }
+"dnf:obs-studio-plugin-vkcapture" = { env = ["laptop"], version = "latest" }
+"dnf:obs-studio-plugin-vlc-video" = { env = ["laptop"], version = "latest" }
+"dnf:obs-studio-plugin-webkitgtk" = { env = ["laptop"], version = "latest" }
+"dnf:pam-u2f" = "latest"
+"dnf:pamu2fcfg" = "latest"
+"dnf:plasma-camera" = "latest"
+"dnf:podman" = "latest"
+"dnf:podman-docker" = "latest"
+"dnf:sane-backends" = "latest"
+"dnf:skanlite" = { env = ["kde"], version = "latest" }
+"dnf:skanpage" = { env = ["kde"], version = "latest" }
+"dnf:steam" = "latest"
+"dnf:syncthing" = "latest"
+"dnf:syncthingplasmoid-qt6" = { env = ["kde"], version = "latest" }
+"dnf:syncthingtray-qt6" = "latest"
+"dnf:system-config-printer" = "latest"
+"dnf:vlc" = "latest"
+"dnf:zsh" = "latest"
+"ir:GitVoltApp/gitvolt" = "latest"
+"ir:Heroic-Games-Launcher/HeroicGamesLauncher" = "latest"
+"ir:Vysp3r/ProtonPlus" = "latest"
+"ir:marktext/marktext" = "latest"
+"ir:rustdesk/rustdesk" = "latest"
+"ir:sourcegit-scm/sourcegit" = "latest"
+"ir:stablyai/orca" = "latest"
+"ir:viarotel-org/escrcpy" = "latest"
+
+[shell_alias]
+dnf = "dnf5"

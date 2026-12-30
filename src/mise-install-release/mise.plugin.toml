@@ -1,0 +1,4 @@
+[package-manager]
+os = ["linux", "macos"]
+requires = ["install-release"]
+supports_version_pins = true

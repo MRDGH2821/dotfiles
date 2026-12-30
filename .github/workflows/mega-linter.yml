@@ -115,7 +115,7 @@ jobs:
             github.event.pull_request.head.repo.full_name == github.repository
           ) && !contains(github.event.head_commit.message, 'skip fix')
         name: Create Pull Request with applied fixes
-        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4, 2026-11-10
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           # PR events check out a detached merge commit, so the target branch
           # must be named explicitly; push events default to the checked-out

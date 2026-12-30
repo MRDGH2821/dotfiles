@@ -1,0 +1,145 @@
+[bootstrap.files."/etc/pam.d/u2f-sufficient"]
+content = '''
+#%PAM-1.0
+# Make sure to include this file in /etc/pam.d/sudo & /usr/lib/pam.d/polkit-1
+# Add following lines in the above mentioned file:
+# auth include u2f-sufficient
+
+# Configure using pamu2fcfg in debian based system using
+# https://support.yubico.com/hc/en-us/articles/360016649099-Ubuntu-Linux-Login-Guide-U2F
+
+# Configure using pamu2fcfg in fedora based system using
+# https://fedoramagazine.org/use-fido-u2f-security-keys-with-fedora-linux/
+
+# Below are the configuration steps common to both above mentioned URLs and should work with any linux distro
+# mkdir -p ~/.config/Yubico
+# pamu2fcfg > ~/.config/Yubico/u2f_keys
+# pamu2fcfg --nouser >> ~/.config/Yubico/u2f_keys
+
+auth sufficient pam_u2f.so debug_file=/var/log/pam-u2f.log cue [cue_prompt=[sudo\] Touch your Yubikey!]
+'''
+group = "root"
+mode = "0644"
+os = "linux"
+owner = "root"
+
+[bootstrap.hooks.post-packages]
+description = "Install Linux curl apps, configure Espanso, and configure AppArmor"
+run = '''
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
+
+install_script() {
+  interpreter="$1"
+  url="$2"
+  shift 2
+  script="$(mktemp)"
+  curl -fsSL "$url" -o "$script" || { rm -f "$script"; return 1; }
+  "$interpreter" "$script" "$@" || { rm -f "$script"; return 1; }
+  rm -f "$script"
+}
+
+if ! command -v oh-my-posh >/dev/null 2>&1; then
+  install_script bash https://ohmyposh.dev/install.sh -d "$HOME/.local/bin" || exit 1
+fi
+if ! command -v tailscale >/dev/null 2>&1; then
+  install_script sh https://tailscale.com/install.sh || exit 1
+fi
+if ! command -v zed >/dev/null 2>&1; then
+  install_script sh https://zed.dev/install.sh || exit 1
+fi
+
+if command -v espanso >/dev/null 2>&1; then
+  espanso_target={{ ((vars.pcloud_folder | default(value="")) ~ "/Apps/espanso") | quote }}
+  espanso_config="$HOME/.config/espanso"
+  if [ ! -L "$espanso_config" ] || [ "$(readlink "$espanso_config")" != "$espanso_target" ]; then
+    espanso stop >/dev/null 2>&1 || true
+    rm -rf "$espanso_config"
+    ln -s "$espanso_target" "$espanso_config"
+  fi
+  espanso service register >/dev/null 2>&1 || true
+  espanso service restart >/dev/null 2>&1 || true
+  espanso_path="$(command -v espanso)"
+  sudo setcap "cap_dac_override+p" "$espanso_path"
+fi
+
+if command -v aa-status >/dev/null 2>&1; then
+  sudo aa-disable firefox >/dev/null 2>&1 || true
+fi
+'''
+
+[bootstrap.hooks.post-tools]
+description = "Configure GitHub CLI and fonts"
+run = '''
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
+
+if command -v gh >/dev/null 2>&1; then
+  if ! gh auth status >/dev/null 2>&1; then
+    gh auth login -p https -h github.com -w
+  fi
+  gh auth setup-git
+fi
+
+if command -v oh-my-posh >/dev/null 2>&1; then
+  if ! command -v fc-list >/dev/null 2>&1 || ! fc-list 2>/dev/null | grep -qi 'Meslo'; then
+    oh-my-posh font install meslo
+  fi
+  oh-my-posh enable upgrade
+fi
+'''
+
+[bootstrap.packages]
+"flatpak-user:app.grayjay.Grayjay" = "latest"
+"flatpak-user:com.github.tchx84.Flatseal" = "latest"
+"flatpak-user:io.ente.auth" = "latest"
+"flatpak-user:io.github.alainm23.planify" = "latest"
+"flatpak-user:io.github.flattool.Warehouse" = "latest"
+"flatpak-user:io.github.radiolamp.mangojuice" = "latest"
+"flatpak-user:org.gnome.Firmware" = "latest"
+"flatpak-user:org.gramps_project.Gramps" = "latest"
+"flatpak-user:org.onlyoffice.desktopeditors" = "latest"
+"ir:ivan-hc/Calibre-appimage" = "latest"
+"nix:github:nix-community/nixos-cli#nixos-cli" = "latest"
+"nix:nixd" = "latest"
+
+[bootstrap.plugins]
+ir = "git::https://github.com/MRDGH2821/dotfiles.git//src/mise-install-release?ref=MRDGH2821/feat/mise-bootstrap-dotfiles"
+
+[bootstrap.user]
+login_shell = "zsh"
+
+[dotfile_groups.home]
+exclude = [
+  ".config/mise",
+  ".config/paru",
+  ".config/plasma-workspace",
+  "Documents",
+  "*.tera"
+]
+root = "."
+target = "~"
+
+[dotfile_groups.home.entries]
+"~/.config/emplace.toml" = { mode = "template" }
+"~/.config/git/config" = { mode = "template" }
+"~/.config/marktext/dataCenter.json" = { mode = "template" }
+"~/.config/marktext/preferences.json" = { mode = "template" }
+"~/.config/powershell/Microsoft.PowerShell_profile.ps1" = { mode = "template", source = ".config/powershell/profile.ps1.tera" }
+"~/.config/powershell/Microsoft.VSCode_profile.ps1" = { mode = "template", source = ".config/powershell/profile.ps1.tera" }
+"~/.config/zed/settings.json" = {}
+
+[shell_alias]
+bunx = "bun x"
+cat = "bat --paging=never"
+dir = "dir --color=auto"
+egrep = "egrep --color=auto"
+fgrep = "fgrep --color=auto"
+grep = "grep --color=auto"
+l = "ls -CF"
+la = "ls -A"
+ll = "ls -alF"
+ls = "ls --color=auto"
+tb = "nc termbin.com 9999"
+tf = "touchfile"
+vdir = "vdir --color=auto"
+wget = 'wget --hsts-file="${XDG_CACHE_HOME}/wget-hsts"'
+zed = "{% if exec(command='command -v zeditor >/dev/null 2>&1 && echo yes || true') == 'yes' %}zeditor{% else %}command zed{% endif %}"

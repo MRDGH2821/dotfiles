@@ -1,0 +1,84 @@
+[bootstrap.apt.sources.fastfetch]
+ppa = "zhangsongcui3371/fastfetch"
+
+[bootstrap.apt.sources.firefox]
+components = "main"
+fingerprint = "35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3"
+key = "https://packages.mozilla.org/apt/repo-signing-key.gpg"
+suites = "mozilla"
+uris = "https://packages.mozilla.org/apt"
+
+[bootstrap.apt.sources.keepassxc]
+ppa = "phoerious/keepassxc"
+
+[bootstrap.apt.sources.obs-studio]
+ppa = "obsproject/obs-studio"
+
+[bootstrap.hooks.post-packages]
+description = "Install Debian/Ubuntu .deb releases"
+run = '''
+install_deb_url() {
+  pkg_name="$1"
+  pkg_url="$2"
+  if ! dpkg-query -W -f='${Status}' "$pkg_name" 2>/dev/null | grep -q 'install ok installed'; then
+    sudo nala install --update -y -o APT::Get::AllowUnauthenticated=true "$pkg_url"
+  fi
+}
+
+if command -v apt >/dev/null 2>&1; then
+  install_deb_url steam "https://cdn.akamai.steamstatic.com/client/installer/steam.deb"
+  install_deb_url discord "https://discord.com/api/download?platform=linux&format=deb"
+fi
+'''
+
+[bootstrap.hooks.pre-packages]
+description = "Prepare Debian/Ubuntu host package managers and repositories"
+run = '''
+if command -v nala >/dev/null 2>&1 && [ ! -f /etc/apt/sources.list.d/nala-sources.list ]; then
+  sudo nala fetch --auto -y --https-only
+fi
+
+if command -v flatpak >/dev/null 2>&1; then
+  flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo --user || true
+fi
+'''
+
+[bootstrap.packages]
+"apt:discover" = { env = ["kde"], version = "latest" }
+"apt:ffmpeg" = { env = ["laptop"], version = "latest" }
+"apt:filelight" = { env = ["kde"], version = "latest" }
+"apt:firefox" = "latest"
+"apt:flatpak" = "latest"
+"apt:gamescope" = "latest"
+"apt:git" = "latest"
+"apt:gnupg2" = "latest"
+"apt:iio-sensor-proxy" = { env = ["tablet"], version = "latest" }
+"apt:kcalc" = { env = ["kde"], version = "latest" }
+"apt:kclock" = { env = ["kde"], version = "latest" }
+"apt:keepassxc" = "latest"
+"apt:kleopatra" = "latest"
+"apt:libpam-u2f" = "latest"
+"apt:mangohud" = "latest"
+"apt:meld" = "latest"
+"apt:nala" = "latest"
+"apt:nix" = "latest"
+"apt:nvtop" = "latest"
+"apt:obs-studio" = { env = ["laptop"], version = "latest" }
+"apt:pamu2fcfg" = "latest"
+"apt:partitionmanager" = { env = ["kde"], version = "latest" }
+"apt:podman" = "latest"
+"apt:print-manager" = { env = ["kde"], version = "latest" }
+"apt:sane-utils" = "latest"
+"apt:skanlite" = { env = ["kde"], version = "latest" }
+"apt:skanpage" = { env = ["kde"], version = "latest" }
+"apt:syncthing" = "latest"
+"apt:syncthingtray" = "latest"
+"apt:syncthingtray-kde-plasma" = { env = ["kde"], version = "latest" }
+"apt:system-config-printer" = "latest"
+"apt:vlc" = "latest"
+"apt:zsh" = "latest"
+"ir:Heroic-Games-Launcher/HeroicGamesLauncher" = "latest"
+"ir:espanso/espanso?file=wayland" = "latest"
+"ir:marktext/marktext" = "latest"
+"ir:sourcegit-scm/sourcegit" = "latest"
+"ir:stablyai/orca" = "latest"

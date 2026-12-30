@@ -1,5 +1,5 @@
 [fmt]
-"ignorePatterns" = [
+ignorePatterns = [
   "**/*.lock",
   "**/.mise/**",
   "**/AGENTS.md",
@@ -10,12 +10,17 @@
   "**/package-lock.json",
   "**/pnpm-lock.yaml"
 ]
-"jsdoc" = true
-"printWidth" = 80
-"singleAttributePerLine" = true
-"singleQuote" = false
-"sortImports" = true
-"sortPackageJson" = true
-"tabWidth" = 2
-"trailingComma" = "none"
-"useTabs" = false
+jsdoc = true
+printWidth = 80
+singleAttributePerLine = true
+singleQuote = false
+sortImports = true
+sortPackageJson = true
+tabWidth = 2
+trailingComma = "none"
+useTabs = false
+
+[lint.categories]
+correctness = "error"
+perf = "warn"
+suspicious = "warn"

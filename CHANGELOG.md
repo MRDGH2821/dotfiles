@@ -4,6 +4,96 @@ All notable changes to this project will be documented in this file. See [conven
 
 ---
 
+## [0.2.0](https://github.com/MRDGH2821/dotfiles/compare/v0.1.1..v0.2.0) - 2026-12-30
+
+### Bug Fixes
+
+- **(git)** ignore .env files under home/.local - ([c426b04](https://github.com/MRDGH2821/dotfiles/commit/c426b04678105f9328491ccce1c6eb5e36a0a19f)) - MRDGH2821
+- **(mise)** track home/.local dotfiles - ([24026a3](https://github.com/MRDGH2821/dotfiles/commit/24026a3a52c7c3508453eb5bb56e0f167e8e1e70)) - MRDGH2821
+- **(mise)** resolve dotfiles.root from os-bootstrap config - ([76a7f5f](https://github.com/MRDGH2821/dotfiles/commit/76a7f5fd60ec4a99b7c87a7a47d47c4ffaf42287)) - MRDGH2821
+- **(mise)** check chaotic-aur key and packages directly - ([d8c5517](https://github.com/MRDGH2821/dotfiles/commit/d8c5517ac28e53ba572ddb6e4059dcfabecfe386)) - MRDGH2821
+- **(mise)** add block id to systemsettingsrc dotfile entry - ([228df9f](https://github.com/MRDGH2821/dotfiles/commit/228df9fafe930a7821d4324929639a4d3dfe03ce)) - MRDGH2821
+- **(mise)** remove broken AI aggregate task - ([265a22d](https://github.com/MRDGH2821/dotfiles/commit/265a22dcebbe1cb3536b56aae77d18734022de7f)) - MRDGH2821
+- **(mise)** configure Espanso after plugin packages - ([ed4e9f1](https://github.com/MRDGH2821/dotfiles/commit/ed4e9f167c89bc8d5e94aff3203b610902bdcfaf)) - MRDGH2821
+- **(mise)** fail bootstrap when curl installers fail - ([ca24b5e](https://github.com/MRDGH2821/dotfiles/commit/ca24b5efb1d0699e163fe2219e74c3499501fcab)) - MRDGH2821
+- **(mise)** pin ir plugin to feature branch - ([63b2c20](https://github.com/MRDGH2821/dotfiles/commit/63b2c209a597579341d63edfe3804345dfb3aaa4)) - MRDGH2821
+- **(mise)** deploy paru config only on Arch - ([bf73bbd](https://github.com/MRDGH2821/dotfiles/commit/bf73bbdb1b948a98b1dfc5770fc53724dcd8d8c7)) - MRDGH2821
+- **(mise)** resolve ir plugin from default branch - ([2bb6d4b](https://github.com/MRDGH2821/dotfiles/commit/2bb6d4b402945a404d298e3d493a7a578e639869)) - MRDGH2821
+- add missing script - ([b60dd04](https://github.com/MRDGH2821/dotfiles/commit/b60dd04797eecb2fdbbec98543e7d07494b0f46e)) - MRDGH2821
+
+### Documentation
+
+- **(kde)** research Spectacle and KeePassXC shortcut persistence - ([baa9f56](https://github.com/MRDGH2821/dotfiles/commit/baa9f567fba92dd8995a44b0d3157b7c0e4143b4)) - MRDGH2821
+- **(mise)** use bootstrap --from for fresh machines - ([2bdc1b1](https://github.com/MRDGH2821/dotfiles/commit/2bdc1b1ff0a28487eaf938f04fdb0e03a0907037)) - MRDGH2821
+- **(mise)** research project conf.d bootstrap - ([fe0714b](https://github.com/MRDGH2821/dotfiles/commit/fe0714bd541bf0f91cb20cca1698f70c20a2e392)) - MRDGH2821
+- **(mise)** record project conf.d bootstrap verification - ([4ada9fb](https://github.com/MRDGH2821/dotfiles/commit/4ada9fb486ad033e82206ba917586fcdbe3488be)) - MRDGH2821
+- **(mise)** research declarative AppImage and GitHub release tools - ([ad6b4e9](https://github.com/MRDGH2821/dotfiles/commit/ad6b4e979ef99ccc2ecffa6ad4f47424fd382e0d)) - MRDGH2821
+- **(mise)** research install-release options and Windows support - ([ea77724](https://github.com/MRDGH2821/dotfiles/commit/ea777247e87ad083eca45ec3751deceb395f2066)) - MRDGH2821
+- **(mise)** research declarative alternatives to install-release - ([1f71a89](https://github.com/MRDGH2821/dotfiles/commit/1f71a89b1913b3d11983b9ea88965d4cafcc4214)) - MRDGH2821
+- **(mise)** add profile and environment glossary - ([2121221](https://github.com/MRDGH2821/dotfiles/commit/212122188d06ea1ac520c16d5b92069247bf37ac)) - MRDGH2821
+- **(mise)** update README for bootstrap workflow - ([0c2531a](https://github.com/MRDGH2821/dotfiles/commit/0c2531a4cb7f3e14b795eddcfa54daf8e147b4f4)) - MRDGH2821
+
+### Features
+
+- **(kde)** import saved kksrc shortcuts - ([21fac3e](https://github.com/MRDGH2821/dotfiles/commit/21fac3ee4d301b0bc0d7c735bbe3bed2496f9fd2)) - MRDGH2821
+- **(mise)** add install-release bootstrap package manager plugin - ([ce9880d](https://github.com/MRDGH2821/dotfiles/commit/ce9880d90717cd2744d6e2ee3c7a37b447cd9a2a)) - MRDGH2821
+- **(mise)** support install-release options and binary mode in ir plugin - ([ed5289c](https://github.com/MRDGH2821/dotfiles/commit/ed5289cabb952fdf9886ffe6b4564415118c0e29)) - MRDGH2821
+
+### Miscellaneous Chores
+
+- **(copier)** update template - ([64a4534](https://github.com/MRDGH2821/dotfiles/commit/64a4534985fddf60dcc466387a90939c77d4c729)) - MRDGH2821
+- **(kde)** add keyboard shortcuts - ([6fc7576](https://github.com/MRDGH2821/dotfiles/commit/6fc7576b76f42a8714020b96d5f7db40827fb27c)) - MRDGH2821
+- **(mise)** refresh project lockfile for moved home tools - ([9cfb9d2](https://github.com/MRDGH2821/dotfiles/commit/9cfb9d2226f96f144bddafe3a7d235f668b933f4)) - MRDGH2821
+- **(mise)** add post install step for opencodex - ([e027d1a](https://github.com/MRDGH2821/dotfiles/commit/e027d1a5b2d5511c67012199260137814dbfd316)) - MRDGH2821
+- **(mise)** merge main into project conf.d branch - ([f212480](https://github.com/MRDGH2821/dotfiles/commit/f212480ceedfe4e5d30991f8fe412cef7c089cc3)) - MRDGH2821
+- **(mise)** remove redundant commands - ([fb721b8](https://github.com/MRDGH2821/dotfiles/commit/fb721b8a3cc2baebeb2efa66ca96ec8a47d8054c)) - MRDGH2821
+- **(mise)** remove fingerprint pam module - ([1face4b](https://github.com/MRDGH2821/dotfiles/commit/1face4b053292e5e22a97de8970b04dd07ea665a)) - MRDGH2821
+- **(mise)** remove soar step - ([fc64100](https://github.com/MRDGH2821/dotfiles/commit/fc64100afe82f19a9ca7649732f8fb5ffd0223e9)) - MRDGH2821
+- **(mise)** remove file modes - ([8783907](https://github.com/MRDGH2821/dotfiles/commit/8783907eb28830e0f2c4ab469b99d64d82283bb9)) - MRDGH2821
+- **(mise)** remove calibre & hermes install commands - ([9ec9dae](https://github.com/MRDGH2821/dotfiles/commit/9ec9dae0a3285e65f74df1d2edb50fa87bc8e04b)) - MRDGH2821
+- **(mise)** add post install step for opencodex - ([6e66f5a](https://github.com/MRDGH2821/dotfiles/commit/6e66f5a37c2a0d8607453f5545a65430dcf4aea6)) - MRDGH2821
+- **(mise)** merge project conf.d branch into bootstrap branch - ([3bbe68b](https://github.com/MRDGH2821/dotfiles/commit/3bbe68b369975ac2b6535d6e6c9af76657ffe728)) - MRDGH2821
+- **(mise)** cover nested conf.d paths in tooling - ([bc3c773](https://github.com/MRDGH2821/dotfiles/commit/bc3c773fc43b3530fb70e3902aedc1f5f44fc913)) - MRDGH2821
+- **(soar)** remove leftover Soar configuration - ([e789145](https://github.com/MRDGH2821/dotfiles/commit/e78914585c47e73c4a5eef8d135ac4255e0b8198)) - MRDGH2821
+- merge pull request #5 from MRDGH2821/chore/release-v0.1.1 - ([034a53a](https://github.com/MRDGH2821/dotfiles/commit/034a53a3c02ac552ab61986c390613404071a57b)) - Mihir Rabade
+- remove old dotfiles tooling and update mise docs - ([47d3777](https://github.com/MRDGH2821/dotfiles/commit/47d377736aa2b88cebc11fcb014ab914c62f2179)) - MRDGH2821
+- allow committing to main branch - ([abca13b](https://github.com/MRDGH2821/dotfiles/commit/abca13b15e311f44c8dfd365d2a4d09e2abe0af0)) - MRDGH2821
+- delete old instructions - ([a16e0f5](https://github.com/MRDGH2821/dotfiles/commit/a16e0f5e3a1d3a5d69fdeef4a12b3b12e32b8536)) - MRDGH2821
+- remove redundant env path exports - ([bb40284](https://github.com/MRDGH2821/dotfiles/commit/bb402847a95733146cc77735a87ec3768ef6e8ef)) - MRDGH2821
+- allow committing to main branch - ([f5765f7](https://github.com/MRDGH2821/dotfiles/commit/f5765f70e6b346809639dee8cda9981d5d010338)) - MRDGH2821
+- remove ggshield command - ([984d5f7](https://github.com/MRDGH2821/dotfiles/commit/984d5f71a2fec79255730fd3fdc8bff36b8eb42e)) - MRDGH2821
+- add smart approve plugin for omp - ([c6ce115](https://github.com/MRDGH2821/dotfiles/commit/c6ce115770d9682043c326f0f4861a9b2354ab2e)) - MRDGH2821
+- update lockfile - ([c316336](https://github.com/MRDGH2821/dotfiles/commit/c3163369d7ef88c204a75defd8d34cd83dade73b)) - MRDGH2821
+- merge pull request #9 from MRDGH2821/MRDGH2821/fix/mise-path-references - ([e827ecf](https://github.com/MRDGH2821/dotfiles/commit/e827ecfbc44c677a38790db267e84d2c48b470f4)) - Mihir Rabade
+
+### Refactoring
+
+- **(mise)** migrate home tree to mise dotfiles and bootstrap - ([2a00c6f](https://github.com/MRDGH2821/dotfiles/commit/2a00c6f5f823168abe4e0642c76ce14c70a60b18)) - MRDGH2821
+- **(mise)** migrate simple shell aliases to shell_alias - ([ff508c6](https://github.com/MRDGH2821/dotfiles/commit/ff508c6ec9430f6801448da6dfa378024a239c5b)) - MRDGH2821
+- **(mise)** move home mise config into project conf.d - ([1600ecd](https://github.com/MRDGH2821/dotfiles/commit/1600ecd7c73d1f3f119ed1f906ed2a3424067ba8)) - MRDGH2821
+- **(mise)** keep only OS- and distro-specific bootstrap config - ([13188ad](https://github.com/MRDGH2821/dotfiles/commit/13188adc176ebc4630a327cc2d77d1ef68a7a295)) - MRDGH2821
+- **(mise)** move files - ([bce4fa8](https://github.com/MRDGH2821/dotfiles/commit/bce4fa82b20c9c4889d85029f48f84d2f1cc69e0)) - MRDGH2821
+- **(mise)** remove redundant distro conditionals in os-bootstrap - ([fd6d43b](https://github.com/MRDGH2821/dotfiles/commit/fd6d43b04cf1440d50cb7db4b01c873f23348f68)) - MRDGH2821
+- **(mise)** use bootstrap files to ensure chaotic aur exists - ([a1c1783](https://github.com/MRDGH2821/dotfiles/commit/a1c178369a95c2a378a90d6f1dd6b6c5fd7ad8b4)) - MRDGH2821
+- **(mise)** add fedora bootstrap files - ([821a4f4](https://github.com/MRDGH2821/dotfiles/commit/821a4f461bfdc92bc7fc6b78ca3f60cfa29c26b1)) - MRDGH2821
+- **(mise)** remove unnecessary guards - ([e109417](https://github.com/MRDGH2821/dotfiles/commit/e109417b44070a08cc007617ee009d337676fde7)) - MRDGH2821
+- **(mise)** split Ubuntu bootstrap config from mise.debian.toml - ([328c010](https://github.com/MRDGH2821/dotfiles/commit/328c010c48c28155955689b9bf339f0d7ea15f1e)) - MRDGH2821
+- **(mise)** simplify Debian post-tools and drop mozilla apt pin - ([9f7a3cb](https://github.com/MRDGH2821/dotfiles/commit/9f7a3cbb3b72ea8b07175b7e995065556f860a8b)) - MRDGH2821
+- **(mise)** move waydroid config into conf.d/waydroid - ([8fb5815](https://github.com/MRDGH2821/dotfiles/commit/8fb5815efebf882bffbd0bea73f87b671cbea1eb)) - MRDGH2821
+- **(mise)** merge configs and remove unneeded commands - ([830df0d](https://github.com/MRDGH2821/dotfiles/commit/830df0d45da75643c6f1dd2336ba7f4c9427a06c)) - MRDGH2821
+- **(mise)** split KDE config into mise.kde.toml - ([06e0464](https://github.com/MRDGH2821/dotfiles/commit/06e04642699f643c6db9289f674664c366be6ff7)) - MRDGH2821
+- **(mise)** move Spectacle shortcut into dotfiles block - ([4aae9b1](https://github.com/MRDGH2821/dotfiles/commit/4aae9b11d4b96b1773ec83dfe776bc1fa1dcb954)) - MRDGH2821
+- **(mise)** manage install-release packages with ir plugin - ([d8b57e2](https://github.com/MRDGH2821/dotfiles/commit/d8b57e24322715c4a9365bf4e4d23d477aad6ab8)) - MRDGH2821
+- **(mise)** drop unused KeePassXC database prompt - ([05dc0ce](https://github.com/MRDGH2821/dotfiles/commit/05dc0cec272416625bc6cdd2cb6b813530db709f)) - MRDGH2821
+- split the configs per os - ([a774f3d](https://github.com/MRDGH2821/dotfiles/commit/a774f3d59cd46827c963345dd6df9c68dbd5f4c6)) - MRDGH2821
+- merge ubuntu config & remove redundant guards - ([8c01fe2](https://github.com/MRDGH2821/dotfiles/commit/8c01fe2ed5b0c2037e5266b6d68f3eb570b9139c)) - MRDGH2821
+
+### Build
+
+- **(mise)** update pins & lockfiles - ([c2a3d27](https://github.com/MRDGH2821/dotfiles/commit/c2a3d27733ca7680cfac95c40ac9a3739ff3218e)) - MRDGH2821
+
+---
+
 ## [0.1.1](https://github.com/MRDGH2821/dotfiles/compare/v0.1.0..v0.1.1) - 2026-12-20
 
 ### Bug Fixes

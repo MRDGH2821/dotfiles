@@ -15,7 +15,7 @@ machine:
 curl https://mise.run | sh
 mv ~/.config/mise ~/.config/mise.bak 2>/dev/null || true
 mise -E kde,laptop,amd bootstrap \
-  --from <repository-url> \
+  --from https://github.com/MRDGH2821/dotfiles.git \
   --from-dir ~/.dotfiles \
   --config-dir home/.config/mise \
   --save-env --prompt-vars --yes
@@ -50,7 +50,7 @@ aside if needed, and use the same `--from --config-dir` flow:
 if (Test-Path "$env:USERPROFILE\.config\mise") {
   Move-Item "$env:USERPROFILE\.config\mise" "$env:USERPROFILE\.config\mise.bak"
 }
-mise -E laptop,none bootstrap --from <repository-url> --from-dir "$env:USERPROFILE\.dotfiles" --config-dir home/.config/mise --save-env --prompt-vars --yes
+mise -E laptop,none bootstrap --from https://github.com/MRDGH2821/dotfiles.git --from-dir "$env:USERPROFILE\.dotfiles" --config-dir home/.config/mise --save-env --prompt-vars --yes
 ```
 
 Use `laptop` or `tablet` and `amd`, `nvidia`, or `none`; omit `kde` on

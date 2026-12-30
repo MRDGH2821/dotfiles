@@ -96,3 +96,6 @@ fi
 "pacman:unzip" = "latest"
 "pacman:yay" = "latest"
 "pacman:zsh" = "latest"
+
+[dotfiles]
+"~/.config/paru/paru.conf" = { mode = "symlink" }

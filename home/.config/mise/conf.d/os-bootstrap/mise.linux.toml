@@ -108,7 +108,13 @@ ir = "git::https://github.com/MRDGH2821/dotfiles.git//src/mise-install-release?r
 login_shell = "zsh"
 
 [dotfile_groups.home]
-exclude = [".config/mise", ".config/plasma-workspace", "Documents", "*.tera"]
+exclude = [
+  ".config/mise",
+  ".config/paru",
+  ".config/plasma-workspace",
+  "Documents",
+  "*.tera"
+]
 root = "."
 target = "~"
 

@@ -1,0 +1,121 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ "$#" -eq 0 ]; then
+  echo "Usage: kksrc-import FILE..." >&2
+  exit 1
+fi
+
+if command -v kwriteconfig6 >/dev/null 2>&1; then
+  writer=kwriteconfig6
+  reader=kreadconfig6
+elif command -v kwriteconfig5 >/dev/null 2>&1; then
+  writer=kwriteconfig5
+  reader=kreadconfig5
+else
+  echo "kksrc-import: kwriteconfig6 or kwriteconfig5 is required" >&2
+  exit 1
+fi
+
+shortcut_file="${XDG_CONFIG_HOME:-$HOME/.config}/kglobalshortcutsrc"
+
+trim() {
+  local value="$1"
+  value="${value#"${value%%[![:space:]]*}"}"
+  value="${value%"${value##*[![:space:]]}"}"
+  printf '%s' "$value"
+}
+
+is_service_component() {
+  local component="$1" dir desktop
+  case "$component" in
+    *.desktop) ;;
+    *) return 1 ;;
+  esac
+  if [ -f "$shortcut_file" ] && grep -Fq "[services][$component]" "$shortcut_file"; then
+    return 0
+  fi
+  local IFS=:
+  for dir in "$HOME/.local/share" ${XDG_DATA_DIRS:-/usr/local/share:/usr/share}; do
+    desktop="$dir/applications/$component"
+    if [ -f "$desktop" ]; then
+      grep -q '^X-KDE-Shortcuts=' "$desktop"
+      return
+    fi
+  done
+  return 1
+}
+
+convert_shortcuts() {
+  local value="$1" part out=''
+  local -a parts
+  IFS=';' read -r -a parts <<< "$value"
+  for part in "${parts[@]}"; do
+    part="$(trim "$part")"
+    if [ -n "$part" ]; then
+      [ -n "$out" ] && out+=$'\t'
+      out+="$part"
+    fi
+  done
+  printf '%s' "${out:-none}"
+}
+
+write_key() {
+  local component="$1" key="$2" value="$3"
+  if [ "$writer" = "kwriteconfig6" ] && is_service_component "$component"; then
+    "$writer" --file "$shortcut_file" --group services --group "$component" --key "$key" "$value"
+  else
+    "$writer" --file "$shortcut_file" --group "$component" --key "$key" "$value"
+  fi
+}
+
+read_existing() {
+  local component="$1" key="$2"
+  if [ "$writer" = "kwriteconfig6" ] && is_service_component "$component"; then
+    "$reader" --file "$shortcut_file" --group services --group "$component" --key "$key" 2>/dev/null || true
+  else
+    "$reader" --file "$shortcut_file" --group "$component" --key "$key" 2>/dev/null || true
+  fi
+}
+
+for scheme in "$@"; do
+  if [ ! -f "$scheme" ]; then
+    echo "kksrc-import: not found: $scheme" >&2
+    exit 1
+  fi
+  while IFS=$'\t' read -r component key value; do
+    [ -n "$component" ] || continue
+    converted="$(convert_shortcuts "$value")"
+    if is_service_component "$component"; then
+      write_key "$component" "$key" "$converted"
+    else
+      existing="$(read_existing "$component" "$key")"
+      tail=''
+      case "$existing" in
+        *,*) tail="${existing#*,}" ;;
+      esac
+      if [ -n "$tail" ]; then
+        write_key "$component" "$key" "$converted,$tail"
+      else
+        write_key "$component" "$key" "$converted,none,$key"
+      fi
+    fi
+  done < <(awk '
+    /^\[/ {
+      line=$0
+      sub(/^\[/, "", line)
+      sub(/\]$/, "", line)
+      idx=index(line, "][")
+      if (idx == 0) { component=""; subgroup=""; next }
+      component=substr(line, 1, idx-1)
+      subgroup=substr(line, idx+2)
+      next
+    }
+    subgroup == "Global Shortcuts" && /^[^[:space:]#;][^=]*=/ {
+      key=substr($0, 1, index($0, "=")-1)
+      value=substr($0, index($0, "=")+1)
+      sub(/\r$/, "", value)
+      printf "%s\t%s\t%s\n", component, key, value
+    }
+  ' "$scheme")
+done

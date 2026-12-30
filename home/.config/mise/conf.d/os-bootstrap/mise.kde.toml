@@ -10,16 +10,15 @@ fi
 if [ -n "$kde_write" ]; then
   "$kde_write" --file "$HOME/.config/systemsettingsrc" --group systemsettings_sidebar_mode --key HighlightNonDefaultSettings true
 fi
+config_dir="$(cd {{ mise_config_dir | quote }} 2>/dev/null && pwd -P)" || config_dir=''
+if [ -n "$config_dir" ] && [ -d "$config_dir/../../../misc" ]; then
+  for kksrc in "$config_dir"/../../../misc/*.kksrc; do
+    [ -f "$kksrc" ] || continue
+    "$HOME/.local/bin/kksrc-import" "$kksrc"
+  done
+fi
 '''
 
 [dotfiles]
-"~/.config/kglobalshortcutsrc/spectacle" = { block = """
-[services][org.kde.spectacle.desktop]
-RectangularRegionScreenShot=Meta+Shift+Print\tMeta+Shift+S
-""" }
 "~/.config/plasma-workspace" = { mode = "symlink-each" }
 "~/.config/spectaclerc" = { mode = "template", source = "../../../../.config/spectaclerc.tera" }
-"~/.config/systemsettingsrc/settings" = { block = '''
-[systemsettings_sidebar_mode]
-HighlightNonDefaultSettings=true
-''' }

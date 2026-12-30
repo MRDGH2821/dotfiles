@@ -11,14 +11,22 @@ fi
 distro_vc="${VERSION_CODENAME:-}"
 
 if ! command -v waydroid >/dev/null 2>&1; then
-  curl -fsSL https://repo.waydro.id | sudo bash
+  waydroid_installer="$(mktemp)"
+  curl -fsSL https://repo.waydro.id -o "$waydroid_installer" || { rm -f "$waydroid_installer"; exit 1; }
+  sudo bash "$waydroid_installer" || { rm -f "$waydroid_installer"; exit 1; }
+  rm -f "$waydroid_installer"
 fi
 if [ "$distro_vc" = trixie ] || [ "${VERSION_ID:-}" = 13 ]; then
   if [ ! -f /etc/apt/sources.list.d/home:CuteNeko:waydroid-helper.list ]; then
     printf '%s\n' 'deb https://download.opensuse.org/repositories/home:/CuteNeko:/waydroid-helper/Debian_13/ /' | sudo tee /etc/apt/sources.list.d/home:CuteNeko:waydroid-helper.list >/dev/null
   fi
   if [ ! -f /etc/apt/trusted.gpg.d/home_CuteNeko_waydroid-helper.gpg ]; then
-    curl -fsSL https://download.opensuse.org/repositories/home:/CuteNeko:/waydroid-helper/Debian_12/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/home_CuteNeko_waydroid-helper.gpg >/dev/null
+    key_file="$(mktemp)"
+    gpg_file="$(mktemp)"
+    curl -fsSL https://download.opensuse.org/repositories/home:/CuteNeko:/waydroid-helper/Debian_12/Release.key -o "$key_file" || { rm -f "$key_file" "$gpg_file"; exit 1; }
+    gpg --dearmor -o "$gpg_file" "$key_file" || { rm -f "$key_file" "$gpg_file"; exit 1; }
+    sudo tee /etc/apt/trusted.gpg.d/home_CuteNeko_waydroid-helper.gpg < "$gpg_file" >/dev/null || { rm -f "$key_file" "$gpg_file"; exit 1; }
+    rm -f "$key_file" "$gpg_file"
   fi
   if [ ! -f /etc/apt/preferences.d/99-pywayland.pref ]; then
     printf 'Package: python3-pywayland\nPin: origin "download.opensuse.org"\nPin-Priority: 1001\n' | sudo tee /etc/apt/preferences.d/99-pywayland.pref >/dev/null

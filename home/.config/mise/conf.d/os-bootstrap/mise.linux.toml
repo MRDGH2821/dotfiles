@@ -28,14 +28,24 @@ description = "Install Linux curl apps, configure Espanso, and configure AppArmo
 run = '''
 export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
 
+install_script() {
+  interpreter="$1"
+  url="$2"
+  shift 2
+  script="$(mktemp)"
+  curl -fsSL "$url" -o "$script" || { rm -f "$script"; return 1; }
+  "$interpreter" "$script" "$@" || { rm -f "$script"; return 1; }
+  rm -f "$script"
+}
+
 if ! command -v oh-my-posh >/dev/null 2>&1; then
-  curl -s https://ohmyposh.dev/install.sh | bash -s -- -d "$HOME/.local/bin"
+  install_script bash https://ohmyposh.dev/install.sh -d "$HOME/.local/bin" || exit 1
 fi
 if ! command -v tailscale >/dev/null 2>&1; then
-  curl -fsSL https://tailscale.com/install.sh | sh
+  install_script sh https://tailscale.com/install.sh || exit 1
 fi
 if ! command -v zed >/dev/null 2>&1; then
-  curl -f https://zed.dev/install.sh | sh
+  install_script sh https://zed.dev/install.sh || exit 1
 fi
 
 if command -v espanso >/dev/null 2>&1; then

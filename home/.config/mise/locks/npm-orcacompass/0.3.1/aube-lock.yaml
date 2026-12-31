@@ -1,0 +1,24 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      orcacompass:
+        specifier: 0.3.1
+        version: 0.3.1
+
+packages:
+
+  orcacompass@0.3.1:
+    resolution: {integrity: sha512-ZS9TyyUuQOuOllZGUbNoEl4tDWQmOoEMd5ZMkXKBzt/9AaqoPgi5NSOuo1T9KC+4pG/HFYB6+JlwkHOFhhU7wQ==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+snapshots:
+
+  orcacompass@0.3.1: {}

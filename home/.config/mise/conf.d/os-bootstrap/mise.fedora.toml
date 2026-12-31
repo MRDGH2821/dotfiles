@@ -34,7 +34,6 @@ fi
 "dnf:filelight" = { env = ["kde"], version = "latest" }
 "dnf:firefox" = "latest"
 "dnf:flatpak" = "latest"
-"dnf:gamescope" = "latest"
 "dnf:gcc" = "latest"
 "dnf:git" = "latest"
 "dnf:git-credential-libsecret" = "latest"

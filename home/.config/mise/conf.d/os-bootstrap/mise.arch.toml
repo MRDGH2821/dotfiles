@@ -70,7 +70,6 @@ fi
 "pacman:filelight" = { env = ["kde"], version = "latest" }
 "pacman:firefox" = "latest"
 "pacman:flatpak" = "latest"
-"pacman:gamescope" = "latest"
 "pacman:git" = "latest"
 "pacman:gnupg" = "latest"
 "pacman:iio-sensor-proxy" = { env = ["tablet"], version = "latest" }

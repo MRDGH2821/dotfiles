@@ -15,6 +15,9 @@ auto = true
 [shell_alias]
 "ir" = "install-release"
 
+[tasks]
+bump = ["mise up --bump", "mise lock --upgrade"]
+
 [tools]
 age = "latest"
 android-sdk = "latest"
